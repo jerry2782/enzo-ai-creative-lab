@@ -34,6 +34,6 @@ document.getElementById('closeTutorialPlayer').addEventListener('click', () => {
 });
 
 document.getElementById('startWorkflow').addEventListener('click', () => {
-  const prompt = 'Mulai ENZO AI CREATIVE LAB — Short Drama Studio. Gunakan workflow resmi Skill Short Drama V1.1 yang sudah terpasang. Mulai dari STEP 1, lalu pandu saya berurutan melalui STEP 1B, STEP 2, PHASE 1, PHASE 2, DNA Quality Control, PHASE 3, dan PHASE 4. Jangan melompati checkpoint atau mengubah keputusan yang sudah disetujui. Komunikasi dalam Bahasa Indonesia dan production prompt dalam English.';
+  const prompt = '@ENZO AI CREATIVE LAB START';
   window.open('https://chatgpt.com/?q=' + encodeURIComponent(prompt), '_blank', 'noopener');
 });
