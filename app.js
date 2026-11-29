@@ -33,24 +33,13 @@ document.getElementById('closeTutorialPlayer').addEventListener('click', () => {
   tutorialPlayer.hidden = true;
 });
 
-document.getElementById('startWorkflow').addEventListener('click', async () => {
-  const prompt = 'ENZO AI CREATIVE LAB START\nSaya ingin memulai Short Drama Studio. Gunakan Skill ENZO AI CREATIVE LAB. Jika Skill belum dipilih, jangan jalankan workflow dulu; saya akan memilih Skill ENZO secara manual.';
+document.getElementById('startWorkflow').addEventListener('click', () => {
+  // Experimental handoff: prefill only @ so ChatGPT can expose its Skill picker.
+  window.open('https://chatgpt.com/?q=%40', '_blank', 'noopener');
   const button = document.getElementById('startWorkflow');
   const original = button.textContent;
-  let copied = false;
-  try {
-    if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(prompt);
-      copied = true;
-    }
-  } catch (error) {
-    copied = false;
-  }
-  window.open('https://chatgpt.com/', '_blank', 'noopener');
-  button.textContent = copied ? 'Perintah disalin ✓' : 'ChatGPT dibuka — salin perintah di bawah';
+  button.textContent = 'Pemilih Skill dibuka ↗';
   const status = document.getElementById('handoffStatus');
-  if (status) status.textContent = copied
-    ? 'Perintah sudah disalin. Di ChatGPT, pilih Skill ENZO AI CREATIVE LAB, lalu tempel perintah tersebut.'
-    : 'Di ChatGPT, pilih Skill ENZO AI CREATIVE LAB, lalu kirim: ENZO AI CREATIVE LAB START.';
+  if (status) status.textContent = 'Uji coba: jika tanda @ muncul di kolom pesan, pilih Skill ENZO AI CREATIVE LAB dari daftar. Setelah Skill terpilih, kirim START. Jika daftar tidak muncul, ketuk kolom pesan dan ketik @ secara manual.';
   window.setTimeout(() => { button.textContent = original; }, 5000);
 });
