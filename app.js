@@ -34,6 +34,8 @@ document.getElementById('closeTutorialPlayer').addEventListener('click', () => {
 });
 
 document.getElementById('startWorkflow').addEventListener('click', () => {
-  const prompt = '@ENZO AI CREATIVE LAB START';
+  // Match the exact successful manual activation phrase. Avoid @, which can
+  // ambiguously invoke another installed Skill or app.
+  const prompt = 'ENZO AI CREATIVE LAB START';
   window.open('https://chatgpt.com/?q=' + encodeURIComponent(prompt), '_blank', 'noopener');
 });
