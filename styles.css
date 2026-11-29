@@ -4,20 +4,18 @@
 @media(max-width:700px){.topbar{height:64px;padding:0 17px}.topbar nav{display:none}.online{display:none}.hero{width:94vw;margin-top:15px}.hero-art{min-height:480px}.hero-copy{padding:62px 7%}.hero-title{font-size:64px;letter-spacing:-4px}.hero-chip{right:6%;bottom:10%;transform:scale(.85);transform-origin:right}.hero-orbit{right:-35%;opacity:.6}.welcome,.modules,.workspace,.about{width:90vw;margin-top:65px}.welcome{display:block}.welcome-side{margin-top:20px}.module-grid{grid-template-columns:1fr;gap:13px}.module-art{height:190px}.section-head{align-items:start}.section-note{display:none}.workspace{padding:17px}.workspace-head{display:block}.workspace-head .secondary-btn{margin-top:12px}.workflow-grid{grid-template-columns:1fr}.workflow-note{align-items:flex-start;flex-wrap:wrap}.workflow-note button{margin-left:38px}footer{gap:12px;flex-wrap:wrap;font-size:7px}.hero-caption{font-size:7px}}
 
 .hero-copy,.hero-grid,.hero-orbit,.hero-chip,.hero-bottom{display:none!important} 
-/* ENZO HERO BANNER — RESPONSIVE FIX */
-.hero-art {
-  min-height: 0;
-  height: clamp(300px, 42vw, 520px);
-  background-size: 100% 100%;
-  background-position: center center;
-}
 
-@media (max-width: 700px) {
+/* ENZO HERO — SHOW THE COMPLETE BRAND ARTWORK */
+.hero-art {
+  height: 300px !important;
+  min-height: 0 !important;
+  background-color: #091226 !important;
+  background-size: contain !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+}
+@media (min-width: 701px) {
   .hero-art {
-    height: clamp(250px, 66vw, 340px);
-    min-height: 0;
-    background-size: 100% 100%;
-    background-position: center center;
+    height: 440px !important;
   }
 }
-
