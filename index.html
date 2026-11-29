@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#070b17">
   <title>ENZO AI CREATIVE LAB — Imagine • Create • Produce</title>
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
   <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
@@ -107,9 +107,9 @@
       </div>
       <section class="tutorial-section" aria-labelledby="tutorialTitle">
         <div class="workflow-heading"><div><div class="section-kicker">LEARN AS YOU CREATE</div><h3 id="tutorialTitle">Video tutorial per tahap</h3></div><span class="flow-tag">TUTORIAL HUB</span></div>
-        <p class="tutorial-intro">Pilih tahap untuk melihat panduan penggunaan. Video akan diputar langsung di halaman ini setelah tautan YouTube resmi ditambahkan.</p>
+        <p class="tutorial-intro">Pilih tombol Tonton untuk memutar video langsung di workspace ENZO. Video pertama menggunakan video publik sebagai uji pemutar; ganti dengan tutorial resmi ENZO setelah channel tersedia.</p>
         <div class="tutorial-grid">
-          <article class="tutorial-card"><div class="tutorial-number">01</div><div class="tutorial-copy"><b>STEP 1 — Content Type & Genre</b><p>Cara menentukan jenis konten, genre, dan arah kreatif.</p><span class="tutorial-status">VIDEO SEGERA HADIR</span></div><button class="tutorial-watch" disabled>▶ Tonton tutorial</button></article>
+          <article class="tutorial-card"><div class="tutorial-number">01</div><div class="tutorial-copy"><b>STEP 1 — Content Type & Genre</b><p>Uji pemutar video YouTube di dalam aplikasi ENZO.</p><span class="tutorial-status tutorial-status-test">VIDEO UJI PEMUTAR</span></div><button class="tutorial-watch" type="button" data-video="jNQXAC9IVRw" data-title="Uji Pemutar YouTube — STEP 1">▶ Tonton video uji</button></article>
           <article class="tutorial-card"><div class="tutorial-number">1B</div><div class="tutorial-copy"><b>STEP 1B — Story Topic</b><p>Cara memilih dan menetapkan topik cerita.</p><span class="tutorial-status">VIDEO SEGERA HADIR</span></div><button class="tutorial-watch" disabled>▶ Tonton tutorial</button></article>
           <article class="tutorial-card"><div class="tutorial-number">02</div><div class="tutorial-copy"><b>STEP 2 — Content Brief</b><p>Cara menyusun brief, karakter, format, dan kebutuhan cerita.</p><span class="tutorial-status">VIDEO SEGERA HADIR</span></div><button class="tutorial-watch" disabled>▶ Tonton tutorial</button></article>
           <article class="tutorial-card"><div class="tutorial-number">03</div><div class="tutorial-copy"><b>PHASE 1 — Script Production</b><p>Panduan membuat premise, synopsis, dan scene.</p><span class="tutorial-status">VIDEO SEGERA HADIR</span></div><button class="tutorial-watch" disabled>▶ Tonton tutorial</button></article>
@@ -117,6 +117,11 @@
           <article class="tutorial-card"><div class="tutorial-number">QC</div><div class="tutorial-copy"><b>DNA Quality Control</b><p>Memeriksa konsistensi identitas karakter dan lokasi.</p><span class="tutorial-status">VIDEO SEGERA HADIR</span></div><button class="tutorial-watch" disabled>▶ Tonton tutorial</button></article>
           <article class="tutorial-card"><div class="tutorial-number">05</div><div class="tutorial-copy"><b>PHASE 3 — Image & Video Prompts</b><p>Cara menyiapkan prompt gambar dan video produksi.</p><span class="tutorial-status">VIDEO SEGERA HADIR</span></div><button class="tutorial-watch" disabled>▶ Tonton tutorial</button></article>
           <article class="tutorial-card"><div class="tutorial-number">06</div><div class="tutorial-copy"><b>PHASE 4 — Final QC & Production Pack</b><p>Memeriksa hasil akhir dan menyusun paket produksi.</p><span class="tutorial-status">VIDEO SEGERA HADIR</span></div><button class="tutorial-watch" disabled>▶ Tonton tutorial</button></article>
+        </div>
+        <div class="tutorial-player" id="tutorialPlayer" hidden>
+          <div class="tutorial-player-head"><div><span class="section-kicker">NOW PLAYING</span><b id="tutorialPlayerTitle">Video tutorial</b></div><button type="button" id="closeTutorialPlayer" class="tutorial-close" aria-label="Tutup video">✕</button></div>
+          <div class="tutorial-video-frame"><iframe id="tutorialFrame" title="Pemutar video tutorial ENZO" src="" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+          <p class="tutorial-player-note">Video contoh publik untuk pengujian. Tautan ini akan diganti dengan video tutorial resmi ENZO.</p>
         </div>
       </section>
       <div class="workspace-tools">
