@@ -1,24 +1,21 @@
-# ENZO AI CREATIVE LAB — Visual Prototype 0.1.0
+# ENZO AI CREATIVE LAB — Hybrid Prototype 0.2.0
 
-A static, mobile-first cinematic dark visual prototype for the ENZO AI CREATIVE LAB project.
+Mobile-first cinematic dark creative interface.
 
-## Preview locally
-Open `index.html` in a browser. No build tools or paid services are required.
+## Architecture decision
+- Hybrid: GitHub Pages is the visual interface; ChatGPT is the AI engine.
+- API policy: deferred until a later phase. No paid API, cloud server, or database is required for this prototype.
+- The existing ChatGPT Short Drama Skill V1.1 remains the production workflow source of truth.
+- Website buttons hand off to ChatGPT using a prepared starter prompt. The website itself does not execute AI generation.
 
-## GitHub setup
-1. Create a new **Private** repository named `enzo-ai-creative-lab` under `jerry2782`.
-2. Upload the contents of this folder to the repository root (not the parent folder).
-3. Keep `main` as the stable branch.
-4. Create `develop` for ongoing design work.
-5. Enable GitHub Pages from Settings → Pages → Deploy from a branch → `main` → `/ (root)` when ready to publish a static preview.
+## Current scope
+- Cinematic dark responsive home page and eight module cards.
+- Short Drama workspace with the official sequence: STEP 1, STEP 1B, STEP 2, PHASE 1, PHASE 2, DNA Quality Control, PHASE 3, PHASE 4.
+- Character Bible, Environment DNA, Asset Library, and Scene & Sequence are workspace planning panels, not yet connected to persistent storage.
+- Other modules remain marked Planned until their workflows are designed and tested.
 
-## Prototype scope
-- Cinematic dark navy / electric blue / violet direction.
-- Responsive hero banner and brand header.
-- Eight distinct module cards with original CSS artwork placeholders.
-- Short Drama Studio workspace preview.
-- Other modules visibly marked Planned.
-- Start in ChatGPT button opens a new ChatGPT query as a prototype handoff.
+## Publish
+GitHub Pages: Settings → Pages → Deploy from a branch → main → root.
 
-## Important
-This is a visual prototype only. It does not contain an MCP server, database, authentication, or production AI integration. It does not replace the existing ChatGPT plugin or its working Short Drama Skill. Module artwork is CSS-generated placeholder artwork until approved final images are added to `assets/`.
+## Safety and continuity
+Do not place API keys, access tokens, passwords, or private personal images in this public repository. Keep sensitive character reference assets in a private location. Do not replace or rewrite the existing Short Drama Skill as part of website-only changes.
