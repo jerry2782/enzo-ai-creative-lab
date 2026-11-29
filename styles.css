@@ -71,3 +71,12 @@
 .tutorial-player-note{font-size:9px;line-height:1.6;color:#8fa0ba;margin:10px 0 0}
 .tutorial-watch:not(:disabled){color:#dceaff;border-color:#527bc8;background:#17345d}
 .tutorial-watch:not(:disabled):active{transform:translateY(1px)}
+
+/* Single shared tutorial video layout */
+.tutorial-grid-single{grid-template-columns:minmax(0,1fr);max-width:100%}
+.tutorial-card-single{grid-template-columns:38px minmax(0,1fr);align-items:start}
+.tutorial-card-single .tutorial-watch{grid-column:2;justify-self:start}
+@media(max-width:700px){
+ .tutorial-grid-single{grid-template-columns:1fr}
+ .tutorial-card-single{grid-template-columns:36px minmax(0,1fr)}
+}
