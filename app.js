@@ -33,9 +33,24 @@ document.getElementById('closeTutorialPlayer').addEventListener('click', () => {
   tutorialPlayer.hidden = true;
 });
 
-document.getElementById('startWorkflow').addEventListener('click', () => {
-  // Match the exact successful manual activation phrase. Avoid @, which can
-  // ambiguously invoke another installed Skill or app.
-  const prompt = 'ENZO AI CREATIVE LAB START';
-  window.open('https://chatgpt.com/?q=' + encodeURIComponent(prompt), '_blank', 'noopener');
+document.getElementById('startWorkflow').addEventListener('click', async () => {
+  const prompt = 'ENZO AI CREATIVE LAB START\nSaya ingin memulai Short Drama Studio. Gunakan Skill ENZO AI CREATIVE LAB. Jika Skill belum dipilih, jangan jalankan workflow dulu; saya akan memilih Skill ENZO secara manual.';
+  const button = document.getElementById('startWorkflow');
+  const original = button.textContent;
+  let copied = false;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(prompt);
+      copied = true;
+    }
+  } catch (error) {
+    copied = false;
+  }
+  window.open('https://chatgpt.com/', '_blank', 'noopener');
+  button.textContent = copied ? 'Perintah disalin ✓' : 'ChatGPT dibuka — salin perintah di bawah';
+  const status = document.getElementById('handoffStatus');
+  if (status) status.textContent = copied
+    ? 'Perintah sudah disalin. Di ChatGPT, pilih Skill ENZO AI CREATIVE LAB, lalu tempel perintah tersebut.'
+    : 'Di ChatGPT, pilih Skill ENZO AI CREATIVE LAB, lalu kirim: ENZO AI CREATIVE LAB START.';
+  window.setTimeout(() => { button.textContent = original; }, 5000);
 });
