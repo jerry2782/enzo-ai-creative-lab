@@ -36,10 +36,14 @@ const tutorialTitle = document.getElementById('tutorialPlayerTitle');
 document.querySelectorAll('[data-video]').forEach(button => {
   button.addEventListener('click', () => {
     const videoId = button.dataset.video;
-    tutorialTitle.textContent = button.dataset.title || 'Video tutorial';
-    tutorialFrame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(videoId) + '?autoplay=1&rel=0';
-    tutorialPlayer.hidden = false;
-    tutorialPlayer.scrollIntoView({behavior:'smooth',block:'center'});
+    const isAffiliate = Boolean(button.closest('#affiliateWorkspace'));
+    const player = isAffiliate ? document.getElementById('affiliateTutorialPlayer') : tutorialPlayer;
+    const frame = isAffiliate ? document.getElementById('affiliateTutorialFrame') : tutorialFrame;
+    const title = isAffiliate ? document.getElementById('affiliateTutorialPlayerTitle') : tutorialTitle;
+    title.textContent = button.dataset.title || 'Video tutorial';
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(videoId) + '?autoplay=1&rel=0';
+    player.hidden = false;
+    player.scrollIntoView({behavior:'smooth',block:'center'});
   });
 });
 document.getElementById('closeTutorialPlayer').addEventListener('click', () => {
@@ -55,4 +59,16 @@ document.getElementById('startWorkflow').addEventListener('click', () => {
   const status = document.getElementById('handoffStatus');
   if (status) status.textContent = 'Pilih Skill ENZO AI CREATIVE LAB dari daftar, lalu kirim START. Website tidak dapat memilih Skill secara otomatis.';
   window.setTimeout(() => { button.textContent = original; }, 5000);
+});
+
+document.getElementById('closeAffiliateTutorialPlayer').addEventListener('click', () => {
+  document.getElementById('affiliateTutorialFrame').src = '';
+  document.getElementById('affiliateTutorialPlayer').hidden = true;
+});
+
+document.getElementById('startAffiliateWorkflow').addEventListener('click', () => {
+  const prompt = 'Saya ingin memulai Affiliate Agent Studio di ENZO AI CREATIVE LAB. Pilih dan gunakan Skill Affiliate Agent Studio. Jika Skill belum tersedia, beri tahu saya dan jangan menjalankan workflow dengan Skill Short Drama. Jika Skill tersedia, mulai STEP 1 — CONTENT BRIEF dan pandu saya sesuai urutan resmi.';
+  window.open('https://chatgpt.com/?q=' + encodeURIComponent(prompt), '_blank', 'noopener');
+  const status = document.getElementById('affiliateHandoffStatus');
+  if (status) status.textContent = 'ChatGPT terbuka. Pastikan Skill Affiliate Agent Studio yang dipilih, bukan Short Drama Studio.';
 });
