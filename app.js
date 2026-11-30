@@ -43,10 +43,11 @@ const tutorialTitle = document.getElementById('tutorialPlayerTitle');
 document.querySelectorAll('[data-video]').forEach(button => {
   button.addEventListener('click', () => {
     const videoId = button.dataset.video;
+    const isInfluencer = Boolean(button.closest('#influencerWorkspace'));
     const isAffiliate = Boolean(button.closest('#affiliateWorkspace'));
-    const player = isAffiliate ? document.getElementById('affiliateTutorialPlayer') : tutorialPlayer;
-    const frame = isAffiliate ? document.getElementById('affiliateTutorialFrame') : tutorialFrame;
-    const title = isAffiliate ? document.getElementById('affiliateTutorialPlayerTitle') : tutorialTitle;
+    const player = isInfluencer ? document.getElementById('influencerTutorialPlayer') : (isAffiliate ? document.getElementById('affiliateTutorialPlayer') : tutorialPlayer);
+    const frame = isInfluencer ? document.getElementById('influencerTutorialFrame') : (isAffiliate ? document.getElementById('affiliateTutorialFrame') : tutorialFrame);
+    const title = isInfluencer ? document.getElementById('influencerTutorialPlayerTitle') : (isAffiliate ? document.getElementById('affiliateTutorialPlayerTitle') : tutorialTitle);
     title.textContent = button.dataset.title || 'Video tutorial';
     frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(videoId) + '?autoplay=1&rel=0';
     player.hidden = false;
@@ -93,4 +94,9 @@ document.getElementById('startInfluencerWorkflow').addEventListener('click', () 
   window.open('https://chatgpt.com/?q=' + encodeURIComponent(prompt), '_blank', 'noopener');
   const status = document.getElementById('influencerHandoffStatus');
   if (status) status.textContent = 'ChatGPT terbuka. Pilih Skill AI Influencer Studio secara manual jika belum aktif.';
+});
+
+document.getElementById('closeInfluencerTutorialPlayer').addEventListener('click', () => {
+  document.getElementById('influencerTutorialFrame').src = '';
+  document.getElementById('influencerTutorialPlayer').hidden = true;
 });
