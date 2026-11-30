@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#070b17">
   <title>ENZO AI CREATIVE LAB — Imagine • Create • Produce</title>
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
   <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
@@ -96,17 +96,23 @@
 
     <section class="workspace" id="affiliateWorkspace" hidden>
       <div class="workspace-head">
-        <div><div class="section-kicker">CHATGPT-POWERED WORKSPACE / 01</div><h2>Affiliate Agent <span>Studio</span></h2><p>Workflow produksi konten affiliate dari foto produk sampai materi publikasi. Spesifikasi workflow V1 sedang disiapkan.</p></div>
+        <div><div class="section-kicker">CHATGPT-POWERED WORKSPACE / 01</div><h2>Affiliate Agent <span>Studio</span></h2><p>Pelajari panduan penggunaan, lalu lanjutkan seluruh proses produksi bersama Skill Affiliate Agent Studio di ChatGPT.</p></div>
         <button id="backAffiliate" class="secondary-btn">← Back to modules</button>
       </div>
-      <div class="workspace-banner"><div class="workspace-banner-icon">✦</div><div><b>Four-stage guided production workflow</b><p>Ikuti alur sesuai urutan. Setiap tahap menggunakan data dan referensi yang telah disetujui sebelumnya.</p></div></div>
-      <div class="affiliate-stage-grid">
-        <article class="affiliate-stage"><span>STEP 1</span><b>Content Brief</b><p>Upload foto produk, karakter dan latar. Atur format video, model AI, mode konten, jumlah scene, durasi dan konsep.</p></article>
-        <article class="affiliate-stage"><span>PHASE 1</span><b>Storyboard</b><p>Analisis produk, hook, global production setting, timeline, aksi, camera movement dan spoken script.</p></article>
-        <article class="affiliate-stage"><span>PHASE 2</span><b>Prompt Creation</b><p>Character DNA, Product DNA, prompt video per scene, reference assignment dan production checklist.</p></article>
-        <article class="affiliate-stage"><span>PHASE 3</span><b>Publishing Content</b><p>Caption affiliate, CTA, deskripsi konten dan hashtag.</p></article>
-      </div>
-      <div class="workflow-note"><span>✦</span><div><b>Mulai project di ChatGPT</b><p>Skill Affiliate Agent Studio sedang dalam tahap penyiapan. Tombol ini belum menjalankan workflow produksi sampai Skill dipasang dan diuji.</p></div><button id="affiliateStatus" type="button" disabled>Skill sedang disiapkan</button></div>
+      <div class="workspace-banner"><div class="workspace-banner-icon">✦</div><div><b>One guided production workflow</b><p>Ikuti urutan resmi Affiliate Agent Studio. Setiap tahap memiliki checkpoint persetujuan dan menggunakan data serta referensi yang sudah disetujui.</p></div></div>
+      <section class="tutorial-section" aria-labelledby="affiliateTutorialTitle">
+        <div class="workflow-heading"><div><div class="section-kicker">LEARN AS YOU CREATE</div><h3 id="affiliateTutorialTitle">Video tutorial ENZO</h3></div><span class="flow-tag">TUTORIAL HUB</span></div>
+        <p class="tutorial-intro">Satu video panduan untuk memahami seluruh tahapan Affiliate Agent Studio, mulai dari Content Brief hingga Publishing Content.</p>
+        <div class="tutorial-grid tutorial-grid-single">
+          <article class="tutorial-card tutorial-card-single"><div class="tutorial-number">▶</div><div class="tutorial-copy"><b>Panduan Lengkap Affiliate Agent Studio</b><p>Video uji pemutar sementara. Nanti ganti dengan satu video tutorial resmi ENZO yang mencakup seluruh tahap.</p><span class="tutorial-status tutorial-status-test">VIDEO UJI PEMUTAR YOUTUBE</span></div><button class="tutorial-watch" type="button" data-video="jNQXAC9IVRw" data-title="Panduan Lengkap Affiliate Agent Studio">▶ Putar Video Tutorial</button></article>
+        </div>
+        <div class="tutorial-player" id="affiliateTutorialPlayer" hidden>
+          <div class="tutorial-player-head"><div><span class="section-kicker">NOW PLAYING</span><b id="affiliateTutorialPlayerTitle">Video tutorial ENZO</b></div><button type="button" id="closeAffiliateTutorialPlayer" class="tutorial-close" aria-label="Tutup video">✕</button></div>
+          <div class="tutorial-video-frame"><iframe id="affiliateTutorialFrame" title="Pemutar video tutorial Affiliate Agent Studio" src="" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+          <p class="tutorial-player-note">Video publik ini hanya untuk uji pemutar. Ganti dengan URL YouTube tutorial resmi Affiliate Agent Studio saat channel ENZO tersedia.</p>
+        </div>
+      </section>
+      <div class="workflow-note"><span>✦</span><div><b>Mulai project di ChatGPT</b><p>Buka ChatGPT, pilih Skill Affiliate Agent Studio pada plugin ENZO AI CREATIVE LAB, lalu mulai dengan perintah START.</p></div><button id="startAffiliateWorkflow">Kerjakan di ChatGPT ↗</button><p id="affiliateHandoffStatus" class="handoff-status">Skill harus tersedia dan dipilih di ChatGPT sebelum workflow dimulai.</p></div>
     </section>
 
     <section class="workspace" id="workspace" hidden>
