@@ -1,0 +1,141 @@
+// ENZO AI CREATIVE LAB — Supabase email authentication
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+const SUPABASE_URL = 'https://uyfypvngokhfkcactdslh.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_N2Csy00g7Pm9hf4lPIhiUQ_uvO09oYa';
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+const profileButton = document.querySelector('.profile');
+const topActions = document.querySelector('.top-actions');
+
+const modal = document.createElement('div');
+modal.className = 'auth-overlay';
+modal.hidden = true;
+modal.innerHTML = `
+  <section class="auth-panel" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <button class="auth-close" type="button" aria-label="Tutup">×</button>
+    <div class="auth-kicker">ENZO AI CREATIVE LAB</div>
+    <h2 id="authTitle">Akun Kreator</h2>
+    <p class="auth-intro">Daftar atau masuk menggunakan email untuk menyiapkan akun ENZO kamu.</p>
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab active" data-mode="login">Masuk</button>
+      <button type="button" class="auth-tab" data-mode="register">Daftar</button>
+    </div>
+    <form class="auth-form">
+      <label class="auth-name" hidden>Nama lengkap<input name="full_name" autocomplete="name" placeholder="Nama lengkap"></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required placeholder="nama@email.com"></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="Minimal 8 karakter"></label>
+      <button class="auth-submit" type="submit">Masuk</button>
+    </form>
+    <div class="auth-message" role="status" aria-live="polite"></div>
+    <div class="auth-account" hidden></div>
+    <button class="auth-signout" type="button" hidden>Keluar dari akun</button>
+    <p class="auth-footnote">Pendaftaran akun belum mengaktifkan Membership Lifetime. Akses berbayar baru diberikan setelah pembayaran diverifikasi.</p>
+  </section>`;
+document.body.append(modal);
+
+const form = modal.querySelector('.auth-form');
+const message = modal.querySelector('.auth-message');
+const nameField = modal.querySelector('.auth-name');
+const submit = modal.querySelector('.auth-submit');
+const account = modal.querySelector('.auth-account');
+const signout = modal.querySelector('.auth-signout');
+let mode = 'login';
+
+function showMessage(text, kind = '') {
+  message.textContent = text;
+  message.dataset.kind = kind;
+}
+function openModal() {
+  modal.hidden = false;
+  document.body.classList.add('auth-open');
+  showMessage('');
+}
+function closeModal() {
+  modal.hidden = true;
+  document.body.classList.remove('auth-open');
+}
+function setMode(nextMode) {
+  mode = nextMode;
+  modal.querySelectorAll('.auth-tab').forEach(tab => tab.classList.toggle('active', tab.dataset.mode === mode));
+  nameField.hidden = mode !== 'register';
+  form.elements.password.autocomplete = mode === 'register' ? 'new-password' : 'current-password';
+  submit.textContent = mode === 'register' ? 'Buat akun' : 'Masuk';
+  showMessage('');
+}
+modal.querySelector('.auth-close').addEventListener('click', closeModal);
+modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
+modal.querySelectorAll('.auth-tab').forEach(tab => tab.addEventListener('click', () => setMode(tab.dataset.mode)));
+profileButton?.addEventListener('click', openModal);
+
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  submit.disabled = true;
+  showMessage('Memproses akun…');
+  const email = form.elements.email.value.trim();
+  const password = form.elements.password.value;
+  try {
+    if (mode === 'register') {
+      const fullName = form.elements.full_name.value.trim();
+      if (!fullName) throw new Error('Isi nama lengkap terlebih dahulu.');
+      const { data, error } = await supabase.auth.signUp({
+        email, password,
+        options: { data: { full_name: fullName } }
+      });
+      if (error) throw error;
+      if (data.session) {
+        showMessage('Akun berhasil dibuat dan kamu sudah masuk.', 'success');
+      } else {
+        showMessage('Pendaftaran diterima. Periksa email untuk konfirmasi akun sebelum masuk.', 'success');
+      }
+    } else {
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      showMessage('Berhasil masuk.', 'success');
+    }
+    await refreshAccount();
+  } catch (error) {
+    showMessage(error.message || 'Terjadi kesalahan. Coba lagi.', 'error');
+  } finally {
+    submit.disabled = false;
+  }
+});
+
+signout.addEventListener('click', async () => {
+  const { error } = await supabase.auth.signOut();
+  if (error) showMessage(error.message, 'error');
+  else {
+    showMessage('Kamu sudah keluar dari akun.', 'success');
+    await refreshAccount();
+  }
+});
+
+async function refreshAccount() {
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) {
+    account.hidden = true;
+    signout.hidden = true;
+    if (profileButton) profileButton.textContent = 'E';
+    return;
+  }
+  let role = 'member';
+  let membership = 'locked';
+  const [{ data: profile }, { data: member }] = await Promise.all([
+    supabase.from('profiles').select('full_name, role').eq('id', user.id).maybeSingle(),
+    supabase.from('memberships').select('status').eq('user_id', user.id).maybeSingle()
+  ]);
+  if (profile?.role) role = profile.role;
+  if (member?.status) membership = member.status;
+  const displayName = profile?.full_name || user.user_metadata?.full_name || user.email;
+  account.hidden = false;
+  account.textContent = `${displayName} · ${role === 'admin' ? 'Admin' : 'Member'} · Membership: ${membership === 'lifetime' ? 'Lifetime aktif' : 'Belum aktif'}`;
+  signout.hidden = false;
+  if (profileButton) profileButton.textContent = (displayName.trim()[0] || 'E').toUpperCase();
+  showMessage('Status akun berhasil diperbarui.', 'success');
+}
+
+supabase.auth.onAuthStateChange(() => {
+  // Defer profile queries until after the auth event callback completes.
+  setTimeout(() => refreshAccount(), 0);
+});
+refreshAccount().catch(error => showMessage(error.message || 'Gagal membaca status akun.', 'error'));
