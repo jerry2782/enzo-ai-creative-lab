@@ -68,6 +68,37 @@ modal.addEventListener('click', event => { if (event.target === modal) closeModa
 modal.querySelectorAll('.auth-tab').forEach(tab => tab.addEventListener('click', () => setMode(tab.dataset.mode)));
 profileButton?.addEventListener('click', openModal);
 
+// Start a Lifetime checkout through the authenticated Supabase Edge Function.
+// Sandbox mode is controlled server-side by MIDTRANS_IS_PRODUCTION=false.
+const purchaseButton = document.querySelector('#purchaseLifetime');
+purchaseButton?.addEventListener('click', async () => {
+  const { data: { user }, error: userError } = await supabase.auth.getUser();
+  if (userError || !user) {
+    openModal();
+    showMessage('Silakan masuk atau daftar terlebih dahulu sebelum melanjutkan pembayaran.', 'error');
+    return;
+  }
+
+  purchaseButton.disabled = true;
+  const originalText = purchaseButton.textContent;
+  purchaseButton.textContent = 'Menyiapkan pembayaran…';
+  try {
+    const { data, error } = await supabase.functions.invoke('create-payment', {
+      body: {}
+    });
+    if (error) throw error;
+    if (!data?.success || !data?.redirect_url) {
+      throw new Error(data?.error || 'Tautan pembayaran belum tersedia.');
+    }
+    window.location.assign(data.redirect_url);
+  } catch (error) {
+    openModal();
+    showMessage(error.message || 'Gagal menyiapkan pembayaran. Silakan coba lagi.', 'error');
+    purchaseButton.disabled = false;
+    purchaseButton.textContent = originalText;
+  }
+});
+
 form.addEventListener('submit', async event => {
   event.preventDefault();
   submit.disabled = true;
