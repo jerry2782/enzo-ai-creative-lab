@@ -15,7 +15,11 @@
 
   function showWorkspace(name) {
     const target = workspaces[name];
-    if (!target || !modules) return;\n    if (window.enzoRequireLifetimeAccess) {\n      window.enzoRequireLifetimeAccess().then(allowed => { if (allowed) { modules.hidden = true; closeAllWorkspaces(); target.hidden = false; target.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });\n      return;\n    }
+    if (!target || !modules) return;
+    if (window.enzoRequireLifetimeAccess) {
+      window.enzoRequireLifetimeAccess().then(allowed => { if (allowed) { modules.hidden = true; closeAllWorkspaces(); target.hidden = false; target.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+      return;
+    }
     modules.hidden = true;
     closeAllWorkspaces();
     target.hidden = false;
@@ -23,7 +27,10 @@
   }
 
   $$('[data-open="materials-tools"]').forEach(button => {
-    button.addEventListener('click', async () => {\n      const allowed = window.enzoRequireLifetimeAccess ? await window.enzoRequireLifetimeAccess() : false;\n      if (allowed) window.location.href = 'materials.html';\n    });
+    button.addEventListener('click', async () => {
+      const allowed = window.enzoRequireLifetimeAccess ? await window.enzoRequireLifetimeAccess() : false;
+      if (allowed) window.location.href = 'materials.html';
+    });
   });
   Object.keys(workspaces).forEach(name => {
     $$('[data-open="' + name + '"]').forEach(button => {
