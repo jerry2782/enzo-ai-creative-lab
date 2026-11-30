@@ -1,4 +1,4 @@
-const influencerWorkspace = document.getElementById('influencerWorkspace');
+const materialsWorkspace = document.getElementById('materialsWorkspace');\nconst materialsBack = document.getElementById('backMaterials');\nconst influencerWorkspace = document.getElementById('influencerWorkspace');
 const influencerBack = document.getElementById('backInfluencer');
 const affiliateWorkspace = document.getElementById('affiliateWorkspace');
 const affiliateBack = document.getElementById('backAffiliate');
@@ -11,10 +11,10 @@ function showWorkspace(which){
   dramaWorkspace.hidden = which !== 'short-drama';
   affiliateWorkspace.hidden = which !== 'affiliate-agent';
   influencerWorkspace.hidden = which !== 'ai-influencer';
-  const target = which === 'affiliate-agent' ? affiliateWorkspace : (which === 'ai-influencer' ? influencerWorkspace : dramaWorkspace);
+  const target = which === 'materials-tools' ? materialsWorkspace : (which === 'affiliate-agent' ? affiliateWorkspace : (which === 'ai-influencer' ? influencerWorkspace : dramaWorkspace));
   target.scrollIntoView({behavior:'smooth',block:'start'});
 }
-document.querySelectorAll('[data-open="short-drama"]').forEach(button => {
+document.querySelectorAll('[data-open="materials-tools"]').forEach(button => {\n  button.addEventListener('click', () => showWorkspace('materials-tools'));\n});\ndocument.querySelectorAll('[data-open="short-drama"]').forEach(button => {
   button.addEventListener('click', () => showWorkspace('short-drama'));
 });
 document.querySelectorAll('[data-open="affiliate-agent"]').forEach(button => {
@@ -30,7 +30,7 @@ back.addEventListener('click', () => {
   modules.hidden = false;
   modules.scrollIntoView({behavior:'smooth',block:'start'});
 });
-affiliateBack.addEventListener('click', () => {
+materialsBack.addEventListener('click', () => {\n  materialsWorkspace.hidden = true;\n  modules.hidden = false;\n  modules.scrollIntoView({behavior:'smooth',block:'start'});\n});\naffiliateBack.addEventListener('click', () => {
   dramaWorkspace.hidden = true;
   affiliateWorkspace.hidden = true;
   modules.hidden = false;
