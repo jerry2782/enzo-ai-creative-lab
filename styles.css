@@ -80,3 +80,15 @@
  .tutorial-grid-single{grid-template-columns:1fr}
  .tutorial-card-single{grid-template-columns:36px minmax(0,1fr)}
 }
+
+
+/* Affiliate Agent Studio — first module preview */
+.art-affiliate{background:radial-gradient(circle at 70% 35%,#254c87 0,#14264a 35%,#0a1327 75%)}
+.affiliate-visual{position:absolute;right:16%;top:17%;font-size:100px;color:#a9c7ff;text-shadow:0 0 34px #668fff99}
+.affiliate-stage-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0}
+.affiliate-stage{padding:18px;border:1px solid var(--line);border-radius:8px;background:#101a2c}
+.affiliate-stage span{display:block;color:#86aaff;font:9px var(--mono);letter-spacing:1px;margin-bottom:9px}
+.affiliate-stage b{font-size:13px;color:#e7efff}
+.affiliate-stage p{font-size:10px;line-height:1.7;color:#91a2bd;margin:7px 0 0}
+#affiliateStatus:disabled{opacity:.7;cursor:not-allowed;background:#27344b;color:#a9b7cc}
+@media(max-width:700px){.affiliate-stage-grid{grid-template-columns:1fr}}
