@@ -139,3 +139,37 @@ supabase.auth.onAuthStateChange(() => {
   setTimeout(() => refreshAccount(), 0);
 });
 refreshAccount().catch(error => showMessage(error.message || 'Gagal membaca status akun.', 'error'));
+
+
+// Central access check: admin role is independent from paid membership.
+window.enzoRequireLifetimeAccess = async function () {
+  const { data: { user }, error: userError } = await supabase.auth.getUser();
+  if (userError || !user) {
+    openModal();
+    showMessage('Silakan masuk terlebih dahulu untuk membuka area member.', 'error');
+    return false;
+  }
+  const [{ data: profile, error: profileError }, { data: member, error: memberError }] = await Promise.all([
+    supabase.from('profiles').select('role').eq('id', user.id).maybeSingle(),
+    supabase.from('memberships').select('status').eq('user_id', user.id).maybeSingle()
+  ]);
+  if (profileError || memberError) {
+    openModal();
+    showMessage('Status akses belum dapat diverifikasi. Coba lagi sebentar.', 'error');
+    return false;
+  }
+  if (profile?.role === 'admin' || member?.status === 'lifetime') return true;
+  openModal();
+  showMessage('Membership Lifetime belum aktif. Silakan selesaikan pembayaran untuk membuka konten member.', 'error');
+  return false;
+};
+
+// Learning Center is not served to accounts without a verified entitlement.
+if (location.pathname.endsWith('/materials.html') || location.pathname.endsWith('materials.html')) {
+  window.enzoRequireLifetimeAccess().then(allowed => {
+    if (!allowed) {
+      const page = document.querySelector('.learning-page');
+      if (page) page.innerHTML = '<section class="member-lock"><div class="member-lock-icon">✦</div><div class="section-kicker">LIFETIME MEMBER ACCESS</div><h2>Area ini khusus Member Lifetime.</h2><p>Akun kamu belum memiliki akses aktif. Admin dapat masuk melalui role Admin. Member akan memperoleh akses setelah pembayaran berhasil diverifikasi.</p><a class="membership-cta" href="index.html#membership">Kembali ke Paket Lifetime ↗</a></section>';
+    }
+  });
+}
