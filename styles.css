@@ -134,3 +134,10 @@
 .learning-nav a:hover{border-color:#9275ff;color:#fff;background:rgba(146,117,255,.12)}
 .learning-card[id]{scroll-margin-top:100px}
 .tutorial-section[id],h3[id]{scroll-margin-top:100px}
+
+/* Beginner-friendly homepage identity */
+.beginner-label{display:inline-flex;align-items:center;gap:8px;margin:18px 0 4px;padding:9px 13px;border:1px solid rgba(105,216,255,.32);border-radius:999px;background:rgba(43,112,158,.13);color:#bdeeff;font-size:.72rem;font-weight:800;letter-spacing:.09em}
+.beginner-label span{color:#69d8ff}
+.beginner-points{display:flex;flex-wrap:wrap;gap:9px 16px;margin-top:18px;color:#aebbd3;font-size:.82rem}
+.beginner-points span{display:inline-flex;align-items:center;gap:6px}
+.beginner-points span::first-letter{color:#69d8ff}
