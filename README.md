@@ -28,3 +28,12 @@ Do not place API keys, access tokens, passwords, or private personal images in t
 - Website module is currently a preview. The production handoff remains disabled until the Skill is installed and tested in ChatGPT.
 - The source screenshots do not fully specify every field in Phase 3; do not invent unsupported sub-steps.
 - Ethical safeguards: no invented product claims, pricing, ratings, testimonials, or availability; clearly distinguish fictional promotional dialogue from verified customer experience.
+
+
+## AI Influencer Studio — V1.0
+- Added as the first module in the home module list.
+- Three menu paths: Create AI Influencer; Create Character DNA Sheet; Create Photo or Video AI Influencer.
+- Skill specification: `skills/ai-influencer-studio/skill.md`.
+- The website hands off to ChatGPT; users must select the matching Skill manually if it is not already active.
+- Character identity (Permanent Character DNA), outfit (Outfit DNA), and environment are separate reusable references. Outfit changes do not overwrite permanent character identity.
+- Media generation occurs in the user's chosen external service unless a generation tool is explicitly invoked.
