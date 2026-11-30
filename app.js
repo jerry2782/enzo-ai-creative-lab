@@ -75,10 +75,9 @@ document.getElementById('closeAffiliateTutorialPlayer').addEventListener('click'
 });
 
 document.getElementById('startAffiliateWorkflow').addEventListener('click', () => {
-  const prompt = 'Saya ingin memulai Affiliate Agent Studio di ENZO AI CREATIVE LAB. Pilih dan gunakan Skill Affiliate Agent Studio. Jika Skill belum tersedia, beri tahu saya dan jangan menjalankan workflow dengan Skill Short Drama. Jika Skill tersedia, mulai STEP 1 — CONTENT BRIEF dan pandu saya sesuai urutan resmi.';
-  window.open('https://chatgpt.com/?q=' + encodeURIComponent(prompt), '_blank', 'noopener');
+  window.open('https://chatgpt.com/?q=%40', '_blank', 'noopener');
   const status = document.getElementById('affiliateHandoffStatus');
-  if (status) status.textContent = 'ChatGPT terbuka. Pastikan Skill Affiliate Agent Studio yang dipilih, bukan Short Drama Studio.';
+  if (status) status.textContent = 'ChatGPT terbuka — gunakan @ untuk memilih Skill Affiliate Agent Studio.';
 });
 
 influencerBack.addEventListener('click', () => {
@@ -90,10 +89,9 @@ influencerBack.addEventListener('click', () => {
 });
 
 document.getElementById('startInfluencerWorkflow').addEventListener('click', () => {
-  const prompt = 'Saya ingin memulai AI Influencer Studio di ENZO AI CREATIVE LAB. Gunakan Skill ai-influencer-studio. Jika Skill belum tersedia, beri tahu saya dan jangan jalankan workflow dari Skill lain. Tampilkan menu utama: 1. Create AI Influencer, 2. Create Character DNA Sheet, 3. Create Photo or Video AI Influencer.';
-  window.open('https://chatgpt.com/?q=' + encodeURIComponent(prompt), '_blank', 'noopener');
+  window.open('https://chatgpt.com/?q=%40', '_blank', 'noopener');
   const status = document.getElementById('influencerHandoffStatus');
-  if (status) status.textContent = 'ChatGPT terbuka. Pilih Skill AI Influencer Studio secara manual jika belum aktif.';
+  if (status) status.textContent = 'ChatGPT terbuka — gunakan @ untuk memilih Skill AI Influencer Studio.';
 });
 
 document.getElementById('closeInfluencerTutorialPlayer').addEventListener('click', () => {
