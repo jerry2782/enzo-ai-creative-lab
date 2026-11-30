@@ -1,17 +1,31 @@
-const workspace = document.getElementById('workspace');
+const affiliateWorkspace = document.getElementById('affiliateWorkspace');
+const affiliateBack = document.getElementById('backAffiliate');
+const dramaWorkspace = document.getElementById('workspace');
 const modules = document.querySelector('.modules');
 const back = document.getElementById('backModules');
 
-function openDrama(){
+function showWorkspace(which){
   modules.hidden = true;
-  workspace.hidden = false;
-  workspace.scrollIntoView({behavior:'smooth',block:'start'});
+  dramaWorkspace.hidden = which !== 'short-drama';
+  affiliateWorkspace.hidden = which !== 'affiliate-agent';
+  const target = which === 'affiliate-agent' ? affiliateWorkspace : dramaWorkspace;
+  target.scrollIntoView({behavior:'smooth',block:'start'});
 }
 document.querySelectorAll('[data-open="short-drama"]').forEach(button => {
-  button.addEventListener('click', openDrama);
+  button.addEventListener('click', () => showWorkspace('short-drama'));
+});
+document.querySelectorAll('[data-open="affiliate-agent"]').forEach(button => {
+  button.addEventListener('click', () => showWorkspace('affiliate-agent'));
 });
 back.addEventListener('click', () => {
-  workspace.hidden = true;
+  dramaWorkspace.hidden = true;
+  affiliateWorkspace.hidden = true;
+  modules.hidden = false;
+  modules.scrollIntoView({behavior:'smooth',block:'start'});
+});
+affiliateBack.addEventListener('click', () => {
+  dramaWorkspace.hidden = true;
+  affiliateWorkspace.hidden = true;
   modules.hidden = false;
   modules.scrollIntoView({behavior:'smooth',block:'start'});
 });
@@ -34,12 +48,11 @@ document.getElementById('closeTutorialPlayer').addEventListener('click', () => {
 });
 
 document.getElementById('startWorkflow').addEventListener('click', () => {
-  // Experimental handoff: prefill only @ so ChatGPT can expose its Skill picker.
   window.open('https://chatgpt.com/?q=%40', '_blank', 'noopener');
   const button = document.getElementById('startWorkflow');
   const original = button.textContent;
   button.textContent = 'Pemilih Skill dibuka ↗';
   const status = document.getElementById('handoffStatus');
-  if (status) status.textContent = 'Uji coba: jika tanda @ muncul di kolom pesan, pilih Skill ENZO AI CREATIVE LAB dari daftar. Setelah Skill terpilih, kirim START. Jika daftar tidak muncul, ketuk kolom pesan dan ketik @ secara manual.';
+  if (status) status.textContent = 'Pilih Skill ENZO AI CREATIVE LAB dari daftar, lalu kirim START. Website tidak dapat memilih Skill secara otomatis.';
   window.setTimeout(() => { button.textContent = original; }, 5000);
 });
