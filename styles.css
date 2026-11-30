@@ -92,3 +92,15 @@
 .affiliate-stage p{font-size:10px;line-height:1.7;color:#91a2bd;margin:7px 0 0}
 #affiliateStatus:disabled{opacity:.7;cursor:not-allowed;background:#27344b;color:#a9b7cc}
 @media(max-width:700px){.affiliate-stage-grid{grid-template-columns:1fr}}
+
+
+/* AI Influencer Studio V1.0 */
+.art-influencer{background:radial-gradient(circle at 72% 30%,#7352a8 0,#302b65 36%,#10172d 76%)}
+.influencer-visual{position:absolute;right:16%;top:12%;font-size:112px;color:#d7c4ff;text-shadow:0 0 38px #9b79ff99}
+.influencer-menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0}
+.influencer-menu-card{padding:19px;border:1px solid #4e5e8a66;border-radius:9px;background:linear-gradient(145deg,#172340,#10182b);min-width:0}
+.influencer-menu-card>span{font:10px var(--mono);color:#a88cff}
+.influencer-menu-card h3{font-size:14px;line-height:1.4;margin:12px 0 8px}
+.influencer-menu-card p{font-size:10px;line-height:1.7;color:#9cabc4;min-height:52px}
+.influencer-menu-card small{font:8px var(--mono);letter-spacing:1px;color:#9e8cff}
+@media(max-width:700px){.influencer-menu-grid{grid-template-columns:1fr}.influencer-menu-card p{min-height:0}}
