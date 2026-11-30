@@ -19,3 +19,12 @@ GitHub Pages: Settings → Pages → Deploy from a branch → main → root.
 
 ## Safety and continuity
 Do not place API keys, access tokens, passwords, or private personal images in this public repository. Keep sensitive character reference assets in a private location. Do not replace or rewrite the existing Short Drama Skill as part of website-only changes.
+
+
+## Affiliate Agent Studio — V1 workflow specification
+- Added as module 01 in the interface, before Short Drama Studio.
+- The reference workflow is preserved in this order: STEP 1 — Content Brief; PHASE 1 — Storyboard; PHASE 2 — Prompt Creation; PHASE 3 — Publishing Content.
+- Detailed Skill draft: `skills/affiliate-agent-studio/skill.md`.
+- Website module is currently a preview. The production handoff remains disabled until the Skill is installed and tested in ChatGPT.
+- The source screenshots do not fully specify every field in Phase 3; do not invent unsupported sub-steps.
+- Ethical safeguards: no invented product claims, pricing, ratings, testimonials, or availability; clearly distinguish fictional promotional dialogue from verified customer experience.
