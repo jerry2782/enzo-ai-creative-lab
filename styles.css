@@ -127,3 +127,10 @@
 .video-placeholder p,.download-copy p{color:#aeb7ca;line-height:1.6;margin:7px 0}
 .download-copy{flex:1}
 @media(max-width:700px){.learning-grid{grid-template-columns:1fr}.learning-page{width:calc(100% - 28px);margin-top:24px}.video-placeholder,.download-panel{align-items:flex-start;flex-wrap:wrap}.topbar nav{gap:10px;flex-wrap:wrap}}
+
+/* ENZO Learning Center navigation */
+.learning-nav{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 8px}
+.learning-nav a{display:inline-flex;padding:10px 14px;border:1px solid rgba(151,177,224,.18);border-radius:999px;color:#cbd5ea;text-decoration:none;font-size:.84rem;background:rgba(13,20,38,.72);transition:.2s}
+.learning-nav a:hover{border-color:#9275ff;color:#fff;background:rgba(146,117,255,.12)}
+.learning-card[id]{scroll-margin-top:100px}
+.tutorial-section[id],h3[id]{scroll-margin-top:100px}
