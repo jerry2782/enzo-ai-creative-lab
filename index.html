@@ -39,15 +39,20 @@
 
     <section class="welcome">
       <div><div class="section-kicker">THE CREATIVE ECOSYSTEM</div><h1>Welcome to <span>your studio.</span></h1><p>Choose a creative workspace and bring your next idea to life.</p></div>
-      <div class="welcome-side"><span class="pulse"></span> 1 MODULE AVAILABLE <i>·</i> 8 WORKSPACES PLANNED</div>
+      <div class="welcome-side"><span class="pulse"></span> 1 WORKFLOW AVAILABLE <i>·</i> 1 IN DEVELOPMENT</div>
     </section>
 
     <section class="modules" id="modules">
       <div class="section-head"><div><div class="section-kicker">EXPLORE THE STUDIO</div><h2>Creative <span>modules</span></h2></div><div class="section-note">SELECT A WORKSPACE <b>↓</b></div></div>
       <div class="module-grid" id="moduleGrid">
+        <article class="module-card featured" data-module="affiliate-agent">
+          <div class="module-art art-affiliate"><div class="art-label">01 / AFFILIATE PRODUCTION</div><div class="affiliate-visual">✦</div><div class="art-word">PRODUCT<br>TO VIDEO</div></div>
+          <div class="module-info"><div><span class="module-number">01</span><h3>Affiliate Agent Studio</h3><p>Product brief, storyboard, DNA prompts, video prompts and publishing content.</p></div><span class="module-status planned">IN DEVELOPMENT</span></div>
+          <button class="module-open" data-open="affiliate-agent">Open workspace <span>↗</span></button>
+        </article>
         <article class="module-card featured" data-module="short-drama">
           <div class="module-art art-drama"><div class="art-label">01 / STORYTELLING</div><div class="art-visual"><span class="frame f1"></span><span class="frame f2"></span><span class="frame f3"></span><span class="lens">◉</span></div><div class="art-word">STORY<br>IN MOTION</div></div>
-          <div class="module-info"><div><span class="module-number">01</span><h3>Short Drama Studio</h3><p>FTV, screenplay, Character DNA, scene and video prompts.</p></div><span class="module-status available">AVAILABLE</span></div>
+          <div class="module-info"><div><span class="module-number">02</span><h3>Short Drama Studio</h3><p>FTV, screenplay, Character DNA, scene and video prompts.</p></div><span class="module-status available">AVAILABLE</span></div>
           <button class="module-open" data-open="short-drama">Open workspace <span>↗</span></button>
         </article>
         <article class="module-card" data-module="video-pro">
@@ -88,9 +93,25 @@
       </div>
     </section>
 
+
+    <section class="workspace" id="affiliateWorkspace" hidden>
+      <div class="workspace-head">
+        <div><div class="section-kicker">CHATGPT-POWERED WORKSPACE / 01</div><h2>Affiliate Agent <span>Studio</span></h2><p>Workflow produksi konten affiliate dari foto produk sampai materi publikasi. Spesifikasi workflow V1 sedang disiapkan.</p></div>
+        <button id="backAffiliate" class="secondary-btn">← Back to modules</button>
+      </div>
+      <div class="workspace-banner"><div class="workspace-banner-icon">✦</div><div><b>Four-stage guided production workflow</b><p>Ikuti alur sesuai urutan. Setiap tahap menggunakan data dan referensi yang telah disetujui sebelumnya.</p></div></div>
+      <div class="affiliate-stage-grid">
+        <article class="affiliate-stage"><span>STEP 1</span><b>Content Brief</b><p>Upload foto produk, karakter dan latar. Atur format video, model AI, mode konten, jumlah scene, durasi dan konsep.</p></article>
+        <article class="affiliate-stage"><span>PHASE 1</span><b>Storyboard</b><p>Analisis produk, hook, global production setting, timeline, aksi, camera movement dan spoken script.</p></article>
+        <article class="affiliate-stage"><span>PHASE 2</span><b>Prompt Creation</b><p>Character DNA, Product DNA, prompt video per scene, reference assignment dan production checklist.</p></article>
+        <article class="affiliate-stage"><span>PHASE 3</span><b>Publishing Content</b><p>Caption affiliate, CTA, deskripsi konten dan hashtag.</p></article>
+      </div>
+      <div class="workflow-note"><span>✦</span><div><b>Mulai project di ChatGPT</b><p>Skill Affiliate Agent Studio sedang dalam tahap penyiapan. Tombol ini belum menjalankan workflow produksi sampai Skill dipasang dan diuji.</p></div><button id="affiliateStatus" type="button" disabled>Skill sedang disiapkan</button></div>
+    </section>
+
     <section class="workspace" id="workspace" hidden>
       <div class="workspace-head">
-        <div><div class="section-kicker">CHATGPT-POWERED WORKSPACE / 01</div><h2>Short Drama <span>Studio</span></h2><p>Ruang kerja produksi cerita. Website ENZO menyiapkan perintah; pilih Skill ENZO AI CREATIVE LAB di ChatGPT sebelum memulai workflow.</p></div>
+        <div><div class="section-kicker">CHATGPT-POWERED WORKSPACE / 02</div><h2>Short Drama <span>Studio</span></h2><p>Ruang kerja produksi cerita. Website ENZO menyiapkan perintah; pilih Skill ENZO AI CREATIVE LAB di ChatGPT sebelum memulai workflow.</p></div>
         <button id="backModules" class="secondary-btn">← Back to modules</button>
       </div>
       <div class="workspace-banner"><div class="workspace-banner-icon">✦</div><div><b>One guided production workflow</b><p>Ikuti urutan resmi. Setiap tahap memiliki checkpoint persetujuan. Jangan melompati tahap atau mengubah Permanent Character DNA saat membuat variasi adegan.</p></div></div>
