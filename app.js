@@ -1,100 +1,87 @@
-const materialsWorkspace = document.getElementById('materialsWorkspace');\nconst materialsBack = document.getElementById('backMaterials');\nconst influencerWorkspace = document.getElementById('influencerWorkspace');
-const influencerBack = document.getElementById('backInfluencer');
-const affiliateWorkspace = document.getElementById('affiliateWorkspace');
-const affiliateBack = document.getElementById('backAffiliate');
-const dramaWorkspace = document.getElementById('workspace');
-const modules = document.querySelector('.modules');
-const back = document.getElementById('backModules');
+// ENZO AI CREATIVE LAB — stable navigation and workspace handlers
+(() => {
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+  const modules = $('.modules');
+  const workspaces = {
+    'short-drama': $('#workspace'),
+    'affiliate-agent': $('#affiliateWorkspace'),
+    'ai-influencer': $('#influencerWorkspace')
+  };
 
-function showWorkspace(which){
-  modules.hidden = true;
-  dramaWorkspace.hidden = which !== 'short-drama';
-  affiliateWorkspace.hidden = which !== 'affiliate-agent';
-  influencerWorkspace.hidden = which !== 'ai-influencer';
-  const target = which === 'materials-tools' ? materialsWorkspace : (which === 'affiliate-agent' ? affiliateWorkspace : (which === 'ai-influencer' ? influencerWorkspace : dramaWorkspace));
-  target.scrollIntoView({behavior:'smooth',block:'start'});
-}
-document.querySelectorAll('[data-open="materials-tools"]').forEach(button => {\n  button.addEventListener('click', () => showWorkspace('materials-tools'));\n});\ndocument.querySelectorAll('[data-open="short-drama"]').forEach(button => {
-  button.addEventListener('click', () => showWorkspace('short-drama'));
-});
-document.querySelectorAll('[data-open="affiliate-agent"]').forEach(button => {
-  button.addEventListener('click', () => showWorkspace('affiliate-agent'));
-});
-document.querySelectorAll('[data-open="ai-influencer"]').forEach(button => {
-  button.addEventListener('click', () => showWorkspace('ai-influencer'));
-});
-back.addEventListener('click', () => {
-  dramaWorkspace.hidden = true;
-  affiliateWorkspace.hidden = true;
-  influencerWorkspace.hidden = true;
-  modules.hidden = false;
-  modules.scrollIntoView({behavior:'smooth',block:'start'});
-});
-materialsBack.addEventListener('click', () => {\n  materialsWorkspace.hidden = true;\n  modules.hidden = false;\n  modules.scrollIntoView({behavior:'smooth',block:'start'});\n});\naffiliateBack.addEventListener('click', () => {
-  dramaWorkspace.hidden = true;
-  affiliateWorkspace.hidden = true;
-  modules.hidden = false;
-  modules.scrollIntoView({behavior:'smooth',block:'start'});
-});
+  function closeAllWorkspaces() {
+    Object.values(workspaces).forEach(section => { if (section) section.hidden = true; });
+  }
 
-const tutorialPlayer = document.getElementById('tutorialPlayer');
-const tutorialFrame = document.getElementById('tutorialFrame');
-const tutorialTitle = document.getElementById('tutorialPlayerTitle');
-document.querySelectorAll('[data-video]').forEach(button => {
-  button.addEventListener('click', () => {
-    const videoId = button.dataset.video;
-    const isInfluencer = Boolean(button.closest('#influencerWorkspace'));
-    const isAffiliate = Boolean(button.closest('#affiliateWorkspace'));
-    const player = isInfluencer ? document.getElementById('influencerTutorialPlayer') : (isAffiliate ? document.getElementById('affiliateTutorialPlayer') : tutorialPlayer);
-    const frame = isInfluencer ? document.getElementById('influencerTutorialFrame') : (isAffiliate ? document.getElementById('affiliateTutorialFrame') : tutorialFrame);
-    const title = isInfluencer ? document.getElementById('influencerTutorialPlayerTitle') : (isAffiliate ? document.getElementById('affiliateTutorialPlayerTitle') : tutorialTitle);
-    title.textContent = button.dataset.title || 'Video tutorial';
-    frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(videoId) + '?autoplay=1&rel=0';
-    player.hidden = false;
-    player.scrollIntoView({behavior:'smooth',block:'center'});
+  function showWorkspace(name) {
+    const target = workspaces[name];
+    if (!target || !modules) return;
+    modules.hidden = true;
+    closeAllWorkspaces();
+    target.hidden = false;
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  $$('[data-open="materials-tools"]').forEach(button => {
+    button.addEventListener('click', () => { window.location.href = 'materials.html'; });
   });
-});
-document.getElementById('closeTutorialPlayer').addEventListener('click', () => {
-  tutorialFrame.src = '';
-  tutorialPlayer.hidden = true;
-});
+  Object.keys(workspaces).forEach(name => {
+    $$('[data-open="' + name + '"]').forEach(button => {
+      button.addEventListener('click', () => showWorkspace(name));
+    });
+  });
 
-document.getElementById('startWorkflow').addEventListener('click', () => {
-  window.open('https://chatgpt.com/?q=%40', '_blank', 'noopener');
-  const button = document.getElementById('startWorkflow');
-  const original = button.textContent;
-  button.textContent = 'Pemilih Skill dibuka ↗';
-  const status = document.getElementById('handoffStatus');
-  if (status) status.textContent = 'Pilih Skill ENZO AI CREATIVE LAB dari daftar, lalu kirim START. Website tidak dapat memilih Skill secara otomatis.';
-  window.setTimeout(() => { button.textContent = original; }, 5000);
-});
+  function backToModules(buttonId) {
+    const button = $('#' + buttonId);
+    if (!button) return;
+    button.addEventListener('click', () => {
+      closeAllWorkspaces();
+      if (modules) {
+        modules.hidden = false;
+        modules.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  }
+  ['backModules', 'backAffiliate', 'backInfluencer'].forEach(backToModules);
 
-document.getElementById('closeAffiliateTutorialPlayer').addEventListener('click', () => {
-  document.getElementById('affiliateTutorialFrame').src = '';
-  document.getElementById('affiliateTutorialPlayer').hidden = true;
-});
+  const players = [
+    { scope: '#workspace', player: '#tutorialPlayer', frame: '#tutorialFrame', title: '#tutorialPlayerTitle', close: '#closeTutorialPlayer' },
+    { scope: '#affiliateWorkspace', player: '#affiliateTutorialPlayer', frame: '#affiliateTutorialFrame', title: '#affiliateTutorialPlayerTitle', close: '#closeAffiliateTutorialPlayer' },
+    { scope: '#influencerWorkspace', player: '#influencerTutorialPlayer', frame: '#influencerTutorialFrame', title: '#influencerTutorialPlayerTitle', close: '#closeInfluencerTutorialPlayer' }
+  ];
 
-document.getElementById('startAffiliateWorkflow').addEventListener('click', () => {
-  window.open('https://chatgpt.com/?q=%40', '_blank', 'noopener');
-  const status = document.getElementById('affiliateHandoffStatus');
-  if (status) status.textContent = 'ChatGPT terbuka — gunakan @ untuk memilih Skill Affiliate Agent Studio.';
-});
+  $$('[data-video]').forEach(button => {
+    button.addEventListener('click', () => {
+      const config = players.find(item => button.closest(item.scope));
+      if (!config) return;
+      const player = $(config.player), frame = $(config.frame), title = $(config.title);
+      if (!player || !frame || !title) return;
+      title.textContent = button.dataset.title || 'Video tutorial';
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(button.dataset.video || '') + '?autoplay=1&rel=0';
+      player.hidden = false;
+      player.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
 
-influencerBack.addEventListener('click', () => {
-  dramaWorkspace.hidden = true;
-  affiliateWorkspace.hidden = true;
-  influencerWorkspace.hidden = true;
-  modules.hidden = false;
-  modules.scrollIntoView({behavior:'smooth',block:'start'});
-});
+  players.forEach(config => {
+    const close = $(config.close), player = $(config.player), frame = $(config.frame);
+    if (close && player && frame) close.addEventListener('click', () => {
+      frame.src = '';
+      player.hidden = true;
+    });
+  });
 
-document.getElementById('startInfluencerWorkflow').addEventListener('click', () => {
-  window.open('https://chatgpt.com/?q=%40', '_blank', 'noopener');
-  const status = document.getElementById('influencerHandoffStatus');
-  if (status) status.textContent = 'ChatGPT terbuka — gunakan @ untuk memilih Skill AI Influencer Studio.';
-});
-
-document.getElementById('closeInfluencerTutorialPlayer').addEventListener('click', () => {
-  document.getElementById('influencerTutorialFrame').src = '';
-  document.getElementById('influencerTutorialPlayer').hidden = true;
-});
+  [
+    ['startWorkflow', 'handoffStatus', 'Pilih Skill ENZO AI CREATIVE LAB dari daftar, lalu kirim START. Website tidak dapat memilih Skill secara otomatis.'],
+    ['startAffiliateWorkflow', 'affiliateHandoffStatus', 'ChatGPT terbuka — gunakan @ untuk memilih Skill Affiliate Agent Studio.'],
+    ['startInfluencerWorkflow', 'influencerHandoffStatus', 'ChatGPT terbuka — gunakan @ untuk memilih Skill AI Influencer Studio.']
+  ].forEach(([buttonId, statusId, message]) => {
+    const button = $('#' + buttonId);
+    if (!button) return;
+    button.addEventListener('click', () => {
+      window.open('https://chatgpt.com/?q=%40', '_blank', 'noopener');
+      const status = $('#' + statusId);
+      if (status) status.textContent = message;
+    });
+  });
+})();
