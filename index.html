@@ -45,6 +45,11 @@
     <section class="modules" id="modules">
       <div class="section-head"><div><div class="section-kicker">EXPLORE THE STUDIO</div><h2>Creative <span>modules</span></h2></div><div class="section-note">SELECT A WORKSPACE <b>↓</b></div></div>
       <div class="module-grid" id="moduleGrid">
+        <article class="module-card featured" data-module="ai-influencer">
+          <div class="module-art art-influencer"><div class="art-label">00 / AI CHARACTER & CREATOR</div><div class="influencer-visual">✧</div><div class="art-word">CREATE<br>YOUR ICON</div></div>
+          <div class="module-info"><div><span class="module-number">01</span><h3>AI Influencer Studio</h3><p>Create AI characters, extract Character & Outfit DNA, and produce consistent photo and video prompts.</p></div><span class="module-status available">V1.0 READY</span></div>
+          <button class="module-open" data-open="ai-influencer">Open workspace <span>↗</span></button>
+        </article>
         <article class="module-card featured" data-module="affiliate-agent">
           <div class="module-art art-affiliate"><div class="art-label">01 / AFFILIATE PRODUCTION</div><div class="affiliate-visual">✦</div><div class="art-word">PRODUCT<br>TO VIDEO</div></div>
           <div class="module-info"><div><span class="module-number">01</span><h3>Affiliate Agent Studio</h3><p>Product brief, storyboard, DNA prompts, video prompts and publishing content.</p></div><span class="module-status planned">IN DEVELOPMENT</span></div>
@@ -93,6 +98,24 @@
       </div>
     </section>
 
+
+    <section class="workspace" id="influencerWorkspace" hidden>
+      <div class="workspace-head">
+        <div><div class="section-kicker">CHATGPT-POWERED WORKSPACE / 01</div><h2>AI Influencer <span>Studio</span></h2><p>Bangun karakter AI, buat Character DNA dan Outfit DNA, lalu produksi foto atau video dengan identitas yang konsisten.</p></div>
+        <button id="backInfluencer" class="secondary-btn">← Back to modules</button>
+      </div>
+      <div class="workspace-banner"><div class="workspace-banner-icon">✧</div><div><b>Three guided workflows</b><p>Pilih salah satu menu. Seluruh proses produksi dipandu oleh Skill AI Influencer Studio di ChatGPT.</p></div></div>
+      <div class="influencer-menu-grid">
+        <article class="influencer-menu-card"><span>01</span><h3>Create AI Influencer</h3><p>Buat karakter baru melalui Character Bible dan Permanent Character DNA.</p><small>CHARACTER CREATION</small></article>
+        <article class="influencer-menu-card"><span>02</span><h3>Create Character DNA Sheet</h3><p>Upload gambar referensi untuk menganalisis Character DNA dan Outfit DNA.</p><small>DNA EXTRACTION</small></article>
+        <article class="influencer-menu-card"><span>03</span><h3>Create Photo or Video AI Influencer</h3><p>Gunakan karakter dan outfit tersimpan untuk membuat prompt foto atau video.</p><small>CONTENT PRODUCTION</small></article>
+      </div>
+      <section class="tutorial-section">
+        <div class="workflow-heading"><div><div class="section-kicker">LEARN AS YOU CREATE</div><h3>Video tutorial ENZO</h3></div><span class="flow-tag">TUTORIAL HUB</span></div>
+        <p class="tutorial-intro">Tutorial resmi dapat ditambahkan di sini saat video panduan AI Influencer Studio tersedia.</p>
+      </section>
+      <div class="workflow-note"><span>✦</span><div><b>Lanjutkan produksi di ChatGPT</b><p id="influencerHandoffStatus">Pilih Skill AI Influencer Studio, lalu mulai dari menu utama.</p></div><button id="startInfluencerWorkflow">Lanjutkan ke ChatGPT ↗</button></div>
+    </section>
 
     <section class="workspace" id="affiliateWorkspace" hidden>
       <div class="workspace-head">
