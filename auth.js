@@ -48,10 +48,6 @@ adminForm.addEventListener('submit',async e=>{
  finally{adminSubmit.disabled=false;}
 });
 
-async function sendMemberAccessEmail(email){
- const {error}=await supabase.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:'https://jerry2782.github.io/enzo-ai-creative-lab/?auth=verified'}});
- if(error)throw error;
-}
 
 if(checkout){
  checkout.addEventListener('submit',async e=>{
@@ -77,14 +73,7 @@ async function handleReturn(){
  const params=new URLSearchParams(location.search);
  if(params.get('payment')==='finish'){
   const email=sessionStorage.getItem('enzo_pending_email');
-  const order=sessionStorage.getItem('enzo_pending_order');
-  if(email){
-   setCheckoutMessage('Pembayaran sedang diverifikasi. Mengirim tautan verifikasi email…','info');
-   try{await sendMemberAccessEmail(email);setCheckoutMessage('Periksa email '+email+' untuk tautan verifikasi dan akses member. Akun akan terbuka setelah pembayaran terkonfirmasi dan email diverifikasi.','success');}
-   catch(e){setCheckoutMessage('Pembayaran kembali ke website. Jika pembayaran berhasil, minta tautan akses melalui email. '+(e.message||''),'error');}
-  }else{
-   setCheckoutMessage('Kembali dari halaman pembayaran. Periksa email yang digunakan saat checkout untuk verifikasi dan bukti transaksi.','info');
-  }
+  setCheckoutMessage('Terima kasih. Pembayaran sedang dikonfirmasi oleh Midtrans. Setelah terverifikasi, tautan aktivasi dan bukti pembayaran akan dikirim ke '+(email||'email checkout')+'.','info');
   history.replaceState({},'',location.pathname+'#membership');
  }
  if(params.get('auth')==='verified'){
