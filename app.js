@@ -143,8 +143,8 @@
   document.querySelectorAll('[data-open="short-drama"],[data-open="affiliate-agent"],[data-open="ai-influencer"]').forEach(el=>el.addEventListener('click',e=>{
     e.preventDefault();
     const key=el.dataset.open, cfg=descriptions[key];
-    if(!cfg||!window.enzoRequireLifetimeAccess)return;
-    window.enzoRequireLifetimeAccess().then(ok=>{
+    if(!cfg||!window.enzoRequireModuleAccess)return;
+    window.enzoRequireModuleAccess(key).then(ok=>{
       if(!ok)return;
       $('#studioWorkspaceTitle').textContent=cfg.title;
       $('#studioWorkspaceDescription').textContent=cfg.description;
