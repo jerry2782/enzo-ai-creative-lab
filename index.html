@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#070b17">
   <title>ENZO AI CREATIVE LAB — Imagine • Create • Produce</title>
-  <link rel="stylesheet" href="styles.css?v=17">
+  <link rel="stylesheet" href="styles.css?v=18">
 
 <style>
 .member-dashboard,.inline-member-panel{width:min(1120px,88vw);margin:34px auto 0}
@@ -17,7 +17,11 @@
 #modules .module-grid{scroll-margin-top:90px}
 @media(max-width:700px){.member-dashboard,.inline-member-panel{width:90vw}.inline-member-panel{padding:16px}.inline-learning-grid{grid-template-columns:1fr}}
 </style>
-</head>
+<style>
+.tutorial-link-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+.tutorial-watch-btn{min-height:48px;opacity:.58;cursor:not-allowed}
+.tutorial-link-status{font-size:.82rem;color:#9eabc2}
+</style>\n</head>
 <body>
   <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
   <header class="topbar">
@@ -163,6 +167,12 @@
           <div class="video-placeholder-icon">▶</div>
           <div><b>Video tutorial Short Drama Studio</b><p>Video panduan akan ditampilkan di area ini setelah tautan video resmi ditambahkan.</p></div>
         </div>
+        <div class="tutorial-link-row">
+          <button class="secondary-btn tutorial-watch-btn" id="watchStudioTutorial" type="button" disabled aria-disabled="true">
+            ▶ LIHAT VIDEO TUTORIAL
+          </button>
+          <span class="tutorial-link-status" id="studioTutorialLinkStatus">Video segera tersedia</span>
+        </div>
       </div>
       <div class="lc-actions"><a class="primary-btn" id="launchStudioSkill" href="https://chatgpt.com/" target="_blank" rel="noopener">LANJUTKAN KE CHATGPT ↗</a><button class="secondary-btn" type="button" data-back-dashboard>← Kembali ke modul</button></div>
       <p class="tutorial-player-note">Pelajari panduan video di sini, lalu lanjutkan proses produksi menggunakan Skill ENZO di ChatGPT.</p>
@@ -171,7 +181,7 @@
     <section class="about" id="about"><div class="section-kicker">OUR CREATIVE PRINCIPLE</div><h2>Ideas deserve<br><span>a world of their own.</span></h2><p>ENZO AI CREATIVE LAB brings creative workflows into one focused studio — from the first spark of an idea to the final production plan.</p><div class="about-sign">ENZO <span>AI CREATIVE LAB</span></div></section>
   </main>
   <footer><span>© 2026 ENZO AI CREATIVE LAB</span><span>IMAGINE • CREATE • PRODUCE</span><span><a href="mailto:jerry27resi@gmail.com">Kontak</a> · <a href="#inlineLearning" data-open="learning-center" data-member-nav hidden>Learning Center</a> · <a href="terms.html">Syarat & Ketentuan</a> · <a href="privacy.html">Privasi</a> · <a href="refund.html">Refund</a></span></footer>
-  <script src="app.js?v=16"></script>
+  <script src="app.js?v=17"></script>
   <script type="module" src="auth.js?v=10"></script>
 </body>
 </html>
