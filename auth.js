@@ -150,31 +150,54 @@ async function refreshMemberState(){
   if(membership)membership.hidden=false;
   return;
  }
- const [{data:profile},{data:member}] = await Promise.all([
-  supabase.from('profiles').select('full_name,role').eq('id',user.id).maybeSingle(),
-  supabase.from('memberships').select('status').eq('user_id',user.id).maybeSingle()
- ]);
+ const {data:profile}=await supabase.from('profiles').select('full_name,role').eq('id',user.id).maybeSingle();
  if(profile?.role==='admin')return;
+ if(user.email){
+  await supabase.rpc('link_enzo_paid_orders_for_current_user').catch(err=>console.warn('Paid order linking:',err));
+ }
+ const [{data:member},{data:access}] = await Promise.all([
+  supabase.from('memberships').select('status').eq('user_id',user.id).maybeSingle(),
+  supabase.from('user_module_access').select('module_key').eq('user_id',user.id)
+ ]);
  const active=member?.status==='lifetime';
- if(dashboard)dashboard.hidden=!active;
- if(modules)modules.hidden=!active;
- document.querySelectorAll('[data-member-nav]').forEach(el=>el.hidden=!active);
- if(membership)membership.hidden=active;
- if(active){
+ const moduleKeys=(access||[]).map(x=>x.module_key);
+ const hasAccess=active||moduleKeys.length>0;
+ if(dashboard)dashboard.hidden=!hasAccess;
+ if(modules)modules.hidden=!hasAccess;
+ document.querySelectorAll('[data-member-nav]').forEach(el=>el.hidden=!hasAccess);
+ if(membership)membership.hidden=hasAccess;
+ document.querySelectorAll('#moduleGrid [data-module]').forEach(card=>{
+  const key=card.dataset.module;
+  if(key==='materials-tools')return;
+  const unlocked=active||moduleKeys.includes(key);
+  card.classList.toggle('module-locked',!unlocked);
+  const status=card.querySelector('.module-status');
+  if(status&&status.textContent.trim()==='AVAILABLE'&&!unlocked)status.textContent='LOCKED';
+  else if(status&&status.textContent.trim()==='LOCKED'&&unlocked)status.textContent='AVAILABLE';
+ });
+ if(hasAccess){
   const name=profile?.full_name||user.user_metadata?.full_name||user.email||'Member';
   const nameEl=document.querySelector('#dashboardMemberName');
   if(nameEl)nameEl.textContent=name;
  }
+ window.enzoMemberAccess={lifetime:active,modules:moduleKeys};
 }
+
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-window.enzoRequireLifetimeAccess=async function(){
+window.enzoRequireLifetimeAccess=async function(){return window.enzoRequireModuleAccess('all');};
+window.enzoRequireModuleAccess=async function(moduleKey){
  try{
   const {data:{user}}=await supabase.auth.getUser();
-  if(!user){setCheckoutMessage('Silakan selesaikan pembelian Lifetime dan verifikasi email terlebih dahulu.','info');membership?.scrollIntoView({behavior:'smooth',block:'start'});return false;}
-  const {data:member,error}=await supabase.from('memberships').select('status').eq('user_id',user.id).maybeSingle();
-  if(error||member?.status!=='lifetime'){setCheckoutMessage('Akses modul akan terbuka setelah pembayaran berhasil dan email diverifikasi.','info');membership?.scrollIntoView({behavior:'smooth',block:'start'});return false;}
+  if(!user){setCheckoutMessage('Silakan login atau pilih paket modul terlebih dahulu.','info');membership?.scrollIntoView({behavior:'smooth',block:'start'});return false;}
+  const [{data:member,error:memberError},{data:access,error:accessError}]=await Promise.all([
+   supabase.from('memberships').select('status').eq('user_id',user.id).maybeSingle(),
+   supabase.from('user_module_access').select('module_key').eq('user_id',user.id)
+  ]);
+  if(memberError||accessError)throw memberError||accessError;
+  const allowed=member?.status==='lifetime'||moduleKey==='all'||(access||[]).some(x=>x.module_key===moduleKey);
+  if(!allowed){setCheckoutMessage('Modul ini belum termasuk paket yang kamu beli. Pilih modul ini di paket pembelian atau aktifkan Lifetime All Access.','info');membership?.scrollIntoView({behavior:'smooth',block:'start'});return false;}
   return true;
- }catch(e){console.error('Lifetime access check',e);return false;}
+ }catch(e){console.error('Module access check',e);return false;}
 };
 supabase.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){adminModal.hidden=false;document.body.classList.add('auth-open');showAuthForm(newPasswordForm);showAdminMessage('Tautan pemulihan berhasil diverifikasi. Silakan buat password baru.','success');}setTimeout(refreshMemberState,0);});
 handleReturn().then(refreshMemberState).catch(e=>console.error('Member session check',e));
