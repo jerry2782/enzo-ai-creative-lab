@@ -9,6 +9,43 @@ const checkoutMessage=document.querySelector('#checkoutMessage');
 const membership=document.querySelector('#membership');
 const profileButton=document.querySelector('.profile');
 const setCheckoutMessage=(text,kind='')=>{if(checkoutMessage){checkoutMessage.textContent=text;checkoutMessage.dataset.kind=kind;}};
+const moduleCheckout=document.querySelector('#moduleCheckoutForm');
+const moduleMessage=document.querySelector('#moduleCheckoutMessage');
+const moduleChecks=[...(moduleCheckout?.querySelectorAll('input[name="selected_modules"]')||[])];
+const moduleCount=document.querySelector('#moduleSelectionCount');
+const moduleTotal=document.querySelector('#moduleSelectionTotal');
+const moduleSubmit=document.querySelector('#moduleCheckoutSubmit');
+const formatRupiah=value=>'Rp'+Number(value||0).toLocaleString('id-ID');
+function updateModuleTotal(){
+ const count=moduleChecks.filter(x=>x.checked).length;
+ if(moduleCount)moduleCount.textContent=count+' modul dipilih';
+ if(moduleTotal)moduleTotal.textContent=formatRupiah(count*75000);
+ if(moduleSubmit){moduleSubmit.disabled=count===0;moduleSubmit.textContent=count?'LANJUTKAN — '+formatRupiah(count*75000)+' ↗':'PILIH MODUL UNTUK MELANJUTKAN ↗';}
+}
+moduleChecks.forEach(x=>x.addEventListener('change',updateModuleTotal));
+updateModuleTotal();
+const setModuleMessage=(message,kind='')=>{if(moduleMessage){moduleMessage.textContent=message;moduleMessage.dataset.kind=kind;}};
+if(moduleCheckout){
+ moduleCheckout.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const selected_modules=moduleChecks.filter(x=>x.checked).map(x=>x.value);
+  const full_name=moduleCheckout.elements.full_name.value.trim();
+  const email=moduleCheckout.elements.email.value.trim().toLowerCase();
+  const phone=moduleCheckout.elements.phone.value.trim();
+  if(!selected_modules.length){setModuleMessage('Pilih minimal satu modul.','error');return;}
+  if(full_name.length<2||phone.replace(/\\D/g,'').length<8){setModuleMessage('Periksa nama dan nomor HP.','error');return;}
+  moduleSubmit.disabled=true;moduleSubmit.textContent='MENYIAPKAN PEMBAYARAN…';setModuleMessage('Menyiapkan pesanan modul…');
+  try{
+   const {data,error}=await supabase.functions.invoke('checkout-modules',{body:{full_name,email,phone,selected_modules}});
+   if(error)throw error;
+   if(!data?.success||!data?.redirect_url)throw new Error(data?.error||'Tautan pembayaran belum tersedia.');
+   sessionStorage.setItem('enzo_pending_email',email);
+   sessionStorage.setItem('enzo_pending_order',data.order_number);
+   window.location.assign(data.redirect_url);
+  }catch(err){setModuleMessage(err.message||'Checkout modul gagal. Silakan coba kembali.','error');updateModuleTotal();}
+ });
+}
+
 
 const adminModal=document.createElement('div');
 adminModal.className='auth-overlay';adminModal.hidden=true;
