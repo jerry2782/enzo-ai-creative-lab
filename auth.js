@@ -116,7 +116,7 @@ async function handleReturn(){
  const params=new URLSearchParams(location.search);
  if(params.get('payment')==='finish'){
   const email=sessionStorage.getItem('enzo_pending_email');
-  setCheckoutMessage('Terima kasih. Pembayaran sedang dikonfirmasi oleh Midtrans. Setelah terverifikasi, tautan aktivasi dan bukti pembayaran akan dikirim ke '+(email||'email checkout')+'.','info');
+  setCheckoutMessage('Terima kasih. Pembayaran sedang dikonfirmasi oleh Midtrans. Setelah status pembayaran terverifikasi, sistem akan mengirim tautan aktivasi ke '+(email||'email checkout')+'. Jika email belum tiba, jangan membayar ulang; hubungi dukungan.,'info');
   history.replaceState({},'',location.pathname+'#membership');
  }
  if(params.get('auth')==='verified'){
