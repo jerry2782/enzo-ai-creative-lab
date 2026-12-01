@@ -144,6 +144,23 @@ form.addEventListener('submit', async event => {
       showMessage('Berhasil masuk. Mengarahkan ke pembayaran…', 'success');
     }
     await refreshAccount();
+
+    // Admin accounts go straight to the Admin Panel after successful login.
+    if (mode === 'login') {
+      const { data: { user: signedInUser } } = await supabase.auth.getUser();
+      if (signedInUser) {
+        const { data: signedInProfile, error: profileCheckError } = await supabase
+          .from('profiles')
+          .select('role')
+          .eq('id', signedInUser.id)
+          .maybeSingle();
+        if (!profileCheckError && signedInProfile?.role === 'admin') {
+          window.location.assign('admin.html');
+          return;
+        }
+      }
+    }
+
     if (pendingCheckoutAfterAuth) {
       pendingCheckoutAfterAuth = false;
       await startLifetimeCheckout();
