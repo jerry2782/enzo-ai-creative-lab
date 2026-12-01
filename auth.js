@@ -194,7 +194,7 @@ window.enzoRequireModuleAccess=async function(moduleKey){
    supabase.from('user_module_access').select('module_key').eq('user_id',user.id)
   ]);
   if(memberError||accessError)throw memberError||accessError;
-  const allowed=member?.status==='lifetime'||(moduleKey!=='all'&&(access||[]).some(x=>x.module_key===moduleKey));
+  const allowed=member?.status==='lifetime'||(moduleKey==='all'?(access||[]).length>0:(access||[]).some(x=>x.module_key===moduleKey));
   if(!allowed){setCheckoutMessage('Modul ini belum termasuk paket yang kamu beli. Pilih modul ini di paket pembelian atau aktifkan Lifetime All Access.','info');membership?.scrollIntoView({behavior:'smooth',block:'start'});return false;}
   return true;
  }catch(e){console.error('Module access check',e);return false;}
