@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#070b17">
   <title>ENZO AI CREATIVE LAB — Imagine • Create • Produce</title>
-  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body>
   <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
@@ -14,7 +14,7 @@
       <span class="brand-mark">E</span><span>ENZO <b>CREATIVE LAB</b></span>
     </a>
     <nav><a class="active" href="#home">Home</a><a href="#modules">Modules</a><a href="#membership">Membership</a><a href="materials.html">Learning Center</a><a href="#about">About</a></nav>
-    <div class="top-actions"><span class="status-dot"></span><span class="online">Studio Preview</span><button class="profile" aria-label="Profile">E</button></div>
+    <div class="top-actions"><span class="status-dot"></span><span class="online">Studio Preview</span><button class="profile" aria-label="Admin login">A</button></div>
   </header>
 
   <main id="home">
@@ -45,21 +45,25 @@
 
     <section class="membership" id="membership">
       <div class="section-kicker">MEMBERSHIP / LIFETIME ACCESS</div>
-      <div class="membership-heading"><div><h2>One pass. <span>All creative workflows.</span></h2><p>Akses pembelajaran dan workflow ENZO AI CREATIVE LAB dalam satu paket Lifetime. Dirancang untuk pemula hingga kreator yang ingin mengembangkan keterampilan produksi konten berbasis AI.</p></div><span class="membership-note">BEGINNER FRIENDLY</span></div>
+      <div class="membership-heading"><div><h2>One pass. <span>All creative workflows.</span></h2><p>Satu kali pembayaran untuk membuka seluruh modul ENZO AI CREATIVE LAB. Tidak ada biaya bulanan dan tidak perlu membuat password.</p></div><span class="membership-note">ALL ACCESS LIFETIME</span></div>
       <div class="membership-grid">
         <article class="membership-card">
-          <div class="membership-label">ENZO CREATOR PASS</div><h3>Lifetime Access</h3>
-          <p class="membership-description">Akses digital ke ekosistem pembelajaran dan studio kreatif ENZO.</p>
+          <div class="membership-label">ENZO ALL ACCESS PASS</div><h3>Lifetime Membership</h3>
+          <p class="membership-description">Seluruh studio, workflow, Learning Center, tutorial, dan materi member dalam satu paket.</p>
           <div class="price-line"><span>Harga normal</span><strong>Rp490.000</strong></div>
           <div class="promo-price"><small>Harga promo perkenalan*</small><strong>Rp99.000</strong></div>
-          <ul><li>Short Drama Studio</li><li>Affiliate Agent Studio</li><li>AI Influencer Studio</li><li>Learning Center dan materi pembelajaran</li><li>Tutorial instalasi Skill dan panduan tools</li><li>Download paket Skill ENZO setelah tersedia</li></ul>
-          <button class="membership-cta" id="purchaseLifetime" type="button">Uji Pembayaran Sandbox ↗</button>
-          <p class="membership-footnote">*Harga promo hanya berlaku saat program promo diaktifkan dan kuota masih tersedia. Pengujian pembayaran saat ini menggunakan Midtrans Sandbox dan tidak memproses pembayaran uang sungguhan.</p>
+          <ul><li>Short Drama Studio</li><li>Affiliate Agent Studio</li><li>AI Influencer Studio</li><li>Video Pro, Music Lab, Podcast, Animation dan modul berikutnya</li><li>Learning Center dan materi pembelajaran</li><li>Tutorial instalasi Skill dan panduan tools</li><li>Download paket Skill ENZO setelah tersedia</li></ul>
         </article>
-        <aside class="membership-details">
-          <div class="membership-detail"><span>01 / FORMAT</span><b>Akses digital Lifetime</b><p>Bukan produk fisik dan tidak ada pengiriman barang.</p></div>
-          <div class="membership-detail"><span>02 / UNTUK SIAPA</span><b>Pemula dan kreator</b><p>Belajar bertahap dengan panduan yang mudah diikuti.</p></div>
-          <div class="membership-detail"><span>03 / CARA MENDAPATKAN AKSES</span><b>Verifikasi pembelian</b><p>Akses member diberikan setelah pembayaran berhasil diverifikasi dan akun terdaftar.</p></div>
+        <aside class="membership-details checkout-card">
+          <div class="checkout-heading"><span>CHECKOUT / MEMBER REGISTRATION</span><h3>Aktifkan akses Lifetime kamu</h3><p>Isi data yang benar. Setelah pembayaran berhasil, periksa email untuk verifikasi dan bukti pembayaran.</p></div>
+          <form id="lifetimeCheckoutForm" class="lifetime-checkout-form">
+            <label>Nama lengkap<input name="full_name" type="text" autocomplete="name" required minlength="2" maxlength="120" placeholder="Masukkan nama lengkap"></label>
+            <label>Email aktif<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="nama@email.com"></label>
+            <label>Nomor HP / WhatsApp<input name="phone" type="tel" autocomplete="tel" required maxlength="30" placeholder="08xxxxxxxxxx"></label>
+            <button class="membership-cta checkout-submit" type="submit">LANJUTKAN KE PEMBAYARAN ↗</button>
+            <p class="membership-footnote">Akun dibuat otomatis dari data ini. Tidak perlu username atau password. Akses seluruh modul dibuka setelah pembayaran dan verifikasi email berhasil.</p>
+            <div id="checkoutMessage" class="checkout-message" role="status" aria-live="polite"></div>
+          </form>
           <div class="membership-contact"><b>Informasi & bantuan</b><a href="mailto:jerry27resi@gmail.com">jerry27resi@gmail.com</a><small>ENZO AI CREATIVE LAB · Labuan Bajo, Nusa Tenggara Timur, Indonesia</small></div>
         </aside>
       </div>
@@ -130,7 +134,7 @@
     <section class="about" id="about"><div class="section-kicker">OUR CREATIVE PRINCIPLE</div><h2>Ideas deserve<br><span>a world of their own.</span></h2><p>ENZO AI CREATIVE LAB brings creative workflows into one focused studio — from the first spark of an idea to the final production plan.</p><div class="about-sign">ENZO <span>AI CREATIVE LAB</span></div></section>
   </main>
   <footer><span>© 2026 ENZO AI CREATIVE LAB</span><span>IMAGINE • CREATE • PRODUCE</span><span><a href="mailto:jerry27resi@gmail.com">Kontak</a> · <a href="materials.html">Learning Center</a> · <a href="terms.html">Syarat & Ketentuan</a> · <a href="privacy.html">Privasi</a> · <a href="refund.html">Refund</a></span></footer>
-  <script src="app.js?v=13"></script>
-  <script type="module" src="auth.js?v=6"></script>
+  <script src="app.js?v=14"></script>
+  <script type="module" src="auth.js?v=7"></script>
 </body>
 </html>
