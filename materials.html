@@ -4,33 +4,96 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#070b17">
-  <title>ENZO Learning Center — Member Access</title>
-  <link rel="stylesheet" href="styles.css?v=13">
+  <title>ENZO Learning Center — Member Area</title>
+  <link rel="stylesheet" href="styles.css?v=16">
+  <style>
+    .lc-page{width:min(1120px,calc(100% - 40px));margin:0 auto;padding:76px 0 90px}
+    .lc-hero{padding:12px 0 38px;border-bottom:1px solid rgba(160,180,220,.16)}
+    .lc-hero h1{font-size:clamp(2.7rem,8vw,5rem);line-height:1.02;margin:18px 0}
+    .lc-hero h1 span{color:#8b75ff}
+    .lc-hero p{max-width:760px;color:#aab6ce;font-size:1.08rem;line-height:1.8}
+    .lc-state{margin:36px 0;padding:30px;border:1px solid rgba(70,220,185,.38);border-radius:24px;background:linear-gradient(135deg,rgba(5,95,92,.28),rgba(16,35,67,.78));}
+    .lc-state .state-label{color:#65e5c7;letter-spacing:.18em;font-size:.76rem;font-weight:700}
+    .lc-state h2{font-size:clamp(1.8rem,5vw,2.6rem);margin:14px 0 8px}
+    .lc-state p{color:#b8c6dc;line-height:1.7;margin:0}
+    .lc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+    .lc-card{padding:24px;border:1px solid rgba(130,160,220,.22);border-radius:20px;background:rgba(17,31,58,.72)}
+    .lc-card .num{color:#9a8bff;font-size:.75rem;letter-spacing:.16em}
+    .lc-card h3{font-size:1.25rem;margin:12px 0 8px}
+    .lc-card p{color:#aab6ce;line-height:1.65;margin:0 0 18px}
+    .lc-card small{color:#65e5c7;letter-spacing:.08em;font-weight:700}
+    .lc-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+    .lc-actions a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+    .lc-loading,.lc-denied{margin:38px 0;padding:30px;border:1px solid rgba(130,160,220,.22);border-radius:22px;background:#10213e;color:#dce7fb;text-align:center}
+    .lc-denied p{color:#aab6ce;line-height:1.7}
+    @media(max-width:650px){.lc-page{width:calc(100% - 32px);padding-top:48px}.lc-grid{grid-template-columns:1fr}.lc-state{padding:24px}}
+  </style>
 </head>
 <body>
   <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
   <header class="topbar">
     <a class="brand-mini" href="index.html" aria-label="ENZO AI CREATIVE LAB"><span class="brand-mark">E</span><span>ENZO <b>CREATIVE LAB</b></span></a>
     <nav><a href="index.html#home">Home</a><a href="index.html#modules">Modules</a><a class="active" href="materials.html">Learning Center</a><a href="index.html#membership">Membership</a></nav>
-    <div class="top-actions"><span class="status-dot"></span><span class="online">Member Area</span><a class="secondary-btn" href="index.html#membership">← Kembali</a></div>
+    <div class="top-actions"><span class="status-dot"></span><span class="online">Member Area</span><a class="secondary-btn" href="index.html#modules">← Kembali</a></div>
   </header>
-  <main class="learning-page">
-    <section class="learning-hero">
+  <main class="lc-page">
+    <section class="lc-hero">
       <div class="section-kicker">MEMBER CONTENT / LIFETIME ACCESS</div>
       <h1>ENZO <span>Learning Center</span></h1>
-      <p>Pusat materi pembelajaran, tutorial instalasi Skill, panduan tools, dan workflow produksi untuk member ENZO AI CREATIVE LAB.</p>
+      <p>Pusat pembelajaran dan panduan produksi ENZO AI CREATIVE LAB. Materi akan disusun bertahap agar member dapat belajar dari dasar hingga menjalankan workflow produksi.</p>
     </section>
-    <section class="member-lock">
-      <div class="member-lock-icon">✦</div>
-      <div class="section-kicker">MEMBER AREA / ACCESS NOT YET OPEN</div>
-      <h2>Belajar dan berkarya bersama ENZO.</h2>
-      <p>Area member dan sistem verifikasi akses sedang disiapkan. Materi, tutorial, unduhan Skill, dan workspace akan dibuka setelah pendaftaran akun serta sistem keanggotaan aktif.</p>
-      <div class="member-lock-list"><span>✓ Materi pembelajaran AI</span><span>✓ Prompt engineering & Character DNA</span><span>✓ Tutorial instalasi Skill ENZO</span><span>✓ Panduan tools dan workflow produksi</span><span>✓ Download paket Skill setelah tersedia</span><span>✓ Short Drama, Affiliate Agent & AI Influencer Studio</span></div>
-      <a class="membership-cta" href="index.html#membership">Lihat Harga & Paket Lifetime ↗</a>
-      <small>Harga normal Rp490.000. Harga promo Rp99.000 hanya berlaku setelah program resmi diaktifkan dan kuota tersedia. Pembayaran online saat ini belum dibuka.</small>
+    <div id="lcStatus" class="lc-loading" role="status" aria-live="polite">Memeriksa akun dan akses Lifetime…</div>
+    <section id="lcMemberContent" hidden>
+      <div class="lc-state">
+        <div class="state-label">✦ LIFETIME MEMBER VERIFIED</div>
+        <h2>Selamat datang, <span id="lcMemberName">Member</span>!</h2>
+        <p>Akun kamu sudah terverifikasi dan memiliki akses Lifetime. Pilih jalur belajar di bawah ini untuk menjelajahi materi ENZO.</p>
+      </div>
+      <div class="section-kicker">LEARNING PATHWAYS</div>
+      <div class="lc-grid">
+        <article class="lc-card"><div class="num">01 / AI FOUNDATION</div><h3>Dasar AI & Prompt Engineering</h3><p>Pengantar penggunaan AI, menyusun instruksi, mengembangkan ide, dan membuat prompt produksi yang terarah.</p><small>MATERI DISIAPKAN BERTAHAP</small></article>
+        <article class="lc-card"><div class="num">02 / CHARACTER DEVELOPMENT</div><h3>Character DNA & Visual Consistency</h3><p>Memahami Permanent Character DNA, Outfit DNA, variasi adegan, dan konsistensi karakter.</p><small>MATERI DISIAPKAN BERTAHAP</small></article>
+        <article class="lc-card"><div class="num">03 / TOOLS & SKILLS</div><h3>Tools & Instalasi Skill ENZO</h3><p>Panduan memilih tools, menyiapkan workflow, dan memasang Skill ENZO saat paket unduhan tersedia.</p><small>PANDUAN DAN PAKET MENYUSUL</small></article>
+        <article class="lc-card"><div class="num">04 / PRODUCTION WORKFLOW</div><h3>Workflow Produksi</h3><p>Alur kerja Short Drama, Affiliate Agent, dan AI Influencer dari brief hingga materi publikasi.</p><small>WORKFLOW TERSEDIA DI MODUL STUDIO</small></article>
+      </div>
+      <div class="lc-actions">
+        <a class="primary-btn" href="index.html#modules">JELAJAHI CREATIVE MODULES ↗</a>
+        <a class="secondary-btn" href="index.html#home">KEMBALI KE HOME</a>
+      </div>
+    </section>
+    <section id="lcDenied" class="lc-denied" hidden>
+      <h2>Akses member belum terdeteksi</h2>
+      <p>Silakan kembali ke halaman utama dan masuk menggunakan email yang sudah diverifikasi serta memiliki Lifetime Membership.</p>
+      <a class="primary-btn" href="index.html#membership">KEMBALI KE ENZO HOME ↗</a>
     </section>
   </main>
   <footer><span>© 2026 ENZO AI CREATIVE LAB</span><span>IMAGINE • CREATE • PRODUCE</span><span><a href="mailto:jerry27resi@gmail.com">Kontak pengelola</a> · <a href="terms.html">Syarat & Ketentuan</a> · <a href="privacy.html">Privasi</a> · <a href="refund.html">Refund</a></span></footer>
-  <script type="module" src="auth.js?v=2"></script>
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+    const supabase = createClient(
+      'https://uyfypvngokhfkactdslh.supabase.co',
+      'sb_publishable_N2Csy00g7Pm9hf4lPIhiUQ_uvO09oYa',
+      { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }
+    );
+    const status = document.getElementById('lcStatus');
+    const content = document.getElementById('lcMemberContent');
+    const denied = document.getElementById('lcDenied');
+    try {
+      const { data: { user }, error: userError } = await supabase.auth.getUser();
+      if (userError || !user) throw new Error('Sesi login tidak ditemukan.');
+      const [{ data: member, error: memberError }, { data: profile }] = await Promise.all([
+        supabase.from('memberships').select('status').eq('user_id', user.id).maybeSingle(),
+        supabase.from('profiles').select('full_name').eq('id', user.id).maybeSingle()
+      ]);
+      if (memberError || member?.status !== 'lifetime') throw new Error('Lifetime Membership belum terverifikasi.');
+      document.getElementById('lcMemberName').textContent = profile?.full_name || user.user_metadata?.full_name || user.email || 'Member';
+      status.hidden = true;
+      content.hidden = false;
+    } catch (error) {
+      console.warn('Learning Center access check:', error);
+      status.hidden = true;
+      denied.hidden = false;
+    }
+  </script>
 </body>
 </html>
