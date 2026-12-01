@@ -158,9 +158,26 @@ if(checkout){
  });
 }
 
+function showEmailConfirmationGate(confirmationUrl){
+ let target;
+ try{target=new URL(confirmationUrl);}catch{throw new Error('Tautan konfirmasi tidak valid.');}
+ if(target.origin!==SUPABASE_URL||target.pathname!=='/auth/v1/verify')throw new Error('Alamat konfirmasi tidak cocok dengan layanan autentikasi ENZO.');
+ const gate=document.createElement('div');
+ gate.className='auth-overlay';
+ gate.hidden=false;
+ gate.style.zIndex='100000';
+ gate.innerHTML='<section class="auth-panel" role="dialog" aria-modal="true"><div class="auth-kicker">ENZO AI CREATIVE LAB / SECURE SIGN-IN</div><h2>Konfirmasi masuk</h2><p class="auth-intro">Tekan tombol di bawah untuk melanjutkan proses masuk. Langkah ini mencegah pemindai email menggunakan tautan sekali pakai sebelum kamu membukanya.</p><button class="auth-submit" type="button">LANJUTKAN SIGN IN</button><p class="auth-intro" style="margin-top:14px">Jika kamu tidak meminta tautan ini, tutup halaman ini.</p></section>';
+ document.body.append(gate);
+ gate.querySelector('button').addEventListener('click',()=>{gate.querySelector('button').disabled=true;gate.querySelector('button').textContent='MEMVERIFIKASI…';window.location.assign(target.href);});
+}
 async function handleReturn(){
  const params=new URLSearchParams(location.search);
  const authFlow=params.get('auth');
+ const confirmLink=params.get('confirm_link');
+ if(confirmLink){
+  try{showEmailConfirmationGate(confirmLink);}catch(err){console.warn('Email confirmation gate:',err.message);setCheckoutMessage(err.message,'error');}
+  return;
+ }
  const code=params.get('code');
  const tokenHash=params.get('token_hash');
  const tokenType=params.get('type')||'email';
