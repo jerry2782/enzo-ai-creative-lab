@@ -9,6 +9,30 @@ const checkoutMessage=document.querySelector('#checkoutMessage');
 const membership=document.querySelector('#membership');
 const profileButton=document.querySelector('.profile');
 const setCheckoutMessage=(text,kind='')=>{if(checkoutMessage){checkoutMessage.textContent=text;checkoutMessage.dataset.kind=kind;}};
+const promoOffer=document.querySelector('#lifetimePromoOffer');
+async function loadLifetimeOffer(){
+ try{
+  const {data,error}=await supabase.rpc('get_public_lifetime_offer');
+  if(error)throw error;
+  const normal=document.querySelector('#lifetimeNormalPrice');
+  const price=document.querySelector('#lifetimePromoPrice');
+  const headline=document.querySelector('#lifetimePromoHeadline');
+  const message=document.querySelector('#lifetimePromoMessage');
+  const quota=document.querySelector('#lifetimePromoQuota');
+  const ends=document.querySelector('#lifetimePromoEnds');
+  if(normal)normal.textContent=formatRupiah(data?.normal_price||490000);
+  if(promoOffer)promoOffer.hidden=!data?.promo_active;
+  if(data?.promo_active){
+   if(price)price.textContent=formatRupiah(data.price);
+   if(headline)headline.textContent=data.headline||'PROMO LIFETIME ALL ACCESS';
+   if(message)message.textContent=data.message||'Penawaran terbatas.';
+   if(quota)quota.textContent='Sisa kuota: '+data.remaining_quota;
+   if(ends&&data.ends_at)ends.textContent='Berakhir: '+new Date(data.ends_at).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'});
+  }
+ }catch(err){console.warn('Lifetime offer unavailable:',err);}
+}
+loadLifetimeOffer();
+
 const moduleCheckout=document.querySelector('#moduleCheckoutForm');
 const moduleMessage=document.querySelector('#moduleCheckoutMessage');
 const moduleChecks=[...(moduleCheckout?.querySelectorAll('input[name="selected_modules"]')||[])];
