@@ -96,5 +96,14 @@ async function refreshMemberState(){
  }
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+window.enzoRequireLifetimeAccess=async function(){
+ try{
+  const {data:{user}}=await supabase.auth.getUser();
+  if(!user){setCheckoutMessage('Silakan selesaikan pembelian Lifetime dan verifikasi email terlebih dahulu.','info');membership?.scrollIntoView({behavior:'smooth',block:'start'});return false;}
+  const {data:member,error}=await supabase.from('memberships').select('status').eq('user_id',user.id).maybeSingle();
+  if(error||member?.status!=='lifetime'){setCheckoutMessage('Akses modul akan terbuka setelah pembayaran berhasil dan email diverifikasi.','info');membership?.scrollIntoView({behavior:'smooth',block:'start'});return false;}
+  return true;
+ }catch(e){console.error('Lifetime access check',e);return false;}
+};
 supabase.auth.onAuthStateChange(()=>{setTimeout(refreshMemberState,0);});
 handleReturn().then(refreshMemberState).catch(e=>console.error('Member session check',e));
