@@ -44,6 +44,7 @@ const adminLink = document.createElement('a');
 adminLink.href = 'admin.html';
 adminLink.textContent = 'Buka Admin Panel';
 adminLink.className = 'auth-signout';
+adminLink.style.cssText = 'display:block;width:100%;box-sizing:border-box;margin:12px 0 0;padding:13px 14px;text-align:center;text-decoration:none;border-radius:8px;background:#2868cf;color:#fff;font-weight:700;line-height:1.4;position:static;';
 adminLink.hidden = true;
 account.insertAdjacentElement('afterend', adminLink);
 let mode = 'login';
@@ -199,7 +200,7 @@ async function refreshAccount() {
   ]);
   if (profile?.role) role = profile.role;
   if (member?.status) membership = member.status;
-  const displayName = profile?.full_name || user.user_metadata?.full_name || user.email;
+  const displayName = profile?.full_name || user.user_metadata?.full_name || (role === 'admin' ? 'Admin ENZO' : user.email);
   account.hidden = false;
   account.textContent = `${displayName} · ${role === 'admin' ? 'Admin' : 'Member'} · Membership: ${membership === 'lifetime' ? 'Lifetime aktif' : 'Belum aktif'}`;
   signout.hidden = false;
