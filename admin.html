@@ -26,7 +26,13 @@
 <button data-tab="promo" aria-pressed="false">Promo</button>
 </div>
 <section class="panel" id="ordersPanel"><div class="panel-head"><h2>Pesanan terbaru</h2><span class="muted">Data dari orders & payments</span></div><div class="table-wrap"><table><thead><tr><th>Order</th><th>Jumlah</th><th>Status</th><th>Metode</th><th>Dibuat</th></tr></thead><tbody id="ordersRows"></tbody></table></div></section>
-<section class="panel" id="usersPanel" hidden><div class="panel-head"><h2>Pengguna terdaftar</h2><span class="muted">Email tidak ditampilkan; data profil saja</span></div><div class="table-wrap"><table><thead><tr><th>Nama</th><th>User ID</th><th>Role</th><th>Membership</th><th>Bergabung</th></tr></thead><tbody id="usersRows"></tbody></table></div></section>
+<section class="panel" id="usersPanel" hidden>
+<div class="panel-head"><h2>Pengguna terdaftar</h2><span class="muted">Cari dan lihat detail akun</span></div>
+<label for="userSearch" class="muted" style="display:block;margin:12px 0 6px">Cari nama, User ID, role, atau status Membership</label>
+<input id="userSearch" type="search" placeholder="Ketik nama atau User ID…" style="width:100%;padding:13px 14px;border-radius:10px;border:1px solid #35527b;background:#08172b;color:#edf3ff;font:inherit;margin-bottom:14px">
+<div class="table-wrap"><table><thead><tr><th>Nama</th><th>User ID</th><th>Role</th><th>Membership</th><th>Bergabung</th></tr></thead><tbody id="usersRows"></tbody></table></div>
+<div id="userDetail" class="notice" style="margin-top:16px">Pilih salah satu pengguna untuk melihat detailnya.</div>
+</section>
 <section class="panel" id="promoPanel" hidden><div class="panel-head"><h2>Kampanye promo</h2><span class="muted">Mode lihat saja pada tahap pertama</span></div><div class="table-wrap"><table><thead><tr><th>Nama</th><th>Harga normal</th><th>Harga promo</th><th>Kuota</th><th>Terjual</th><th>Reservasi</th><th>Status</th></tr></thead><tbody id="promoRows"></tbody></table></div><p class="notice">Pengaturan promo belum dapat diubah dari panel ini. Perubahan harga, kuota, atau aktivasi akan kita aktifkan setelah alur pembayaran selesai diuji.</p></section>
 </section>
 </main>
