@@ -160,26 +160,56 @@ if(checkout){
 
 async function handleReturn(){
  const params=new URLSearchParams(location.search);
- if(params.get('auth')==='member'){
-  history.replaceState({},'',location.pathname);
-  await refreshMemberState();
-  if(window.enzoMemberAccess?.lifetime){
-   closeMemberLogin();
-   document.querySelector('#memberDashboard')?.scrollIntoView({behavior:'smooth',block:'start'});
+ const authFlow=params.get('auth');
+ const code=params.get('code');
+ let session=null;
+ // Supabase may return the session in the URL fragment. Wait for auth initialization
+ // to consume it BEFORE cleaning the URL; otherwise removing the hash loses the session.
+ if(code){
+  const {data,error}=await supabase.auth.exchangeCodeForSession(code);
+  if(error)console.warn('Auth code exchange:',error.message);
+  session=data?.session||null;
+ }else{
+  const {data,error}=await supabase.auth.getSession();
+  if(error)console.warn('Auth session restore:',error.message);
+  session=data?.session||null;
+ }
+ if(authFlow==='verified'||authFlow==='member'){
+  if(session){
+   history.replaceState({},'',location.pathname);
+   await refreshMemberState();
+   if(window.enzoMemberAccess?.lifetime){
+    closeMemberLogin?.();
+    setCheckoutMessage('Email berhasil dikonfirmasi. Lifetime Membership aktif. Selamat datang di ENZO AI CREATIVE LAB!','success');
+    document.querySelector('#memberDashboard')?.scrollIntoView({behavior:'smooth',block:'start'});
+   }else{
+    setCheckoutMessage('Email berhasil dikonfirmasi dan sesi login aktif, tetapi membership belum terdeteksi. Jangan membayar ulang; hubungi dukungan.','error');
+   }
   }else{
-   openMemberLogin();
-   showMemberMessage('Login berhasil, tetapi akun ini belum memiliki Lifetime Membership aktif. Pastikan menggunakan email yang sama dengan pesanan.','error');
+   // Preserve the original URL until Supabase has had a chance to restore the session.
+   await new Promise(resolve=>setTimeout(resolve,800));
+   const {data}=await supabase.auth.getSession();
+   if(data?.session){
+    history.replaceState({},'',location.pathname);
+    await refreshMemberState();
+    if(window.enzoMemberAccess?.lifetime){
+     closeMemberLogin?.();
+     setCheckoutMessage('Email berhasil dikonfirmasi. Lifetime Membership aktif. Selamat datang!','success');
+     document.querySelector('#memberDashboard')?.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+   }else if(authFlow==='member'){
+    history.replaceState({},'',location.pathname);
+    openMemberLogin();
+    showMemberMessage('Tautan dibuka, tetapi sesi login belum terbentuk. Minta tautan login baru dan buka di browser yang sama.','error');
+   }else{
+    setCheckoutMessage('Email telah dikonfirmasi. Sesi login belum terbentuk di browser ini. Gunakan LOGIN MEMBER untuk menerima tautan masuk.','info');
+   }
   }
  }
  if(params.get('payment')==='finish'){
   const email=sessionStorage.getItem('enzo_pending_email');
   setCheckoutMessage('Terima kasih. Pembayaran sedang dikonfirmasi oleh Midtrans. Setelah status pembayaran terverifikasi, sistem akan mengirim tautan aktivasi ke '+(email||'email checkout')+'. Jika email belum tiba, jangan membayar ulang; hubungi dukungan.','info');
   history.replaceState({},'',location.pathname+'#membership');
- }
- if(params.get('auth')==='verified'){
-  history.replaceState({},'',location.pathname);
-  setCheckoutMessage('Email berhasil diverifikasi. Memeriksa status Lifetime Membership…','success');
-  await refreshMemberState();
  }
 }
 async function refreshMemberState(){
@@ -242,5 +272,5 @@ window.enzoRequireModuleAccess=async function(moduleKey){
   return true;
  }catch(e){console.error('Module access check',e);return false;}
 };
-supabase.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){adminModal.hidden=false;document.body.classList.add('auth-open');showAuthForm(newPasswordForm);showAdminMessage('Tautan pemulihan berhasil diverifikasi. Silakan buat password baru.','success');}setTimeout(refreshMemberState,0);});
+supabase.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){adminModal.hidden=false;document.body.classList.add('auth-open');showAuthForm(newPasswordForm);showAdminMessage('Tautan pemulihan berhasil diverifikasi. Silakan buat password baru.','success');}if(event==='SIGNED_IN'||event==='INITIAL_SESSION')setTimeout(refreshMemberState,100);});
 handleReturn().then(refreshMemberState).catch(e=>console.error('Member session check',e));
