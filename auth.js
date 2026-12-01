@@ -78,6 +78,52 @@ forgotForm.addEventListener('submit',async e=>{e.preventDefault();const button=f
 newPasswordForm.addEventListener('submit',async e=>{e.preventDefault();const button=newPasswordForm.querySelector('button[type=submit]');const password=newPasswordForm.elements.newPassword.value;const confirm=newPasswordForm.elements.confirmPassword.value;if(password.length<10){showAdminMessage('Password minimal 10 karakter.','error');return;}if(password!==confirm){showAdminMessage('Konfirmasi password tidak sama.','error');return;}button.disabled=true;showAdminMessage('Menyimpan password baru…');try{const {error}=await supabase.auth.updateUser({password});if(error)throw error;await supabase.auth.signOut();history.replaceState({},'',location.pathname);showAuthForm(adminForm);adminForm.elements.password.value='';showAdminMessage('Password berhasil dibuat. Silakan login menggunakan email dan password baru.','success');}catch(err){showAdminMessage(err.message||'Gagal menyimpan password baru.','error');}finally{button.disabled=false;}});
 adminModal.addEventListener('click',e=>{if(e.target===adminModal)closeAdmin();});
 profileButton?.addEventListener('click',openAdmin);
+
+const memberLoginButton=document.createElement('button');
+memberLoginButton.type='button';
+memberLoginButton.className='secondary-btn member-login-trigger';
+memberLoginButton.textContent='LOGIN MEMBER';
+memberLoginButton.addEventListener('click',openMemberLogin);
+profileButton?.parentElement?.insertBefore(memberLoginButton,profileButton);
+
+const memberModal=document.createElement('div');
+memberModal.className='auth-overlay';
+memberModal.hidden=true;
+memberModal.innerHTML=`
+<section class="auth-panel" role="dialog" aria-modal="true" aria-labelledby="memberAuthTitle">
+ <button class="auth-close" type="button" aria-label="Tutup">×</button>
+ <div class="auth-kicker">ENZO AI CREATIVE LAB / MEMBER</div>
+ <h2 id="memberAuthTitle">Login Member</h2>
+ <p class="auth-intro">Masukkan email yang digunakan saat membeli Lifetime Membership. Kami akan mengirim tautan login ke email tersebut.</p>
+ <form class="auth-form" id="memberLoginForm">
+  <label>Email member<input name="email" type="email" autocomplete="email" required placeholder="Email saat pembelian"></label>
+  <button class="auth-submit" type="submit">KIRIM TAUTAN LOGIN</button>
+ </form>
+ <div class="auth-message" role="status" aria-live="polite"></div>
+</section>`;
+document.body.append(memberModal);
+const memberForm=memberModal.querySelector('#memberLoginForm');
+const memberMessage=memberModal.querySelector('.auth-message');
+const showMemberMessage=(message,kind='')=>{memberMessage.textContent=message;memberMessage.dataset.kind=kind;};
+function openMemberLogin(){memberModal.hidden=false;document.body.classList.add('auth-open');showMemberMessage('');}
+function closeMemberLogin(){memberModal.hidden=true;document.body.classList.remove('auth-open');}
+memberModal.querySelector('.auth-close').addEventListener('click',closeMemberLogin);
+memberModal.addEventListener('click',e=>{if(e.target===memberModal)closeMemberLogin();});
+memberForm.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const button=memberForm.querySelector('button[type="submit"]');
+ const email=memberForm.elements.email.value.trim().toLowerCase();
+ button.disabled=true;showMemberMessage('Mengirim tautan login ke email…');
+ try{
+  const redirectTo=location.origin+location.pathname+'?auth=member';
+  const {error}=await supabase.auth.signInWithOtp({email,options:{emailRedirectTo:redirectTo,shouldCreateUser:false}});
+  if(error)throw error;
+  showMemberMessage('Tautan login sudah diminta. Buka email '+email+' lalu tekan tautan dari ENZO AI CREATIVE LAB. Setelah kembali ke website, dashboard akan memeriksa status Lifetime. Periksa juga folder Spam.','success');
+ }catch(err){
+  console.error('Member magic-link error:',err);
+  showMemberMessage(err.message||'Tautan login gagal dikirim. Coba lagi beberapa saat.','error');
+ }finally{button.disabled=false;}
+});
 adminForm.addEventListener('submit',async e=>{
  e.preventDefault();adminSubmit.disabled=true;showAdminMessage('Memverifikasi administrator…');
  try{
@@ -114,6 +160,17 @@ if(checkout){
 
 async function handleReturn(){
  const params=new URLSearchParams(location.search);
+ if(params.get('auth')==='member'){
+  history.replaceState({},'',location.pathname);
+  await refreshMemberState();
+  if(window.enzoMemberAccess?.lifetime){
+   closeMemberLogin();
+   document.querySelector('#memberDashboard')?.scrollIntoView({behavior:'smooth',block:'start'});
+  }else{
+   openMemberLogin();
+   showMemberMessage('Login berhasil, tetapi akun ini belum memiliki Lifetime Membership aktif. Pastikan menggunakan email yang sama dengan pesanan.','error');
+  }
+ }
  if(params.get('payment')==='finish'){
   const email=sessionStorage.getItem('enzo_pending_email');
   setCheckoutMessage('Terima kasih. Pembayaran sedang dikonfirmasi oleh Midtrans. Setelah status pembayaran terverifikasi, sistem akan mengirim tautan aktivasi ke '+(email||'email checkout')+'. Jika email belum tiba, jangan membayar ulang; hubungi dukungan.','info');
