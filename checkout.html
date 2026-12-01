@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070b17">
+<title>Checkout ENZO All Access — ENZO AI CREATIVE LAB</title><link rel="stylesheet" href="styles.css?v=23">
+<style>
+.checkout-page{width:min(760px,90vw);margin:48px auto 72px}.checkout-back{display:inline-block;margin-bottom:22px;color:#a9c2ff;text-decoration:none}
+.checkout-package-summary,.checkout-form-card{padding:24px;border:1px solid rgba(130,160,220,.24);border-radius:16px;background:linear-gradient(145deg,#101d35,#0b1425);margin-bottom:18px}
+.checkout-package-summary h1{font-size:clamp(28px,5vw,38px);margin:12px 0}.checkout-package-summary p{color:#aab8ce;line-height:1.7}
+.checkout-package-price{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid rgba(130,160,220,.18)}
+.checkout-package-price strong{font-size:clamp(24px,5vw,32px)}
+.checkout-form-card .lifetime-checkout-form{display:grid;gap:16px}.checkout-form-card .lifetime-checkout-form label{display:grid;gap:8px}
+.checkout-form-card .checkout-submit{width:100%;min-height:52px}
+@media(max-width:600px){.checkout-page{margin:30px auto 55px}.checkout-package-summary,.checkout-form-card{padding:18px}.checkout-package-price{align-items:flex-start;flex-direction:column}}
+</style></head><body>
+<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+<header class="topbar"><a class="brand-mini" href="index.html"><span class="brand-mark">E</span><span>ENZO <b>CREATIVE LAB</b></span></a><nav><a href="index.html">Home</a><a class="active" href="checkout.html">Checkout</a></nav><div class="top-actions"><span class="status-dot"></span><span class="online">All Access</span><button class="profile" aria-label="Admin login">A</button></div></header>
+<main class="checkout-page"><a class="checkout-back" href="index.html#membership">← Kembali ke halaman paket</a>
+<section class="checkout-package-summary"><div class="membership-label">ENZO ALL ACCESS PASS</div><h1>Checkout <span>All Access</span></h1><p>Satu kali pembayaran untuk membuka seluruh studio, workflow, Learning Center, tutorial, dan materi member ENZO AI CREATIVE LAB.</p>
+<div class="checkout-package-price"><span>Harga normal All Access</span><strong id="lifetimeNormalPrice">Rp490.000</strong></div>
+<div class="promo-price dynamic-promo" id="lifetimePromoOffer" hidden><span class="promo-live-label">PENAWARAN TERSEDIA</span><h4 id="lifetimePromoHeadline">PROMO LIFETIME</h4><strong id="lifetimePromoPrice">Rp—</strong><p id="lifetimePromoMessage"></p><div class="promo-remaining" id="lifetimePromoQuota"></div><small id="lifetimePromoEnds"></small></div></section>
+<section class="checkout-form-card"><div class="checkout-heading"><span>MEMBER REGISTRATION</span><h2>Beli ENZO All Access</h2><p>Isi data yang benar. Setelah pembayaran berhasil, periksa email untuk verifikasi dan bukti pembayaran.</p></div>
+<form id="lifetimeCheckoutForm" class="lifetime-checkout-form">
+<label>Nama lengkap<input name="full_name" type="text" autocomplete="name" required minlength="2" maxlength="120" placeholder="Masukkan nama lengkap"></label>
+<label>Email aktif<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="nama@email.com"></label>
+<label>Nomor HP / WhatsApp<input name="phone" type="tel" autocomplete="tel" required maxlength="30" placeholder="08xxxxxxxxxx"></label>
+<button class="membership-cta checkout-submit" type="submit">LANJUTKAN KE PEMBAYARAN ↗</button>
+<p class="membership-footnote">Akun dibuat otomatis dari data ini. Tidak perlu membuat password saat checkout. Akses seluruh studio dibuka setelah pembayaran dan verifikasi email berhasil.</p><div id="checkoutMessage" class="checkout-message" role="status" aria-live="polite"></div></form>
+<div class="membership-contact" style="margin-top:24px"><b>Informasi & bantuan</b><a href="mailto:jerry27resi@gmail.com">jerry27resi@gmail.com</a><small>ENZO AI CREATIVE LAB · Labuan Bajo, Nusa Tenggara Timur, Indonesia</small></div></section></main>
+<footer><span>© 2026 ENZO AI CREATIVE LAB</span><span>IMAGINE • CREATE • PRODUCE</span><span><a href="index.html">Kembali ke Home</a></span></footer>
+<script type="module" src="auth.js?v=15"></script></body></html>
