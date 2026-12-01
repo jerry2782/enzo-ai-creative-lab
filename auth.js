@@ -79,12 +79,7 @@ newPasswordForm.addEventListener('submit',async e=>{e.preventDefault();const but
 adminModal.addEventListener('click',e=>{if(e.target===adminModal)closeAdmin();});
 profileButton?.addEventListener('click',openAdmin);
 
-const memberLoginButton=document.createElement('button');
-memberLoginButton.type='button';
-memberLoginButton.className='secondary-btn member-login-trigger';
-memberLoginButton.textContent='LOGIN MEMBER';
-memberLoginButton.addEventListener('click',openMemberLogin);
-profileButton?.parentElement?.insertBefore(memberLoginButton,profileButton);
+// Member login button temporarily hidden while the authentication flow is being rebuilt.
 
 const memberModal=document.createElement('div');
 memberModal.className='auth-overlay';
