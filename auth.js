@@ -22,17 +22,37 @@ adminModal.innerHTML=`
   <label>Email administrator<input name="email" type="email" autocomplete="username" required placeholder="Email admin"></label>
   <label>Password<input name="password" type="password" autocomplete="current-password" required placeholder="Password admin"></label>
   <button class="auth-submit" type="submit">MASUK ADMIN PANEL</button>
+  <button class="auth-link" id="forgotPasswordLink" type="button">Lupa password?</button>
+ </form>
+ <form class="auth-form" id="forgotPasswordForm" hidden>
+  <p class="auth-intro">Masukkan email akun Aldo. Kami akan mengirim tautan untuk membuat password baru.</p>
+  <label>Email akun<input name="recoveryEmail" type="email" autocomplete="email" required placeholder="Email akun"></label>
+  <button class="auth-submit" type="submit">KIRIM TAUTAN RESET</button>
+  <button class="auth-link" id="backToLogin" type="button">Kembali ke login</button>
+ </form>
+ <form class="auth-form" id="newPasswordForm" hidden>
+  <p class="auth-intro">Buat password baru untuk akun ini.</p>
+  <label>Password baru<input name="newPassword" type="password" autocomplete="new-password" minlength="10" required placeholder="Minimal 10 karakter"></label>
+  <label>Ulangi password<input name="confirmPassword" type="password" autocomplete="new-password" minlength="10" required placeholder="Ulangi password baru"></label>
+  <button class="auth-submit" type="submit">SIMPAN PASSWORD BARU</button>
  </form>
  <div class="auth-message" role="status" aria-live="polite"></div>
 </section>`;
 document.body.append(adminModal);
 const adminForm=adminModal.querySelector('form');
 const adminMessage=adminModal.querySelector('.auth-message');
+const forgotForm=adminModal.querySelector('#forgotPasswordForm');
+const newPasswordForm=adminModal.querySelector('#newPasswordForm');
+const showAuthForm=form=>{[adminForm,forgotForm,newPasswordForm].forEach(x=>x.hidden=x!==form);};
 const adminSubmit=adminModal.querySelector('.auth-submit');
 const showAdminMessage=(s,k='')=>{adminMessage.textContent=s;adminMessage.dataset.kind=k;};
-const openAdmin=()=>{adminModal.hidden=false;document.body.classList.add('auth-open');showAdminMessage('');};
+const openAdmin=()=>{adminModal.hidden=false;document.body.classList.add('auth-open');showAuthForm(adminForm);showAdminMessage('');};
 const closeAdmin=()=>{adminModal.hidden=true;document.body.classList.remove('auth-open');};
 adminModal.querySelector('.auth-close').addEventListener('click',closeAdmin);
+adminModal.querySelector('#forgotPasswordLink').addEventListener('click',()=>{forgotForm.elements.recoveryEmail.value=adminForm.elements.email.value.trim();showAuthForm(forgotForm);showAdminMessage('');});
+adminModal.querySelector('#backToLogin').addEventListener('click',()=>{showAuthForm(adminForm);showAdminMessage('');});
+forgotForm.addEventListener('submit',async e=>{e.preventDefault();const button=forgotForm.querySelector('button[type=submit]');button.disabled=true;showAdminMessage('Mengirim tautan pemulihan…');try{const email=forgotForm.elements.recoveryEmail.value.trim().toLowerCase();const redirectTo=location.origin+location.pathname+'?auth=recovery';const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo});if(error)throw error;showAdminMessage('Jika email terdaftar, tautan untuk membuat password baru akan dikirim. Periksa Inbox dan folder Spam.','success');}catch(err){showAdminMessage(err.message||'Gagal mengirim tautan pemulihan.','error');}finally{button.disabled=false;}});
+newPasswordForm.addEventListener('submit',async e=>{e.preventDefault();const button=newPasswordForm.querySelector('button[type=submit]');const password=newPasswordForm.elements.newPassword.value;const confirm=newPasswordForm.elements.confirmPassword.value;if(password.length<10){showAdminMessage('Password minimal 10 karakter.','error');return;}if(password!==confirm){showAdminMessage('Konfirmasi password tidak sama.','error');return;}button.disabled=true;showAdminMessage('Menyimpan password baru…');try{const {error}=await supabase.auth.updateUser({password});if(error)throw error;await supabase.auth.signOut();history.replaceState({},'',location.pathname);showAuthForm(adminForm);adminForm.elements.password.value='';showAdminMessage('Password berhasil dibuat. Silakan login menggunakan email dan password baru.','success');}catch(err){showAdminMessage(err.message||'Gagal menyimpan password baru.','error');}finally{button.disabled=false;}});
 adminModal.addEventListener('click',e=>{if(e.target===adminModal)closeAdmin();});
 profileButton?.addEventListener('click',openAdmin);
 adminForm.addEventListener('submit',async e=>{
@@ -119,5 +139,5 @@ window.enzoRequireLifetimeAccess=async function(){
   return true;
  }catch(e){console.error('Lifetime access check',e);return false;}
 };
-supabase.auth.onAuthStateChange(()=>{setTimeout(refreshMemberState,0);});
+supabase.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){adminModal.hidden=false;document.body.classList.add('auth-open');showAuthForm(newPasswordForm);showAdminMessage('Tautan pemulihan berhasil diverifikasi. Silakan buat password baru.','success');}setTimeout(refreshMemberState,0);});
 handleReturn().then(refreshMemberState).catch(e=>console.error('Member session check',e));
