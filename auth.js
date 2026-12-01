@@ -89,6 +89,7 @@ async function refreshMemberState(){
  if(!user){
   if(dashboard)dashboard.hidden=true;
   if(modules)modules.hidden=true;
+  document.querySelectorAll('[data-member-nav]').forEach(el=>el.hidden=true);
   if(membership)membership.hidden=false;
   return;
  }
@@ -100,6 +101,7 @@ async function refreshMemberState(){
  const active=member?.status==='lifetime';
  if(dashboard)dashboard.hidden=!active;
  if(modules)modules.hidden=!active;
+ document.querySelectorAll('[data-member-nav]').forEach(el=>el.hidden=!active);
  if(membership)membership.hidden=active;
  if(active){
   const name=profile?.full_name||user.user_metadata?.full_name||user.email||'Member';
