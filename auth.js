@@ -135,13 +135,9 @@ form.addEventListener('submit', async event => {
         options: { data: { full_name: fullName, phone } }
       });
       if (error) throw error;
-      if (data.session) {
-        showMessage('Akun berhasil dibuat. Mengarahkan ke pembayaran…', 'success');
-      } else {
-        pendingCheckoutAfterAuth = false;
-        showMessage('Pendaftaran diterima. Periksa email untuk konfirmasi akun. Setelah konfirmasi, masuk kembali untuk melanjutkan pembayaran.', 'success');
-        return;
-      }
+      pendingCheckoutAfterAuth = false;
+      showMessage('Pendaftaran berhasil. Periksa email dan klik tautan konfirmasi. Setelah email terverifikasi, masuk kembali untuk melanjutkan pembayaran.', 'success');
+      return;
     } else {
       const { data: loginData, error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) throw error;
