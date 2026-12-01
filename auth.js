@@ -83,16 +83,28 @@ async function handleReturn(){
  }
 }
 async function refreshMemberState(){
+ const dashboard=document.querySelector('#memberDashboard');
+ const modules=document.querySelector('#modules');
  const {data:{user}}=await supabase.auth.getUser();
- if(!user)return;
- const [{data:profile},{data:member}]=await Promise.all([
+ if(!user){
+  if(dashboard)dashboard.hidden=true;
+  if(modules)modules.hidden=true;
+  if(membership)membership.hidden=false;
+  return;
+ }
+ const [{data:profile},{data:member}] = await Promise.all([
   supabase.from('profiles').select('full_name,role').eq('id',user.id).maybeSingle(),
   supabase.from('memberships').select('status').eq('user_id',user.id).maybeSingle()
  ]);
  if(profile?.role==='admin')return;
- if(member?.status==='lifetime'){
-  if(membership){membership.innerHTML='<div class="member-active-banner"><span>✦ LIFETIME MEMBER ACTIVE</span><h2>Selamat datang, '+escapeHtml(profile?.full_name||user.email||'Member')+'</h2><p>Seluruh modul ENZO AI CREATIVE LAB sudah terbuka. Selamat berkarya!</p></div>';membership.classList.add('member-active');}
-  document.querySelectorAll('.module-open[href="#membership"]').forEach(a=>{a.textContent='BUKA MODUL ↗';a.href='materials.html';});
+ const active=member?.status==='lifetime';
+ if(dashboard)dashboard.hidden=!active;
+ if(modules)modules.hidden=!active;
+ if(membership)membership.hidden=active;
+ if(active){
+  const name=profile?.full_name||user.user_metadata?.full_name||user.email||'Member';
+  const nameEl=document.querySelector('#dashboardMemberName');
+  if(nameEl)nameEl.textContent=name;
  }
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
