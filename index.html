@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#070b17">
   <title>ENZO AI CREATIVE LAB — Imagine • Create • Produce</title>
-  <link rel="stylesheet" href="styles.css?v=20">
+  <link rel="stylesheet" href="styles.css?v=21">
 
 <style>
 .member-dashboard,.inline-member-panel{width:min(1120px,88vw);margin:34px auto 0}
@@ -53,7 +53,7 @@
           <div class="hero-title">IMAGINE<span>.</span><br>CREATE<span>.</span><br>PRODUCE<span>.</span></div>
           <p class="hero-desc">Mulai dari nol. Belajar langkah demi langkah.<br>Ciptakan karya kreatif dengan bantuan AI.</p>
           <div class="hero-buttons">
-            <a class="primary-btn" href="#membership">Lihat Paket Lifetime <span>↗</span></a>
+            <a class="primary-btn" href="#membership">Lihat Paket All Access <span>↗</span></a>
             <a class="secondary-btn" href="#about">Discover ENZO</a>
           </div>
         </div>
@@ -73,41 +73,17 @@
 
     <section class="membership" id="membership">
       <div class="section-kicker">MEMBERSHIP / LIFETIME ACCESS</div>
-      <div class="membership-heading"><div><h2>One pass. <span>All creative workflows.</span></h2><p>Satu kali pembayaran untuk membuka seluruh modul ENZO AI CREATIVE LAB. Tidak ada biaya bulanan dan tidak perlu membuat password.</p></div><span class="membership-note">ALL ACCESS LIFETIME</span></div>
-      <section class="package-builder" aria-labelledby="modulePackageTitle">
-        <div class="package-builder-head">
-          <div><div class="membership-label">FLEXIBLE MODULE PASS</div><h3 id="modulePackageTitle">Pilih studio yang ingin kamu buka</h3><p>Beli hanya modul yang dibutuhkan. Setiap modul Rp75.000, akses diberikan setelah pembayaran Midtrans terverifikasi dan email dikonfirmasi.</p></div>
-          <div class="package-unit-price"><small>HARGA PER MODUL</small><strong>Rp75.000</strong></div>
-        </div>
-        <form id="moduleCheckoutForm" class="module-package-form">
-          <div class="module-package-list">
-            <label class="package-option"><input type="checkbox" name="selected_modules" value="ai-influencer"><span><b>AI Influencer Studio</b><small>Character DNA & AI creator</small></span></label>
-            <label class="package-option"><input type="checkbox" name="selected_modules" value="affiliate-agent"><span><b>Affiliate Agent Studio</b><small>Konten dan video affiliate</small></span></label>
-            <label class="package-option"><input type="checkbox" name="selected_modules" value="short-drama"><span><b>Short Drama Studio</b><small>FTV, cerita dan storyboard</small></span></label>
-            <label class="package-option"><input type="checkbox" name="selected_modules" value="video-pro"><span><b>Video Pro Studio</b><small>Perencanaan produksi video</small></span></label>
-            <label class="package-option"><input type="checkbox" name="selected_modules" value="music-lab"><span><b>Music Lab</b><small>Musik, lirik dan audio</small></span></label>
-            <label class="package-option"><input type="checkbox" name="selected_modules" value="podcast"><span><b>Podcast Studio</b><small>Naskah dan produksi podcast</small></span></label>
-            <label class="package-option"><input type="checkbox" name="selected_modules" value="animation"><span><b>Animation Studio</b><small>Karakter dan animasi</small></span></label>
-            <label class="package-option"><input type="checkbox" name="selected_modules" value="vlog"><span><b>Vlog & Travel Studio</b><small>Vlog dan dokumenter</small></span></label>
-            <label class="package-option"><input type="checkbox" name="selected_modules" value="content"><span><b>Content Factory</b><small>Konten digital dan kampanye</small></span></label>
-            <label class="package-option"><input type="checkbox" name="selected_modules" value="dreamcore"><span><b>DreamCore Studio</b><small>Visual imajinatif dan surreal</small></span></label>
-          </div>
-          <div class="package-total"><span id="moduleSelectionCount">0 modul dipilih</span><strong id="moduleSelectionTotal">Rp0</strong></div>
-          <div class="package-checkout-fields">
-            <label>Nama lengkap<input name="full_name" type="text" autocomplete="name" required minlength="2" maxlength="120" placeholder="Masukkan nama lengkap"></label>
-            <label>Email aktif<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="nama@email.com"></label>
-            <label>Nomor HP / WhatsApp<input name="phone" type="tel" autocomplete="tel" required maxlength="30" placeholder="08xxxxxxxxxx"></label>
-          </div>
-          <button class="membership-cta checkout-submit" id="moduleCheckoutSubmit" type="submit" disabled>PILIH MODUL UNTUK MELANJUTKAN ↗</button>
-          <div id="moduleCheckoutMessage" class="checkout-message" role="status" aria-live="polite"></div>
-        </form>
-      </section>
-      <div class="lifetime-offer-note"><b>Ingin semua studio sekaligus?</b><span>Lifetime All Access membuka seluruh modul dan Learning Center dalam satu kali pembayaran. Penawaran promo Lifetime akan ditampilkan ketika Super Admin mengaktifkannya.</span></div>
+      <div class="membership-heading"><div><h2>One package. <span>All creative workflows.</span></h2><p>Satu kali pembayaran untuk membuka seluruh modul ENZO AI CREATIVE LAB. Tidak ada biaya bulanan dan tidak perlu membuat password.</p></div><span class="membership-note">ALL ACCESS LIFETIME</span></div>
+      <div class="single-package-intro">
+        <div class="membership-label">ONE PACKAGE / ALL ACCESS</div>
+        <h3>Seluruh studio dalam satu paket</h3>
+        <p>Bayar satu kali Rp490.000 untuk membuka seluruh studio, workflow, dan Learning Center. Harga promo khusus hanya muncul ketika Super Admin mengaktifkannya.</p>
+      </div>
       <div class="membership-grid">
         <article class="membership-card">
           <div class="membership-label">ENZO ALL ACCESS PASS</div><h3>Lifetime Membership</h3>
           <p class="membership-description">Seluruh studio, workflow, Learning Center, tutorial, dan materi member dalam satu paket.</p>
-          <div class="price-line"><span>Harga Lifetime All Access</span><strong id="lifetimeNormalPrice">Rp490.000</strong></div>
+          <div class="price-line"><span>Harga normal All Access</span><strong id="lifetimeNormalPrice">Rp490.000</strong></div>
           <div class="promo-price dynamic-promo" id="lifetimePromoOffer" hidden>
             <span class="promo-live-label">PENAWARAN TERSEDIA</span>
             <h4 id="lifetimePromoHeadline">PROMO LIFETIME</h4>
@@ -119,7 +95,7 @@
           <ul><li>Short Drama Studio</li><li>Affiliate Agent Studio</li><li>AI Influencer Studio</li><li>Video Pro, Music Lab, Podcast, Animation dan modul berikutnya</li><li>Learning Center dan materi pembelajaran</li><li>Tutorial instalasi Skill dan panduan tools</li><li>Download paket Skill ENZO setelah tersedia</li></ul>
         </article>
         <aside class="membership-details checkout-card">
-          <div class="checkout-heading"><span>CHECKOUT / MEMBER REGISTRATION</span><h3>Aktifkan akses Lifetime kamu</h3><p>Isi data yang benar. Setelah pembayaran berhasil, periksa email untuk verifikasi dan bukti pembayaran.</p></div>
+          <div class="checkout-heading"><span>CHECKOUT / MEMBER REGISTRATION</span><h3>Beli ENZO All Access</h3><p>Isi data yang benar. Setelah pembayaran berhasil, periksa email untuk verifikasi dan bukti pembayaran.</p></div>
           <form id="lifetimeCheckoutForm" class="lifetime-checkout-form">
             <label>Nama lengkap<input name="full_name" type="text" autocomplete="name" required minlength="2" maxlength="120" placeholder="Masukkan nama lengkap"></label>
             <label>Email aktif<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="nama@email.com"></label>
@@ -233,6 +209,6 @@
   </main>
   <footer><span>© 2026 ENZO AI CREATIVE LAB</span><span>IMAGINE • CREATE • PRODUCE</span><span><a href="mailto:jerry27resi@gmail.com">Kontak</a> · <a href="#inlineLearning" data-open="learning-center" data-member-nav hidden>Learning Center</a> · <a href="terms.html">Syarat & Ketentuan</a> · <a href="privacy.html">Privasi</a> · <a href="refund.html">Refund</a></span></footer>
   <script src="app.js?v=19"></script>
-  <script type="module" src="auth.js?v=13"></script>
+  <script type="module" src="auth.js?v=14"></script>
 </body>
 </html>
