@@ -22,7 +22,8 @@ modal.innerHTML = `
       <button type="button" class="auth-tab" data-mode="register">Daftar</button>
     </div>
     <form class="auth-form">
-      <label class="auth-name" hidden>Nama lengkap<input name="full_name" autocomplete="name" placeholder="Nama lengkap"></label>
+      <label class="auth-name">Nama lengkap<input name="full_name" autocomplete="name" required minlength="2" placeholder="Nama lengkap"></label>
+      <label>Nomor HP<input name="phone" type="tel" autocomplete="tel" required placeholder="08xxxxxxxxxx"></label>
       <label>Email<input name="email" type="email" autocomplete="email" required placeholder="nama@email.com"></label>
       <label>Password<input name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="Minimal 8 karakter"></label>
       <button class="auth-submit" type="submit">Masuk</button>
@@ -66,7 +67,7 @@ function closeModal() {
 function setMode(nextMode) {
   mode = nextMode;
   modal.querySelectorAll('.auth-tab').forEach(tab => tab.classList.toggle('active', tab.dataset.mode === mode));
-  nameField.hidden = mode !== 'register';
+  nameField.hidden = false;
   form.elements.password.autocomplete = mode === 'register' ? 'new-password' : 'current-password';
   submit.textContent = mode === 'register' ? 'Buat akun' : 'Masuk';
   showMessage('');
@@ -123,13 +124,15 @@ form.addEventListener('submit', async event => {
   showMessage('Memproses akun…');
   const email = form.elements.email.value.trim();
   const password = form.elements.password.value;
+  const fullName = form.elements.full_name.value.trim();
+  const phone = form.elements.phone.value.trim();
+  if (fullName.length < 2) { showMessage('Isi nama lengkap terlebih dahulu.', 'error'); submit.disabled = false; return; }
+  if (phone.replace(/\\D/g, '').length < 8) { showMessage('Masukkan nomor HP yang valid.', 'error'); submit.disabled = false; return; }
   try {
     if (mode === 'register') {
-      const fullName = form.elements.full_name.value.trim();
-      if (!fullName) throw new Error('Isi nama lengkap terlebih dahulu.');
       const { data, error } = await supabase.auth.signUp({
         email, password,
-        options: { data: { full_name: fullName } }
+        options: { data: { full_name: fullName, phone } }
       });
       if (error) throw error;
       if (data.session) {
@@ -140,8 +143,10 @@ form.addEventListener('submit', async event => {
         return;
       }
     } else {
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      const { data: loginData, error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) throw error;
+      const { error: profileUpdateError } = await supabase.from('profiles').upsert({ id: loginData.user.id, full_name: fullName, phone }, { onConflict: 'id' });
+      if (profileUpdateError) throw profileUpdateError;
       showMessage('Berhasil masuk. Mengarahkan ke pembayaran…', 'success');
     }
     await refreshAccount();
@@ -195,7 +200,7 @@ async function refreshAccount() {
   let role = 'member';
   let membership = 'locked';
   const [{ data: profile }, { data: member }] = await Promise.all([
-    supabase.from('profiles').select('full_name, role').eq('id', user.id).maybeSingle(),
+    supabase.from('profiles').select('full_name, phone, role').eq('id', user.id).maybeSingle(),
     supabase.from('memberships').select('status').eq('user_id', user.id).maybeSingle()
   ]);
   if (profile?.role) role = profile.role;
