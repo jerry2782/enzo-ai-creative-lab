@@ -41,6 +41,7 @@ const submit = modal.querySelector('.auth-submit');
 const account = modal.querySelector('.auth-account');
 const signout = modal.querySelector('.auth-signout');
 let mode = 'login';
+let pendingCheckoutAfterAuth = false;
 
 function showMessage(text, kind = '') {
   message.textContent = text;
@@ -69,23 +70,22 @@ modal.querySelectorAll('.auth-tab').forEach(tab => tab.addEventListener('click',
 profileButton?.addEventListener('click', openModal);
 
 // Start a Lifetime checkout through the authenticated Supabase Edge Function.
-// Sandbox mode is controlled server-side by MIDTRANS_IS_PRODUCTION=false.
 const purchaseButton = document.querySelector('#purchaseLifetime');
-purchaseButton?.addEventListener('click', async () => {
-  const { data: { user }, error: userError } = await supabase.auth.getUser();
-  if (userError || !user) {
-    openModal();
-    showMessage('Silakan masuk atau daftar terlebih dahulu sebelum melanjutkan pembayaran.', 'error');
+
+async function startLifetimeCheckout() {
+  if (!purchaseButton) {
+    showMessage('Akun berhasil masuk. Silakan kembali ke halaman paket untuk melanjutkan pembayaran.', 'success');
+    closeModal();
     return;
   }
 
   purchaseButton.disabled = true;
   const originalText = purchaseButton.textContent;
   purchaseButton.textContent = 'Menyiapkan pembayaran…';
+  closeModal();
+
   try {
-    const { data, error } = await supabase.functions.invoke('create-payment', {
-      body: {}
-    });
+    const { data, error } = await supabase.functions.invoke('create-payment', { body: {} });
     if (error) throw error;
     if (!data?.success || !data?.redirect_url) {
       throw new Error(data?.error || 'Tautan pembayaran belum tersedia.');
@@ -97,6 +97,17 @@ purchaseButton?.addEventListener('click', async () => {
     purchaseButton.disabled = false;
     purchaseButton.textContent = originalText;
   }
+}
+
+purchaseButton?.addEventListener('click', async () => {
+  const { data: { user }, error: userError } = await supabase.auth.getUser();
+  if (userError || !user) {
+    pendingCheckoutAfterAuth = true;
+    openModal();
+    showMessage('Silakan masuk atau daftar. Setelah berhasil, kamu akan langsung diarahkan ke pembayaran.', 'info');
+    return;
+  }
+  await startLifetimeCheckout();
 });
 
 form.addEventListener('submit', async event => {
@@ -115,16 +126,24 @@ form.addEventListener('submit', async event => {
       });
       if (error) throw error;
       if (data.session) {
-        showMessage('Akun berhasil dibuat dan kamu sudah masuk.', 'success');
+        showMessage('Akun berhasil dibuat. Mengarahkan ke pembayaran…', 'success');
       } else {
-        showMessage('Pendaftaran diterima. Periksa email untuk konfirmasi akun sebelum masuk.', 'success');
+        pendingCheckoutAfterAuth = false;
+        showMessage('Pendaftaran diterima. Periksa email untuk konfirmasi akun. Setelah konfirmasi, masuk kembali untuk melanjutkan pembayaran.', 'success');
+        return;
       }
     } else {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) throw error;
-      showMessage('Berhasil masuk.', 'success');
+      showMessage('Berhasil masuk. Mengarahkan ke pembayaran…', 'success');
     }
     await refreshAccount();
+    if (pendingCheckoutAfterAuth) {
+      pendingCheckoutAfterAuth = false;
+      await startLifetimeCheckout();
+    } else {
+      closeModal();
+    }
   } catch (error) {
     showMessage(error.message || 'Terjadi kesalahan. Coba lagi.', 'error');
   } finally {
