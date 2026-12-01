@@ -266,3 +266,13 @@
 .package-checkout-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}.package-checkout-fields label{display:grid;gap:7px;color:#cbd7ec;font-size:11px}.package-checkout-fields input{width:100%;min-width:0;padding:12px;border:1px solid #354b6c;border-radius:7px;background:#081326;color:#fff;font:12px var(--sans)}
 #moduleCheckoutSubmit:disabled{opacity:.5;cursor:not-allowed}.lifetime-offer-note{display:grid;gap:6px;padding:16px 18px;border:1px solid #6e64ba66;border-radius:9px;background:#1a1b3b;margin-bottom:22px}.lifetime-offer-note b{font-size:13px;color:#d9d0ff}.lifetime-offer-note span{font-size:11px;line-height:1.6;color:#b4b9d2}
 @media(max-width:700px){.package-builder{padding:17px}.package-builder-head{display:block}.package-unit-price{display:inline-block;margin-top:14px}.module-package-list{grid-template-columns:1fr}.package-checkout-fields{grid-template-columns:1fr}.package-option{padding:14px}}
+
+/* LIVE LIFETIME PROMOTION */
+.dynamic-promo{margin:16px 0;padding:17px;border:1px solid #a58bff77;border-radius:10px;background:linear-gradient(135deg,#30245c,#172d53);text-decoration:none!important}
+.dynamic-promo[hidden]{display:none!important}
+.dynamic-promo .promo-live-label{display:inline-block;font:9px var(--mono);letter-spacing:1.2px;color:#d8ceff;background:#ffffff16;padding:6px 9px;border-radius:4px}
+.dynamic-promo h4{font-size:13px;letter-spacing:.7px;margin:12px 0 4px;color:#f0eaff}
+.dynamic-promo strong{display:block;font-size:30px;color:#fff;text-decoration:none!important}
+.dynamic-promo p{font-size:11px;line-height:1.6;color:#d4d0eb;margin:8px 0}
+.dynamic-promo .promo-remaining{font-size:11px;color:#d8ceff;font-weight:700;margin:8px 0 4px}
+.dynamic-promo>small{font-size:10px;color:#bcb3df}
