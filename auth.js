@@ -40,6 +40,12 @@ const nameField = modal.querySelector('.auth-name');
 const submit = modal.querySelector('.auth-submit');
 const account = modal.querySelector('.auth-account');
 const signout = modal.querySelector('.auth-signout');
+const adminLink = document.createElement('a');
+adminLink.href = 'admin.html';
+adminLink.textContent = 'Buka Admin Panel';
+adminLink.className = 'auth-signout';
+adminLink.hidden = true;
+account.insertAdjacentElement('afterend', adminLink);
 let mode = 'login';
 let pendingCheckoutAfterAuth = false;
 
@@ -180,6 +186,7 @@ async function refreshAccount() {
   account.hidden = false;
   account.textContent = `${displayName} · ${role === 'admin' ? 'Admin' : 'Member'} · Membership: ${membership === 'lifetime' ? 'Lifetime aktif' : 'Belum aktif'}`;
   signout.hidden = false;
+  adminLink.hidden = role !== 'admin';
   if (profileButton) profileButton.textContent = (displayName.trim()[0] || 'E').toUpperCase();
   showMessage('Status akun berhasil diperbarui.', 'success');
 }
