@@ -21,7 +21,17 @@
 .tutorial-link-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
 .tutorial-watch-btn{min-height:48px;opacity:.58;cursor:not-allowed}
 .tutorial-link-status{font-size:.82rem;color:#9eabc2}
-</style>\n</head>
+</style>\n<style>
+.learning-open-btn{margin-top:18px;min-height:44px}
+.learning-lesson-view{margin-top:26px;padding:22px;border:1px solid rgba(130,160,220,.24);border-radius:18px;background:rgba(7,15,31,.62)}
+.learning-lesson-view h3{font-size:1.55rem;margin:10px 0}
+.learning-lesson-view h4{font-size:1.08rem;margin:22px 0 8px;color:#b8a8ff}
+.learning-lesson-view p,.learning-lesson-view li{color:#b7c4da;line-height:1.75}
+.learning-lesson-view ul,.learning-lesson-view ol{padding-left:22px}
+.learning-lesson-view .lesson-callout{padding:16px;border-radius:12px;background:rgba(44,88,145,.18);border:1px solid rgba(110,155,230,.2);margin:16px 0}
+.learning-lesson-view code{color:#9dbaff;background:rgba(100,130,200,.13);padding:2px 5px;border-radius:4px}
+</style>
+</head>
 <body>
   <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
   <header class="topbar">
@@ -152,10 +162,14 @@
     <section class="inline-member-panel" id="inlineLearning" hidden>
       <div class="workspace-head"><div><div class="section-kicker">MEMBER CONTENT / LEARNING CENTER</div><h2>ENZO <span>Learning Center</span></h2><p>Materi belajar tersedia langsung di dashboard. Pilih jalur pembelajaran untuk mulai.</p></div><button class="secondary-btn" type="button" data-back-dashboard>← Kembali ke Dashboard</button></div>
       <div class="inline-learning-grid">
-        <article class="learning-card"><div class="learning-index">01 / AI FOUNDATION</div><h4>Dasar AI & Prompt Engineering</h4><p>Pengantar penggunaan AI, menyusun instruksi, mengembangkan ide, dan membuat prompt produksi yang terarah.</p><small>MATERI DISIAPKAN BERTAHAP</small></article>
-        <article class="learning-card"><div class="learning-index">02 / CHARACTER DEVELOPMENT</div><h4>Character DNA & Visual Consistency</h4><p>Permanent Character DNA, Outfit DNA, variasi adegan, dan konsistensi karakter.</p><small>MATERI DISIAPKAN BERTAHAP</small></article>
-        <article class="learning-card"><div class="learning-index">03 / TOOLS & SKILLS</div><h4>Tools & Instalasi Skill ENZO</h4><p>Panduan memilih tools, menyiapkan workflow, dan memasang Skill ENZO.</p><small>PANDUAN DAN PAKET MENYUSUL</small></article>
-        <article class="learning-card"><div class="learning-index">04 / PRODUCTION WORKFLOW</div><h4>Workflow Produksi</h4><p>Alur kerja Short Drama, Affiliate Agent, dan AI Influencer dari brief hingga publikasi.</p><small>WORKFLOW TERSEDIA DI MODUL STUDIO</small></article>
+        <article class="learning-card"><div class="learning-index">01 / AI FOUNDATION</div><h4>Dasar AI & Prompt Engineering</h4><p>Pengantar AI, menyusun instruksi, mengembangkan ide, dan membuat prompt produksi.</p><button class="secondary-btn learning-open-btn" type="button" data-learning-path="ai-foundation">PELAJARI MATERI ↗</button></article>
+        <article class="learning-card"><div class="learning-index">02 / CHARACTER DEVELOPMENT</div><h4>Character DNA & Visual Consistency</h4><p>Identitas karakter permanen, variasi outfit, dan konsistensi visual.</p><button class="secondary-btn learning-open-btn" type="button" data-learning-path="character-dna">PELAJARI MATERI ↗</button></article>
+        <article class="learning-card"><div class="learning-index">03 / TOOLS & SKILLS</div><h4>Tools & Instalasi Skill ENZO</h4><p>Mengenal tools, menyiapkan akun, dan menggunakan Skill ENZO.</p><button class="secondary-btn learning-open-btn" type="button" data-learning-path="tools-skills">PELAJARI MATERI ↗</button></article>
+        <article class="learning-card"><div class="learning-index">04 / PRODUCTION WORKFLOW</div><h4>Workflow Produksi</h4><p>Memahami tahapan produksi konten dari brief hingga publikasi.</p><button class="secondary-btn learning-open-btn" type="button" data-learning-path="production-workflow">PELAJARI MATERI ↗</button></article>
+      </div>
+      <div id="learningLessonView" class="learning-lesson-view" hidden>
+        <button class="secondary-btn" type="button" id="learningBackToPaths">← Kembali ke jalur pembelajaran</button>
+        <div id="learningLessonContent"></div>
       </div>
     </section>
     <section class="inline-member-panel" id="studioWorkspace" hidden>
@@ -181,7 +195,7 @@
     <section class="about" id="about"><div class="section-kicker">OUR CREATIVE PRINCIPLE</div><h2>Ideas deserve<br><span>a world of their own.</span></h2><p>ENZO AI CREATIVE LAB brings creative workflows into one focused studio — from the first spark of an idea to the final production plan.</p><div class="about-sign">ENZO <span>AI CREATIVE LAB</span></div></section>
   </main>
   <footer><span>© 2026 ENZO AI CREATIVE LAB</span><span>IMAGINE • CREATE • PRODUCE</span><span><a href="mailto:jerry27resi@gmail.com">Kontak</a> · <a href="#inlineLearning" data-open="learning-center" data-member-nav hidden>Learning Center</a> · <a href="terms.html">Syarat & Ketentuan</a> · <a href="privacy.html">Privasi</a> · <a href="refund.html">Refund</a></span></footer>
-  <script src="app.js?v=18"></script>
+  <script src="app.js?v=19"></script>
   <script type="module" src="auth.js?v=10"></script>
 </body>
 </html>
