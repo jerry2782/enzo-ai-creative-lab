@@ -253,3 +253,16 @@
  #membership .membership-footnote{font-size:11px;line-height:1.65}
  #membership .membership-contact{font-size:13px}
 }
+
+/* MODULE PACKAGE SELECTOR */
+.package-builder{margin:24px 0;padding:24px;border:1px solid #5479bb66;border-radius:14px;background:linear-gradient(145deg,#111f38,#0a1426)}
+.package-builder-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:20px}
+.package-builder-head h3{font-size:22px;margin:9px 0}.package-builder-head p{font-size:12px;line-height:1.7;color:#aab8ce;max-width:650px;margin:0}
+.package-unit-price{padding:12px 15px;border:1px solid #5479bb66;border-radius:9px;background:#14294a;white-space:nowrap}.package-unit-price small,.package-unit-price strong{display:block}.package-unit-price small{font:8px var(--mono);color:#9eb7e4}.package-unit-price strong{font-size:20px;margin-top:5px}
+.module-package-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.package-option{display:flex;align-items:center;gap:10px;min-width:0;padding:13px;border:1px solid #344969;border-radius:8px;background:#0b172b;cursor:pointer}
+.package-option:has(input:checked){border-color:#779eff;background:#162c50;box-shadow:0 0 0 1px #779eff33}.package-option input{width:18px;height:18px;accent-color:#6e95ff;flex:0 0 auto}.package-option span{display:grid;gap:4px}.package-option b{font-size:11px}.package-option small{font-size:9px;color:#92a4c0}
+.package-total{display:flex;justify-content:space-between;align-items:center;padding:16px 2px;margin:12px 0;border-bottom:1px solid var(--line);color:#aabbd6;font-size:12px}.package-total strong{font-size:23px;color:#fff}
+.package-checkout-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}.package-checkout-fields label{display:grid;gap:7px;color:#cbd7ec;font-size:11px}.package-checkout-fields input{width:100%;min-width:0;padding:12px;border:1px solid #354b6c;border-radius:7px;background:#081326;color:#fff;font:12px var(--sans)}
+#moduleCheckoutSubmit:disabled{opacity:.5;cursor:not-allowed}.lifetime-offer-note{display:grid;gap:6px;padding:16px 18px;border:1px solid #6e64ba66;border-radius:9px;background:#1a1b3b;margin-bottom:22px}.lifetime-offer-note b{font-size:13px;color:#d9d0ff}.lifetime-offer-note span{font-size:11px;line-height:1.6;color:#b4b9d2}
+@media(max-width:700px){.package-builder{padding:17px}.package-builder-head{display:block}.package-unit-price{display:inline-block;margin-top:14px}.module-package-list{grid-template-columns:1fr}.package-checkout-fields{grid-template-columns:1fr}.package-option{padding:14px}}
