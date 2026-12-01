@@ -156,7 +156,7 @@
 .membership-card h3{font-size:24px;margin:12px 0 7px}
 .membership-description{font-size:12px;color:#a8b6cb;line-height:1.7}
 .price-line{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px;color:#aebbd0;font-size:12px}
-.price-line strong{text-decoration:line-through;color:#aab4c6;font-size:17px}
+.price-line strong{text-decoration:none;color:#dce7fa;font-size:17px}
 .promo-price{padding:17px;border:1px solid #5c83d966;border-radius:9px;background:linear-gradient(110deg,#172c50,#171c3b)}
 .promo-price small,.promo-price strong{display:block}
 .promo-price small{color:#b8c8e2;font-size:10px}
