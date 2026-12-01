@@ -30,6 +30,100 @@
       tutorialUrl: ''
     }
   };
+  const learningPaths = {
+    'ai-foundation': {
+      title:'Dasar AI & Prompt Engineering',
+      intro:'AI generatif membantu mengolah instruksi menjadi teks, gambar, ide, atau rancangan. Hasil yang baik dimulai dari tujuan yang jelas dan konteks yang cukup.',
+      lessons:[
+        ['01 — Mengenal AI generatif',[
+          'AI generatif menghasilkan keluaran baru berdasarkan pola yang dipelajari dari data. AI dapat membantu menyusun ide, merangkum, menulis, dan merancang prompt.',
+          'AI bukan sumber kebenaran otomatis. Periksa fakta penting, nama, angka, hak penggunaan, serta kesesuaian hasil sebelum dipakai.'
+        ]],
+        ['02 — Struktur prompt yang jelas',[
+          'Gunakan urutan: PERAN, TUJUAN, KONTEKS, INPUT, BATASAN, FORMAT OUTPUT.',
+          'Sebutkan siapa atau apa yang dikerjakan, hasil yang diinginkan, target audiens, gaya, panjang, bahasa, dan hal yang harus dihindari.'
+        ]],
+        ['03 — Iterasi dan evaluasi',[
+          'Jangan mengubah semua hal sekaligus. Beri umpan balik spesifik: bagian mana yang kurang, apa yang harus dipertahankan, dan perubahan apa yang diminta.',
+          'Nilai hasil berdasarkan akurasi, relevansi, kelengkapan, konsistensi, dan apakah formatnya sesuai kebutuhan.'
+        ]]
+      ],
+      practice:'Buat prompt untuk meminta AI menyusun 3 ide video promosi berdurasi 30 detik untuk sebuah produk lokal. Tentukan target penonton, gaya bahasa, pesan utama, dan format tabel.'
+    },
+    'character-dna': {
+      title:'Character DNA & Visual Consistency',
+      intro:'Character DNA adalah spesifikasi identitas visual karakter yang menjadi acuan berulang agar karakter tetap dikenali dari satu gambar atau adegan ke adegan berikutnya.',
+      lessons:[
+        ['01 — Permanent Character DNA',[
+          'Catat ciri identitas yang relatif tetap: rentang usia karakter, bentuk wajah, warna kulit, mata, rambut, postur, dan ciri pembeda yang memang diperlukan.',
+          'Gunakan deskripsi yang konkret dan konsisten. Hindari mengganti ciri inti hanya karena kebutuhan satu adegan.'
+        ]],
+        ['02 — Outfit DNA dan variasi adegan',[
+          'Pisahkan identitas karakter dari pakaian. Outfit DNA menyimpan kostum yang dapat digunakan ulang.',
+          'Ekspresi, pose, usia cerita, kondisi fisik, pencahayaan, dan lokasi merupakan variasi adegan; jangan menimpa Permanent Character DNA.'
+        ]],
+        ['03 — Referensi dan pemeriksaan konsistensi',[
+          'Gunakan foto referensi yang diizinkan dan lembar karakter dari beberapa sudut bila tersedia.',
+          'Periksa wajah, rambut, proporsi, warna, pakaian yang diminta, serta detail yang harus tetap. Catat penyimpangan untuk revisi.'
+        ]]
+      ],
+      practice:'Pilih satu karakter. Tulis 5 ciri wajah/rambut yang permanen, 1 Outfit DNA, lalu buat variasi adegan dengan ekspresi berbeda tanpa mengubah identitasnya.'
+    },
+    'tools-skills': {
+      title:'Tools & Instalasi Skill ENZO',
+      intro:'Bagian ini membantu member menyiapkan lingkungan kerja. Ketersediaan fitur, nama menu, dan cara instalasi dapat berbeda menurut perangkat, paket akun, serta pembaruan layanan.',
+      lessons:[
+        ['01 — Siapkan lingkungan kerja',[
+          'Gunakan akun ChatGPT yang dapat mengakses Skill atau fitur yang diperlukan. Pastikan aplikasi atau browser sudah diperbarui dan kamu masuk ke akun yang benar.',
+          'Simpan file Skill dari sumber resmi ENZO. Jangan memasang file yang tidak dikenal atau membagikan kredensial akun.'
+        ]],
+        ['02 — Memilih dan menjalankan Skill',[
+          'Dari percakapan ChatGPT, ketik karakter @ untuk membuka pemilih aplikasi atau Skill yang tersedia pada akun.',
+          'Pilih Skill ENZO yang sesuai dengan pekerjaan, lalu ikuti instruksi dan tahapan workflow yang ditampilkan Skill tersebut.'
+        ]],
+        ['03 — Troubleshooting dasar',[
+          'Jika Skill tidak muncul, periksa apakah Skill sudah tersedia/diaktifkan pada akun dan apakah kamu menggunakan akun yang tepat.',
+          'Jika tombol dashboard hanya membuka ChatGPT, itu adalah perpindahan aplikasi; pemilihan dan eksekusi Skill berlangsung di ChatGPT.'
+        ]]
+      ],
+      practice:'Buka ChatGPT, ketik @, lalu periksa apakah Skill ENZO yang sudah kamu pasang muncul. Pilih Skill yang sesuai dan mulai dengan brief sederhana.'
+    },
+    'production-workflow': {
+      title:'Production Workflow',
+      intro:'Workflow produksi membantu mengubah ide menjadi aset yang siap dipublikasikan. Setiap studio memiliki detail langkah sendiri, tetapi prinsip perencanaan dan pemeriksaan kualitasnya serupa.',
+      lessons:[
+        ['01 — Brief dan tujuan',[
+          'Tentukan tujuan konten, audiens, platform, pesan utama, durasi, format, dan ajakan bertindak.',
+          'Kumpulkan bahan yang relevan: deskripsi produk, referensi karakter, lokasi, batasan merek, dan contoh gaya.'
+        ]],
+        ['02 — Rencana kreatif dan produksi',[
+          'Kembangkan konsep, naskah atau storyboard, karakter, lokasi, shot, serta kebutuhan gambar dan video.',
+          'Pastikan kesinambungan cerita, karakter, produk, properti, dan suasana antaradegan.'
+        ]],
+        ['03 — QC dan publikasi',[
+          'Periksa visual, audio, teks, ejaan, klaim produk, hak penggunaan aset, format rasio, dan durasi.',
+          'Siapkan judul, deskripsi, tagar, thumbnail, serta jadwal publikasi sesuai platform.'
+        ]]
+      ],
+      practice:'Buat brief satu halaman untuk video 30 detik: tujuan, audiens, pesan utama, konsep, urutan tiga adegan, kebutuhan aset, dan checklist QC.'
+    }
+  };
+  function showLearningPath(key){
+    const path=learningPaths[key];
+    if(!path)return;
+    const view=$('#learningLessonView'), grid=$('.inline-learning-grid'), content=$('#learningLessonContent');
+    if(!view||!grid||!content)return;
+    content.innerHTML='<div class="section-kicker">ENZO LEARNING CENTER / LESSON</div><h3>'+path.title+'</h3><p>'+path.intro+'</p>'+path.lessons.map(item=>'<section><h4>'+item[0]+'</h4><ul>'+item[1].map(line=>'<li>'+line+'</li>').join('')+'</ul></section>').join('')+'<div class="lesson-callout"><h4>LATIHAN PRAKTIK</h4><p>'+path.practice+'</p></div>';
+    grid.hidden=true;
+    view.hidden=false;
+    view.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  document.querySelectorAll('[data-learning-path]').forEach(el=>el.addEventListener('click',()=>showLearningPath(el.dataset.learningPath)));
+  $('#learningBackToPaths')?.addEventListener('click',()=>{
+    $('#learningLessonView').hidden=true;
+    $('.inline-learning-grid').hidden=false;
+    $('.inline-learning-grid').scrollIntoView({behavior:'smooth',block:'start'});
+  });
   function hidePanels(){
     if(modules) modules.hidden=false;
     if(learning) learning.hidden=true;
