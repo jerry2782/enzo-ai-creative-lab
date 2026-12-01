@@ -23,7 +23,7 @@
 <div class="tabs" role="group" aria-label="Bagian admin">
 <button data-tab="orders" aria-pressed="true">Pesanan & pembayaran</button>
 <button data-tab="users" aria-pressed="false">Pengguna</button>
-<button data-tab="promo" aria-pressed="false">Promo</button><button data-tab="admins" aria-pressed="false">Manajemen Admin</button>
+<button data-tab="promo" aria-pressed="false">Promo</button><button data-tab="admins" aria-pressed="false">Manajemen Admin</button><button data-tab="activity" aria-pressed="false">Admin Activity Log</button>
 </div>
 <section class="panel" id="ordersPanel"><div class="panel-head"><h2>Pesanan terbaru</h2><span class="muted">Data dari orders & payments</span></div><div class="table-wrap"><table><thead><tr><th>Order</th><th>Jumlah</th><th>Status</th><th>Metode</th><th>Dibuat</th></tr></thead><tbody id="ordersRows"></tbody></table></div></section>
 <section class="panel" id="usersPanel" hidden>
@@ -33,8 +33,9 @@
 <div class="table-wrap"><table><thead><tr><th>Nama</th><th>User ID</th><th>Role</th><th>Membership</th><th>Bergabung</th></tr></thead><tbody id="usersRows"></tbody></table></div>
 <div id="userDetail" class="notice" style="margin-top:16px">Pilih salah satu pengguna untuk melihat detailnya.</div>
 </section>
+<section class="panel" id="activityPanel" hidden><div class="panel-head"><h2>Admin Activity Log</h2><span class="muted">200 aktivitas terbaru</span></div><p class="notice">Riwayat tindakan admin untuk audit dan keamanan. Catatan tidak dapat diubah dari halaman ini.</p><div class="table-wrap"><table><thead><tr><th>Waktu</th><th>Admin</th><th>Aktivitas</th><th>Target</th><th>Detail</th></tr></thead><tbody id="activityRows"></tbody></table></div></section>
 <section class="panel" id="adminsPanel" hidden><h2>Tambah Admin Baru</h2><p class="muted">Buat akun Admin tambahan. Password awal minimal 10 karakter.</p><div id="newAdminForm" class="admin-form" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px"><label>Nama lengkap<input id="newAdminName" autocomplete="name"></label><label>Email<input id="newAdminEmail" type="email" autocomplete="email"></label><label>Nomor HP<input id="newAdminPhone" autocomplete="tel"></label><label>Password awal<input id="newAdminPassword" type="password" minlength="10" autocomplete="new-password"></label></div><button id="createAdminBtn" class="primary" type="button" style="margin-top:14px">Buat akun Admin</button><p class="notice" style="margin-top:14px">Hanya Admin yang sudah login yang dapat membuat akun Admin baru. Perubahan dicatat dalam Admin Activity Log.</p></section><section class="panel" id="promoPanel" hidden><div class="panel-head"><h2>Kampanye promo</h2><span class="muted">Mode lihat saja pada tahap pertama</span></div><div class="table-wrap"><table><thead><tr><th>Nama</th><th>Harga normal</th><th>Harga promo</th><th>Kuota</th><th>Terjual</th><th>Reservasi</th><th>Status</th></tr></thead><tbody id="promoRows"></tbody></table></div><p class="notice">Pengaturan promo belum dapat diubah dari panel ini. Perubahan harga, kuota, atau aktivasi akan kita aktifkan setelah alur pembayaran selesai diuji.</p></section>
 </section>
 </main>
-<script type="module" src="admin.js?v=6"></script>
+<script type="module" src="admin.js?v=7"></script>
 </body></html>
