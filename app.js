@@ -10,21 +10,21 @@
       description: 'Bangun cerita FTV, screenplay, Character DNA, scene breakdown, dan prompt produksi video.',
       skill: 'ENZO AI CREATIVE LAB — Short Drama Studio',
       query: 'Mulai Short Drama Studio menggunakan Skill ENZO AI CREATIVE LAB. Pandu saya dari STEP 1 sesuai workflow resmi.',
-      steps: ['STEP 1 — Content Brief','STEP 2 — Story Development','STEP 3 — Character & Environment DNA','STEP 4 — Storyboard & Scene Breakdown','STEP 5 — Image dan Video Production Prompts']
+      tutorialTitle: 'Video tutorial Short Drama Studio'
     },
     'affiliate-agent': {
       title: 'Affiliate Agent Studio',
       description: 'Susun product brief, storyboard, karakter, prompt video, dan materi publikasi affiliate.',
       skill: 'ENZO AI CREATIVE LAB — Affiliate Agent Studio',
       query: 'Mulai Affiliate Agent Studio menggunakan Skill ENZO AI CREATIVE LAB. Mulai dari STEP 1 Content Brief.',
-      steps: ['STEP 1 — Product & Content Brief','STEP 2 — Audience and Creative Angle','STEP 3 — Storyboard','STEP 4 — Image & Video Prompts','STEP 5 — Publishing Assets']
+      tutorialTitle: 'Video tutorial Affiliate Agent Studio'
     },
     'ai-influencer': {
       title: 'AI Influencer Studio',
       description: 'Bangun identitas AI influencer, Permanent Character DNA, Outfit DNA, dan konten visual konsisten.',
       skill: 'ENZO AI CREATIVE LAB — AI Influencer Studio',
       query: 'Buka AI Influencer Studio menggunakan Skill ENZO AI CREATIVE LAB. Tampilkan menu utama dan pandu saya.',
-      steps: ['STEP 1 — Influencer Brief','STEP 2 — Permanent Character DNA','STEP 3 — Outfit & Variation DNA','STEP 4 — Visual Content Production','STEP 5 — Publishing']
+      tutorialTitle: 'Video tutorial AI Influencer Studio'
     }
   };
   function hidePanels(){
@@ -52,7 +52,10 @@
       $('#studioWorkspaceTitle').textContent=cfg.title;
       $('#studioWorkspaceDescription').textContent=cfg.description;
       $('#studioSkillName').textContent=cfg.skill;
-      $('#studioWorkflowSteps').innerHTML=cfg.steps.map((step,i)=>'<div class="workflow-step"><span>'+(i+1).toString().padStart(2,'0')+'</span><b>'+step+'</b></div>').join('');
+      const tutorialTitle=$('#studioTutorialPlaceholder b');
+      const tutorialDescription=$('#studioTutorialPlaceholder p');
+      if(tutorialTitle)tutorialTitle.textContent=cfg.tutorialTitle;
+      if(tutorialDescription)tutorialDescription.textContent='Video panduan untuk '+cfg.title+' akan ditampilkan di area ini setelah tautan video resmi ditambahkan.';
       $('#launchStudioSkill').href='https://chatgpt.com/?q='+encodeURIComponent(cfg.query);
       openPanel('studio');
     });
