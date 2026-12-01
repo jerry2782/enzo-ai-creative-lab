@@ -67,7 +67,7 @@
         watchButton.dataset.videoUrl=cfg.tutorialUrl;
       }
       if(linkStatus)linkStatus.textContent=cfg.tutorialUrl?'Video tutorial siap ditonton':'Video segera tersedia';
-      $('#launchStudioSkill').href='https://chatgpt.com/?q='+encodeURIComponent(cfg.query);
+      $('#launchStudioSkill').href='https://chatgpt.com/?q=%40';
       openPanel('studio');
     });
   }));
