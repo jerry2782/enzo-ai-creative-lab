@@ -276,3 +276,7 @@
 .dynamic-promo p{font-size:11px;line-height:1.6;color:#d4d0eb;margin:8px 0}
 .dynamic-promo .promo-remaining{font-size:11px;color:#d8ceff;font-weight:700;margin:8px 0 4px}
 .dynamic-promo>small{font-size:10px;color:#bcb3df}
+
+
+/* Buy Now CTA below the All Access package */
+.buy-now-cta{display:flex;width:100%;margin-top:22px;min-height:48px;box-sizing:border-box;}
