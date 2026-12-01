@@ -162,10 +162,19 @@ async function handleReturn(){
  const params=new URLSearchParams(location.search);
  const authFlow=params.get('auth');
  const code=params.get('code');
+ const tokenHash=params.get('token_hash');
+ const tokenType=params.get('type')||'email';
  let session=null;
- // Supabase may return the session in the URL fragment. Wait for auth initialization
- // to consume it BEFORE cleaning the URL; otherwise removing the hash loses the session.
- if(code){
+ // Prefer a TokenHash link: email scanners may consume Supabase's one-time
+ // /verify URL before the member opens it. A TokenHash link is verified here.
+ if(tokenHash){
+  const {data,error}=await supabase.auth.verifyOtp({token_hash:tokenHash,type:tokenType});
+  if(error){
+   console.warn('Auth token-hash verification:',error.message);
+  }else{
+   session=data?.session||null;
+  }
+ }else if(code){
   const {data,error}=await supabase.auth.exchangeCodeForSession(code);
   if(error)console.warn('Auth code exchange:',error.message);
   session=data?.session||null;
