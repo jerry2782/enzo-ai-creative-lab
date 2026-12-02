@@ -200,8 +200,43 @@ function showEmailConfirmationGate(confirmationUrl){
  document.body.append(gate);
  gate.querySelector('button').addEventListener('click',()=>{gate.querySelector('button').disabled=true;gate.querySelector('button').textContent='MEMVERIFIKASI…';window.location.assign(target.href);});
 }
+const membershipNotice=document.querySelector('#membershipFlowNotice');
+function showMembershipNotice(title,message,{scroll=false}={}){
+ if(!membershipNotice){
+  setCheckoutMessage(title+' '+message,'info');
+  return;
+ }
+ membershipNotice.querySelector('h2').textContent=title;
+ membershipNotice.querySelector('p').textContent=message;
+ membershipNotice.hidden=false;
+ if(scroll){
+  membershipNotice.focus({preventScroll:true});
+  membershipNotice.scrollIntoView({block:'start'});
+ }
+}
+async function showVerifiedDashboard(waitForPayment){
+ const dashboard=document.querySelector('#memberDashboard');
+ if(waitForPayment)showMembershipNotice('Sedang memeriksa aktivasi','Email sudah dikonfirmasi. Kami sedang memeriksa status pembayaran Anda. Tidak perlu membayar ulang.',{scroll:true});
+ for(let attempt=0;attempt<(waitForPayment?13:1);attempt++){
+  const active=await refreshMemberState({linkOrders:attempt===0});
+  if(active){
+   closeMemberLogin();
+   if(membershipNotice)membershipNotice.hidden=true;
+   dashboard?.scrollIntoView({behavior:'smooth',block:'start'});
+   return;
+  }
+  if(!waitForPayment)break;
+  if(attempt<12)await new Promise(resolve=>setTimeout(resolve,5000));
+ }
+ showMembershipNotice('Paket belum aktif','Jika Anda sudah membayar, tunggu verifikasi pembayaran lalu muat ulang dashboard. Tidak perlu membayar ulang.',{scroll:!waitForPayment});
+}
 async function handleReturn(){
  const params=new URLSearchParams(location.search);
+ if(params.get('payment')==='finish'){
+  showMembershipNotice('Cek email Anda','Setelah pembayaran terverifikasi, kami akan mengirim tautan ke email yang Anda gunakan saat checkout. Buka email terbaru dan klik Confirm Email untuk mengaktifkan paket. Cek folder Spam jika email belum terlihat.',{scroll:true});
+  history.replaceState({},'',location.pathname+'#membershipFlowNotice');
+  return;
+ }
  const authFlow=params.get('auth');
  const confirmLink=params.get('confirm_link');
  if(confirmLink){
@@ -231,44 +266,22 @@ async function handleReturn(){
   session=data?.session||null;
  }
  if(authFlow==='verified'||authFlow==='member'){
-  if(session){
-   history.replaceState({},'',location.pathname);
-   await refreshMemberState();
-   if(window.enzoMemberAccess?.lifetime){
-    closeMemberLogin?.();
-    setCheckoutMessage('Email berhasil dikonfirmasi. Lifetime Membership aktif. Selamat datang di ENZO AI CREATIVE LAB!','success');
-    document.querySelector('#memberDashboard')?.scrollIntoView({behavior:'smooth',block:'start'});
-   }else{
-    setCheckoutMessage('Email berhasil dikonfirmasi dan sesi login aktif, tetapi membership belum terdeteksi. Jangan membayar ulang; hubungi dukungan.','error');
-   }
-  }else{
-   // Preserve the original URL until Supabase has had a chance to restore the session.
+  if(!session&&!tokenHash&&!code){
    await new Promise(resolve=>setTimeout(resolve,800));
    const {data}=await supabase.auth.getSession();
-   if(data?.session){
-    history.replaceState({},'',location.pathname);
-    await refreshMemberState();
-    if(window.enzoMemberAccess?.lifetime){
-     closeMemberLogin?.();
-     setCheckoutMessage('Email berhasil dikonfirmasi. Lifetime Membership aktif. Selamat datang!','success');
-     document.querySelector('#memberDashboard')?.scrollIntoView({behavior:'smooth',block:'start'});
-    }
-   }else if(authFlow==='member'){
-    history.replaceState({},'',location.pathname);
-    openMemberLogin();
-    showMemberMessage('Tautan dibuka, tetapi sesi login belum terbentuk. Minta tautan login baru dan buka di browser yang sama.','error');
-   }else{
-    setCheckoutMessage('Email telah dikonfirmasi. Sesi login belum terbentuk di browser ini. Gunakan LOGIN MEMBER untuk menerima tautan masuk.','info');
-   }
+   session=data?.session||null;
+  }
+  if(session){
+   history.replaceState({},'',location.pathname);
+   await showVerifiedDashboard(authFlow==='verified');
+  }else{
+   history.replaceState({},'',location.pathname);
+   openMemberLogin();
+   showMemberMessage('Tautan ini tidak berhasil membuka sesi. Minta tautan masuk baru dan buka dari email terbaru.','error');
   }
  }
- if(params.get('payment')==='finish'){
-  const email=sessionStorage.getItem('enzo_pending_email');
-  setCheckoutMessage('Terima kasih. Pembayaran sedang dikonfirmasi oleh Midtrans. Setelah status pembayaran terverifikasi, sistem akan mengirim tautan aktivasi ke '+(email||'email checkout')+'. Jika email belum tiba, jangan membayar ulang; hubungi dukungan.','info');
-  history.replaceState({},'',location.pathname+'#membership');
- }
 }
-async function refreshMemberState(){
+async function refreshMemberState({linkOrders=true}={}){
  const dashboard=document.querySelector('#memberDashboard');
  const modules=document.querySelector('#modules');
  const {data:{user}}=await supabase.auth.getUser();
@@ -287,7 +300,7 @@ async function refreshMemberState(){
  }
  const {data:profile}=await supabase.from('profiles').select('full_name,role').eq('id',user.id).maybeSingle();
  if(profile?.role==='admin')return;
- if(user.email){
+ if(linkOrders&&user.email){
   try {
    const {error}=await supabase.rpc('link_enzo_paid_orders_for_current_user');
    if(error)console.warn('Paid order linking:',error);
@@ -321,6 +334,7 @@ async function refreshMemberState(){
   if(nameEl)nameEl.textContent=name;
  }
  window.enzoMemberAccess={lifetime:active,modules:moduleKeys};
+ return active;
 }
 
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}

@@ -290,3 +290,7 @@
 .member-auth-kicker{padding-right:36px;line-height:1.6}
 .member-admin-link{padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
 @media(max-width:480px){.top-actions:has(.account-logout:not([hidden])) .status-dot,.top-actions:has(.account-logout:not([hidden])) .online{display:none}.top-actions:has(.account-logout:not([hidden])) .profile{margin-left:0}}
+
+.membership-flow-notice{width:min(1120px,88vw);margin:24px auto;padding:20px;border:1px solid #405f98;border-radius:14px;background:#112544;color:#edf3ff;scroll-margin-top:100px}
+.membership-flow-notice h2{margin:0 0 8px;font-size:clamp(20px,4vw,28px)}
+.membership-flow-notice p{margin:0;line-height:1.6}
