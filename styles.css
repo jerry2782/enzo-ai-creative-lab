@@ -294,3 +294,18 @@
 .membership-flow-notice{width:min(1120px,88vw);margin:24px auto;padding:20px;border:1px solid #405f98;border-radius:14px;background:#112544;color:#edf3ff;scroll-margin-top:100px}
 .membership-flow-notice h2{margin:0 0 8px;font-size:clamp(20px,4vw,28px)}
 .membership-flow-notice p{margin:0;line-height:1.6}
+
+/* Home introduction */
+.topbar{z-index:10;background:#091325f2;border-bottom-color:#263b5c}
+.topbar .profile{transition:background-color .2s,border-color .2s}
+.topbar .profile:hover,.topbar .profile:focus-visible{background:#24436f;border-color:#79afff}
+.hero .hero-art{isolation:isolate;border-color:#45638d;box-shadow:0 16px 42px #02071490}
+.hero .hero-art::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(108deg,transparent 38%,#76baff26 49%,transparent 61%);transform:translateX(-100%);animation:home-banner-light 1.9s ease-out .25s both}
+@keyframes home-banner-light{to{transform:translateX(100%)}}
+.welcome{margin-top:clamp(34px,6vw,76px)}
+.home-intro-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.home-intro-actions a{min-height:44px;display:inline-flex;align-items:center}
+.home-intro-actions a[hidden]{display:none}
+body:has(#memberDashboard:not([hidden])) #homeMembershipLink{display:none}
+@media(max-width:700px){.welcome{margin-top:34px}.home-intro-actions{gap:10px}}
+@media(prefers-reduced-motion:reduce){.hero .hero-art::after{display:none}.topbar .profile{transition:none}}
