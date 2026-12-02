@@ -16,6 +16,15 @@
 #modules .section-head{margin-bottom:22px}
 #modules .module-grid{scroll-margin-top:90px}
 @media(max-width:700px){.member-dashboard,.inline-member-panel{width:90vw}.inline-member-panel{padding:16px}.inline-learning-grid{grid-template-columns:1fr}}
+  .cover-extra{display:grid;place-items:center;background:radial-gradient(ellipse at 75% 20%,#384c82 0%,#111e39 55%,#0b1426 100%)}
+  .cover-extra span{font-size:clamp(42px,8vw,86px);color:#dce7ff;text-shadow:0 0 26px #79a7ff80;line-height:1}
+  .cover-animation{background:radial-gradient(ellipse at 70% 20%,#7854a3,#252349 58%,#10182d)}
+  .cover-video-pro{background:radial-gradient(ellipse at 70% 20%,#315e87,#142c45 58%,#10182d)}
+  .cover-music-lab{background:radial-gradient(ellipse at 70% 20%,#83517b,#342348 58%,#10182d)}
+  .cover-podcast{background:radial-gradient(ellipse at 70% 20%,#966844,#392b37 58%,#10182d)}
+  .cover-vlog{background:radial-gradient(ellipse at 70% 20%,#347e7c,#173e48 58%,#10182d)}
+  .cover-content{background:radial-gradient(ellipse at 70% 20%,#7666a0,#2e3157 58%,#10182d)}
+  .cover-dreamcore{background:radial-gradient(ellipse at 70% 20%,#8d5f9e,#34234e 58%,#10182d)}
 </style>
 <style>
 .tutorial-link-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
@@ -127,7 +136,7 @@
           <h3>Paket Normal</h3>
           <p class="membership-description">Seluruh studio, workflow, Learning Center, tutorial, dan materi member dalam satu paket.</p>
           <div class="price-line"><span>Harga normal All Access</span><strong id="lifetimeNormalPrice">Rp490.000</strong></div>
-          <ul><li>Short Drama Studio</li><li>Affiliate Agent Studio</li><li>AI Influencer Studio</li><li>Video Pro, Music Lab, Podcast, Animation dan modul berikutnya</li><li>Learning Center dan materi pembelajaran</li><li>Tutorial instalasi Skill dan panduan tools</li><li>Download paket Skill ENZO setelah tersedia</li></ul>
+          <ul><li>Short Drama Studio</li><li>Affiliate Agent Studio</li><li>AI Influencer Studio</li><li>Animation, Video Pro, Music Lab, Podcast, Vlog, Content Factory dan Dreamscape Studio</li><li>Learning Center dan materi pembelajaran</li><li>Tutorial instalasi Skill dan panduan tools</li><li>Download paket Skill ENZO setelah tersedia</li></ul>
           <a class="membership-cta buy-now-cta" href="checkout.html?package=normal">BELI PAKET NORMAL ↗</a>
         </article>
 
@@ -152,27 +161,40 @@
           <div class="module-info"><div><h3>Short Drama Studio</h3><p>Ubah ide cerita menjadi naskah, karakter, dan adegan siap produksi.</p></div><span class="module-status available">AVAILABLE</span></div>
           <a class="module-open" href="#studioWorkspace" data-open="short-drama">Buka Studio <span>↓</span></a>
         </article>
-        <article class="module-card planned-studio" data-module="animation">
-          <div class="module-info"><div><h3>Animation Studio</h3><p>Character concepts, animation direction and story worlds.</p></div><span class="module-status planned">Dalam pengembangan</span></div>
+        <article class="module-card featured" data-module="animation">
+          <div class="module-art studio-cover cover-extra cover-animation" aria-hidden="true"><span>✦</span></div>
+          <div class="module-info"><div><h3>Animation Studio</h3><p>Rancang karakter animasi, dunia cerita, storyboard, dan prompt produksi animasi.</p></div><span class="module-status available">AVAILABLE</span></div>
+          <a class="module-open" href="#studioWorkspace" data-open="animation">Buka Studio <span>↓</span></a>
         </article>
-        <h3 class="planned-studios-heading">Studio lain dalam pengembangan</h3>
-        <article class="module-card planned-studio" data-module="video-pro">
-          <div class="module-info"><div><h3>Video Pro Studio</h3><p>AI video concepts, cinematic direction and production planning.</p></div><span class="module-status planned">Dalam pengembangan</span></div>
+        <article class="module-card featured" data-module="video-pro">
+          <div class="module-art studio-cover cover-extra cover-video-pro" aria-hidden="true"><span>▶</span></div>
+          <div class="module-info"><div><h3>Video Pro Studio</h3><p>Rancang konsep video sinematik, daftar shot, dan prompt produksi.</p></div><span class="module-status available">AVAILABLE</span></div>
+          <a class="module-open" href="#studioWorkspace" data-open="video-pro">Buka Studio <span>↓</span></a>
         </article>
-        <article class="module-card planned-studio" data-module="music-lab">
-          <div class="module-info"><div><h3>Music Lab</h3><p>Songwriting, lyrics, music concepts and audio direction.</p></div><span class="module-status planned">Dalam pengembangan</span></div>
+        <article class="module-card featured" data-module="music-lab">
+          <div class="module-art studio-cover cover-extra cover-music-lab" aria-hidden="true"><span>♫</span></div>
+          <div class="module-info"><div><h3>Music Lab</h3><p>Kembangkan konsep musik, lirik, aransemen, dan prompt audio.</p></div><span class="module-status available">AVAILABLE</span></div>
+          <a class="module-open" href="#studioWorkspace" data-open="music-lab">Buka Studio <span>↓</span></a>
         </article>
-        <article class="module-card planned-studio" data-module="podcast">
-          <div class="module-info"><div><h3>Podcast Studio</h3><p>Podcast formats, episode scripts and voice production.</p></div><span class="module-status planned">Dalam pengembangan</span></div>
+        <article class="module-card featured" data-module="podcast">
+          <div class="module-art studio-cover cover-extra cover-podcast" aria-hidden="true"><span>◉</span></div>
+          <div class="module-info"><div><h3>Podcast Studio</h3><p>Rancang format podcast, naskah episode, dan produksi suara.</p></div><span class="module-status available">AVAILABLE</span></div>
+          <a class="module-open" href="#studioWorkspace" data-open="podcast">Buka Studio <span>↓</span></a>
         </article>
-        <article class="module-card planned-studio" data-module="vlog">
-          <div class="module-info"><div><h3>Vlog & Travel Studio</h3><p>Travel stories, vlogs, shot lists and documentary concepts.</p></div><span class="module-status planned">Dalam pengembangan</span></div>
+        <article class="module-card featured" data-module="vlog">
+          <div class="module-art studio-cover cover-extra cover-vlog" aria-hidden="true"><span>▣</span></div>
+          <div class="module-info"><div><h3>Vlog Studio</h3><p>Susun konsep vlog, narasi, daftar shot, dan alur produksi video.</p></div><span class="module-status available">AVAILABLE</span></div>
+          <a class="module-open" href="#studioWorkspace" data-open="vlog">Buka Studio <span>↓</span></a>
         </article>
-        <article class="module-card planned-studio" data-module="content">
-          <div class="module-info"><div><h3>Content Factory</h3><p>Social content, campaign concepts and creative packages.</p></div><span class="module-status planned">Dalam pengembangan</span></div>
+        <article class="module-card featured" data-module="content">
+          <div class="module-art studio-cover cover-extra cover-content" aria-hidden="true"><span>▦</span></div>
+          <div class="module-info"><div><h3>Content Factory</h3><p>Rancang konten media sosial, kampanye, dan paket publikasi.</p></div><span class="module-status available">AVAILABLE</span></div>
+          <a class="module-open" href="#studioWorkspace" data-open="content">Buka Studio <span>↓</span></a>
         </article>
-        <article class="module-card planned-studio" data-module="dreamcore">
-          <div class="module-info"><div><h3>DreamCore Studio</h3><p>Surreal concepts, fantasy worlds and experimental visuals.</p></div><span class="module-status planned">Dalam pengembangan</span></div>
+        <article class="module-card featured" data-module="dreamcore">
+          <div class="module-art studio-cover cover-extra cover-dreamcore" aria-hidden="true"><span>✧</span></div>
+          <div class="module-info"><div><h3>Dreamscape Studio</h3><p>Bangun dunia mimpi, storyboard surealis, dan prompt visual.</p></div><span class="module-status available">AVAILABLE</span></div>
+          <a class="module-open" href="#studioWorkspace" data-open="dreamcore">Buka Studio <span>↓</span></a>
         </article>
       </div>
     </section>
@@ -209,7 +231,8 @@
         </div>
       </div>
       <div class="lc-actions"><a class="primary-btn" id="launchStudioSkill" href="https://chatgpt.com/" target="_blank" rel="noopener">LANJUTKAN KE CHATGPT ↗</a><button class="secondary-btn" type="button" data-back-dashboard>← Kembali ke modul</button></div>
-      <p class="tutorial-player-note">Pelajari panduan video di sini, lalu lanjutkan proses produksi menggunakan Skill ENZO di ChatGPT.</p>
+      <p class="tutorial-player-note">Di ChatGPT, ketik @ jika belum muncul, pilih ENZO AI CREATIVE LAB yang sudah terpasang, lalu kirim perintah studio di bawah ini.</p>
+      <div class="workspace-banner"><div><b>Perintah mulai studio</b><p id="studioStartCommand"></p><button type="button" class="secondary-btn" id="copyStudioStartCommand">SALIN PERINTAH</button><p id="studioCommandStatus" role="status"></p></div></div>
     </section>
 
     <section class="about" id="about"><h2>Tentang <span>ENZO Creative Lab</span></h2><p>Ruang belajar dan produksi kreatif berbantuan AI untuk membuat cerita, konten produk, dan karakter digital.</p></section>
@@ -218,7 +241,7 @@
     <div><a class="brand-mini" href="#home"><span class="brand-mark">E</span><span>ENZO <b>CREATIVE LAB</b></span></a><p>© 2026 ENZO AI CREATIVE LAB</p></div>
     <nav aria-label="Bantuan dan kebijakan"><a href="mailto:jerry27resi@gmail.com">Kontak</a><a href="#inlineLearning" data-open="learning-center" data-member-nav hidden>Learning Center</a><a href="terms.html">Syarat &amp; Ketentuan</a><a href="privacy.html">Privasi</a><a href="refund.html">Refund</a></nav>
   </footer>
-  <script src="app.js?v=19"></script>
+  <script src="app.js?v=20"></script>
   <script type="module" src="auth.js?v=25"></script>
 </body>
 </html>
