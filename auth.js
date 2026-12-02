@@ -7,8 +7,7 @@ const supabase=createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true
 const checkout=document.querySelector('#lifetimeCheckoutForm');
 const checkoutMessage=document.querySelector('#checkoutMessage');
 const membership=document.querySelector('#membership');
-const accountMenu=document.querySelector('#accountMenu');
-const accountMemberLogin=document.querySelector('#accountMemberLogin');
+const accountProfile=document.querySelector('#accountProfile');
 const accountLogout=document.querySelector('#accountLogout');
 const accountMenuStatus=document.querySelector('#accountMenuStatus');
 const setCheckoutMessage=(text,kind='')=>{if(checkoutMessage){checkoutMessage.textContent=text;checkoutMessage.dataset.kind=kind;}};
@@ -80,10 +79,6 @@ adminModal.querySelector('#backToLogin').addEventListener('click',()=>{showAuthF
 forgotForm.addEventListener('submit',async e=>{e.preventDefault();const button=forgotForm.querySelector('button[type=submit]');button.disabled=true;showAdminMessage('Mengirim tautan pemulihan…');try{const email=forgotForm.elements.recoveryEmail.value.trim().toLowerCase();const redirectTo=location.origin+location.pathname+'?auth=recovery';const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo});if(error)throw error;showAdminMessage('Jika email terdaftar, tautan untuk membuat password baru akan dikirim. Periksa Inbox dan folder Spam.','success');}catch(err){showAdminMessage(err.message||'Gagal mengirim tautan pemulihan.','error');}finally{button.disabled=false;}});
 newPasswordForm.addEventListener('submit',async e=>{e.preventDefault();const button=newPasswordForm.querySelector('button[type=submit]');const password=newPasswordForm.elements.newPassword.value;const confirm=newPasswordForm.elements.confirmPassword.value;if(password.length<10){showAdminMessage('Password minimal 10 karakter.','error');return;}if(password!==confirm){showAdminMessage('Konfirmasi password tidak sama.','error');return;}button.disabled=true;showAdminMessage('Menyimpan password baru…');try{const {error}=await supabase.auth.updateUser({password});if(error)throw error;await supabase.auth.signOut();history.replaceState({},'',location.pathname);showAuthForm(adminForm);adminForm.elements.password.value='';showAdminMessage('Password berhasil dibuat. Silakan login menggunakan email dan password baru.','success');}catch(err){showAdminMessage(err.message||'Gagal menyimpan password baru.','error');}finally{button.disabled=false;}});
 adminModal.addEventListener('click',e=>{if(e.target===adminModal)closeAdmin();});
-document.querySelector('#accountAdminLogin')?.addEventListener('click',()=>{
- accountMenu.open=false;
- openAdmin();
-});
 
 const memberModal=document.createElement('div');
 memberModal.className='auth-overlay';
@@ -91,12 +86,12 @@ memberModal.hidden=true;
 memberModal.innerHTML=`
 <section class="auth-panel" role="dialog" aria-modal="true" aria-labelledby="memberAuthTitle">
  <button class="auth-close" type="button" aria-label="Tutup">×</button>
- <div class="auth-kicker">ENZO AI CREATIVE LAB / MEMBER</div>
+ <div class="auth-kicker member-auth-kicker">ENZO AI CREATIVE LAB / <button type="button" class="member-admin-link" id="accountAdminLogin">Login Admin</button></div>
  <h2 id="memberAuthTitle">Login Member</h2>
- <p class="auth-intro">Masukkan email yang digunakan saat membeli Lifetime Membership. Kami akan mengirim tautan login ke email tersebut.</p>
+ <p class="auth-intro" id="memberLoginIntro">Masukkan email yang digunakan saat membeli paket. Kami akan mengirim tautan masuk ke email tersebut.</p>
  <form class="auth-form" id="memberLoginForm">
-  <label>Email member<input name="email" type="email" autocomplete="email" required placeholder="Email saat pembelian"></label>
-  <button class="auth-submit" type="submit">KIRIM TAUTAN LOGIN</button>
+  <label>Email<input name="email" type="email" autocomplete="email" required placeholder="Email saat pembelian"></label>
+  <button class="auth-submit" type="submit">KIRIM TAUTAN MASUK</button>
  </form>
  <div class="auth-message" role="status" aria-live="polite"></div>
 </section>`;
@@ -108,9 +103,10 @@ function openMemberLogin(){memberModal.hidden=false;document.body.classList.add(
 function closeMemberLogin(){memberModal.hidden=true;document.body.classList.remove('auth-open');}
 memberModal.querySelector('.auth-close').addEventListener('click',closeMemberLogin);
 memberModal.addEventListener('click',e=>{if(e.target===memberModal)closeMemberLogin();});
-accountMemberLogin?.addEventListener('click',()=>{
- accountMenu.open=false;
- openMemberLogin();
+accountProfile?.addEventListener('click',openMemberLogin);
+memberModal.querySelector('#accountAdminLogin').addEventListener('click',()=>{
+ closeMemberLogin();
+ openAdmin();
 });
 accountLogout?.addEventListener('click',async ()=>{
  accountLogout.disabled=true;
@@ -259,7 +255,11 @@ async function refreshMemberState(){
  const dashboard=document.querySelector('#memberDashboard');
  const modules=document.querySelector('#modules');
  const {data:{user}}=await supabase.auth.getUser();
- if(accountMemberLogin)accountMemberLogin.hidden=Boolean(user);
+ memberForm.hidden=Boolean(user);
+ memberModal.querySelector('#memberAuthTitle').textContent=user?'Akun':'Login Member';
+ memberModal.querySelector('#memberLoginIntro').textContent=user
+  ? 'Anda sudah masuk. Gunakan tombol Logout di bagian atas untuk keluar.'
+  : 'Masukkan email yang digunakan saat membeli paket. Kami akan mengirim tautan masuk ke email tersebut.';
  if(accountLogout)accountLogout.hidden=!user;
  if(!user){
   if(dashboard)dashboard.hidden=true;
