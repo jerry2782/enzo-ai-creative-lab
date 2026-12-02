@@ -337,11 +337,13 @@ body:has(#memberDashboard:not([hidden])) #homeMembershipLink{display:none}
 .studio-home #membership .membership-grid{grid-template-columns:minmax(0,1fr)}
 .studio-home #lifetimePromoOffer{padding:clamp(19px,4vw,32px);border-radius:18px}
 .studio-home #membership .buy-now-cta{justify-content:center}
-.studio-footer{width:min(1120px,88vw);margin:52px auto 0;padding:24px 0;gap:22px;align-items:center;color:#afbdd4;font:13px var(--sans);letter-spacing:normal}
-.studio-footer .brand-mini{color:#edf4ff}
-.studio-footer p{margin:12px 0 0}
-.studio-footer nav{display:flex;gap:12px 18px;flex-wrap:wrap}
-.studio-footer nav a{padding:6px 0}
+.studio-footer{width:min(1120px,88vw);margin:52px auto 0;padding:24px 0;gap:22px;align-items:center;color:#c5d1e5;font:16px/1.55 var(--sans);letter-spacing:normal}
+.studio-footer .brand-mini{color:#edf4ff;font-size:16px}
+.studio-footer p{margin:12px 0 0;font-size:15px}
+.studio-footer nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px}
+.studio-footer nav a{display:flex;align-items:center;min-height:44px;padding:6px 0;color:#e1ebfb;text-decoration:underline;text-underline-offset:4px}
+.studio-footer nav a[hidden]{display:none}
+@media(max-width:370px){.studio-footer nav{grid-template-columns:minmax(0,1fr)}}
 .studio-footer a:hover,.studio-footer a:focus-visible{text-decoration:underline}
 @media(max-width:1000px){.studio-preview-grid,.studio-home #moduleGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.studio-preview{width:90vw;margin-top:38px}.studio-preview-grid,.studio-home #moduleGrid{grid-template-columns:minmax(0,1fr)}.studio-footer{align-items:flex-start;flex-direction:column}.studio-home #moduleGrid .module-info{padding:16px}}
