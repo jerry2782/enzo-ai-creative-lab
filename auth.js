@@ -7,7 +7,10 @@ const supabase=createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true
 const checkout=document.querySelector('#lifetimeCheckoutForm');
 const checkoutMessage=document.querySelector('#checkoutMessage');
 const membership=document.querySelector('#membership');
-const profileButton=document.querySelector('.profile');
+const accountMenu=document.querySelector('#accountMenu');
+const accountMemberLogin=document.querySelector('#accountMemberLogin');
+const accountLogout=document.querySelector('#accountLogout');
+const accountMenuStatus=document.querySelector('#accountMenuStatus');
 const setCheckoutMessage=(text,kind='')=>{if(checkoutMessage){checkoutMessage.textContent=text;checkoutMessage.dataset.kind=kind;}};
 const promoOffer=document.querySelector('#lifetimePromoOffer');
 async function loadLifetimeOffer(){
@@ -77,9 +80,10 @@ adminModal.querySelector('#backToLogin').addEventListener('click',()=>{showAuthF
 forgotForm.addEventListener('submit',async e=>{e.preventDefault();const button=forgotForm.querySelector('button[type=submit]');button.disabled=true;showAdminMessage('Mengirim tautan pemulihan…');try{const email=forgotForm.elements.recoveryEmail.value.trim().toLowerCase();const redirectTo=location.origin+location.pathname+'?auth=recovery';const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo});if(error)throw error;showAdminMessage('Jika email terdaftar, tautan untuk membuat password baru akan dikirim. Periksa Inbox dan folder Spam.','success');}catch(err){showAdminMessage(err.message||'Gagal mengirim tautan pemulihan.','error');}finally{button.disabled=false;}});
 newPasswordForm.addEventListener('submit',async e=>{e.preventDefault();const button=newPasswordForm.querySelector('button[type=submit]');const password=newPasswordForm.elements.newPassword.value;const confirm=newPasswordForm.elements.confirmPassword.value;if(password.length<10){showAdminMessage('Password minimal 10 karakter.','error');return;}if(password!==confirm){showAdminMessage('Konfirmasi password tidak sama.','error');return;}button.disabled=true;showAdminMessage('Menyimpan password baru…');try{const {error}=await supabase.auth.updateUser({password});if(error)throw error;await supabase.auth.signOut();history.replaceState({},'',location.pathname);showAuthForm(adminForm);adminForm.elements.password.value='';showAdminMessage('Password berhasil dibuat. Silakan login menggunakan email dan password baru.','success');}catch(err){showAdminMessage(err.message||'Gagal menyimpan password baru.','error');}finally{button.disabled=false;}});
 adminModal.addEventListener('click',e=>{if(e.target===adminModal)closeAdmin();});
-profileButton?.addEventListener('click',openAdmin);
-
-// Member login button temporarily hidden while the authentication flow is being rebuilt.
+document.querySelector('#accountAdminLogin')?.addEventListener('click',()=>{
+ accountMenu.open=false;
+ openAdmin();
+});
 
 const memberModal=document.createElement('div');
 memberModal.className='auth-overlay';
@@ -104,6 +108,24 @@ function openMemberLogin(){memberModal.hidden=false;document.body.classList.add(
 function closeMemberLogin(){memberModal.hidden=true;document.body.classList.remove('auth-open');}
 memberModal.querySelector('.auth-close').addEventListener('click',closeMemberLogin);
 memberModal.addEventListener('click',e=>{if(e.target===memberModal)closeMemberLogin();});
+accountMemberLogin?.addEventListener('click',()=>{
+ accountMenu.open=false;
+ openMemberLogin();
+});
+accountLogout?.addEventListener('click',async ()=>{
+ accountLogout.disabled=true;
+ accountMenuStatus.hidden=true;
+ try{
+  const {error}=await supabase.auth.signOut({scope:'local'});
+  if(error)throw error;
+  location.replace(location.pathname);
+ }catch(error){
+  console.error('Member logout failed:',error);
+  accountMenuStatus.textContent='Gagal keluar. Coba lagi.';
+  accountMenuStatus.hidden=false;
+  accountLogout.disabled=false;
+ }
+});
 memberForm.addEventListener('submit',async e=>{
  e.preventDefault();
  const button=memberForm.querySelector('button[type="submit"]');
@@ -237,6 +259,8 @@ async function refreshMemberState(){
  const dashboard=document.querySelector('#memberDashboard');
  const modules=document.querySelector('#modules');
  const {data:{user}}=await supabase.auth.getUser();
+ if(accountMemberLogin)accountMemberLogin.hidden=Boolean(user);
+ if(accountLogout)accountLogout.hidden=!user;
  if(!user){
   if(dashboard)dashboard.hidden=true;
   if(modules)modules.hidden=true;
