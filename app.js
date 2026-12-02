@@ -29,6 +29,63 @@
       tutorialTitle: 'Video tutorial AI Influencer Studio',
       tutorialUrl: ''
     }
+    ,
+    'animation': {
+      "title": "Animation Studio",
+      "description": "Rancang karakter animasi, dunia cerita, storyboard, dan prompt produksi animasi.",
+      "skill": "ENZO AI CREATIVE LAB — Animation Studio",
+      "query": "Mulai Animation Studio menggunakan Skill ENZO AI CREATIVE LAB. Tampilkan menu utama dan pandu saya sesuai workflow resmi.",
+      "tutorialTitle": "Video tutorial Animation Studio",
+      "tutorialUrl": ""
+    },
+    'video-pro': {
+      "title": "Video Pro Studio",
+      "description": "Rancang konsep video sinematik, daftar shot, storyboard, dan prompt produksi.",
+      "skill": "ENZO AI CREATIVE LAB — Video Pro Studio",
+      "query": "Mulai Video Pro Studio menggunakan Skill ENZO AI CREATIVE LAB. Tampilkan menu utama dan pandu saya sesuai workflow resmi.",
+      "tutorialTitle": "Video tutorial Video Pro Studio",
+      "tutorialUrl": ""
+    },
+    'music-lab': {
+      "title": "Music Lab",
+      "description": "Kembangkan konsep musik, lirik, aransemen, dan prompt produksi audio.",
+      "skill": "ENZO AI CREATIVE LAB — Music Lab",
+      "query": "Mulai Music Lab menggunakan Skill ENZO AI CREATIVE LAB. Tampilkan menu utama dan pandu saya sesuai workflow resmi.",
+      "tutorialTitle": "Video tutorial Music Lab",
+      "tutorialUrl": ""
+    },
+    'podcast': {
+      "title": "Podcast Studio",
+      "description": "Rancang format podcast, naskah episode, dialog, dan produksi suara.",
+      "skill": "ENZO AI CREATIVE LAB — Podcast Studio",
+      "query": "Mulai Podcast Studio menggunakan Skill ENZO AI CREATIVE LAB. Tampilkan menu utama dan pandu saya sesuai workflow resmi.",
+      "tutorialTitle": "Video tutorial Podcast Studio",
+      "tutorialUrl": ""
+    },
+    'vlog': {
+      "title": "Vlog Studio",
+      "description": "Susun konsep vlog, narasi, daftar shot, dan alur produksi video.",
+      "skill": "ENZO AI CREATIVE LAB — Vlog Studio",
+      "query": "Mulai Vlog Studio menggunakan Skill ENZO AI CREATIVE LAB. Tampilkan menu utama dan pandu saya sesuai workflow resmi.",
+      "tutorialTitle": "Video tutorial Vlog Studio",
+      "tutorialUrl": ""
+    },
+    'content': {
+      "title": "Content Factory",
+      "description": "Rancang konten media sosial, konsep kampanye, dan paket publikasi.",
+      "skill": "ENZO AI CREATIVE LAB — Content Factory",
+      "query": "Mulai Content Factory menggunakan Skill ENZO AI CREATIVE LAB. Tampilkan menu utama dan pandu saya sesuai workflow resmi.",
+      "tutorialTitle": "Video tutorial Content Factory",
+      "tutorialUrl": ""
+    },
+    'dreamcore': {
+      "title": "Dreamscape Studio",
+      "description": "Bangun dunia mimpi, konsep surealis, storyboard, dan prompt visual per shot.",
+      "skill": "ENZO AI CREATIVE LAB — Dreamscape Studio",
+      "query": "Mulai Dreamscape Studio menggunakan Skill ENZO AI CREATIVE LAB. Tampilkan menu utama dan pandu saya sesuai workflow resmi.",
+      "tutorialTitle": "Video tutorial Dreamscape Studio",
+      "tutorialUrl": ""
+    }
   };
   const learningPaths = {
     'ai-foundation': {
@@ -140,7 +197,7 @@
     if(!window.enzoRequireLifetimeAccess)return;
     window.enzoRequireLifetimeAccess().then(ok=>{if(ok)openPanel('learning');});
   }));
-  document.querySelectorAll('[data-open="short-drama"],[data-open="affiliate-agent"],[data-open="ai-influencer"]').forEach(el=>el.addEventListener('click',e=>{
+  document.querySelectorAll('#moduleGrid [data-open]').forEach(el=>el.addEventListener('click',e=>{
     e.preventDefault();
     const key=el.dataset.open, cfg=descriptions[key];
     if(!cfg||!window.enzoRequireModuleAccess)return;
@@ -162,10 +219,19 @@
       }
       if(linkStatus)linkStatus.textContent=cfg.tutorialUrl?'Video tutorial siap ditonton':'Video segera tersedia';
       $('#launchStudioSkill').href='https://chatgpt.com/?q=%40';
+      const command=$('#studioStartCommand');
+      if(command)command.textContent=cfg.query;
       openPanel('studio');
     });
   }));
   document.querySelectorAll('[data-back-dashboard]').forEach(el=>el.addEventListener('click',hidePanels));
+  $('#copyStudioStartCommand')?.addEventListener('click',async()=>{
+    const command=$('#studioStartCommand')?.textContent;
+    const status=$('#studioCommandStatus');
+    if(!command)return;
+    try{await navigator.clipboard.writeText(command);if(status)status.textContent='Perintah disalin.';}
+    catch{if(status)status.textContent='Salin teks perintah secara manual.';}
+  });
   $('#watchStudioTutorial')?.addEventListener('click',()=>{
     const url=$('#watchStudioTutorial').dataset.videoUrl;
     if(url)window.open(url,'_blank','noopener');
