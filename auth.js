@@ -247,7 +247,12 @@ async function refreshMemberState(){
  const {data:profile}=await supabase.from('profiles').select('full_name,role').eq('id',user.id).maybeSingle();
  if(profile?.role==='admin')return;
  if(user.email){
-  await supabase.rpc('link_enzo_paid_orders_for_current_user').catch(err=>console.warn('Paid order linking:',err));
+  try {
+   const {error}=await supabase.rpc('link_enzo_paid_orders_for_current_user');
+   if(error)console.warn('Paid order linking:',error);
+  } catch(error) {
+   console.warn('Paid order linking:',error);
+  }
  }
  const [{data:member},{data:access}] = await Promise.all([
   supabase.from('memberships').select('status').eq('user_id',user.id).maybeSingle(),
