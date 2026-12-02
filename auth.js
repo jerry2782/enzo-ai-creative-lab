@@ -11,6 +11,10 @@ const accountProfile=document.querySelector('#accountProfile');
 const accountLogout=document.querySelector('#accountLogout');
 const accountMenuStatus=document.querySelector('#accountMenuStatus');
 const setCheckoutMessage=(text,kind='')=>{if(checkoutMessage){checkoutMessage.textContent=text;checkoutMessage.dataset.kind=kind;}};
+const checkoutPackage=new URLSearchParams(location.search).get('package')==='promo'?'promo':'normal';
+const checkoutSubmit=checkout?.querySelector('button[type="submit"]');
+let checkoutAmount=null;
+const lifetimeCurrency=new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0});
 const promoOffer=document.querySelector('#lifetimePromoOffer');
 async function loadLifetimeOffer(){
  try{
@@ -22,18 +26,27 @@ async function loadLifetimeOffer(){
   const message=document.querySelector('#lifetimePromoMessage');
   const quota=document.querySelector('#lifetimePromoQuota');
   const ends=document.querySelector('#lifetimePromoEnds');
-  if(normal)normal.textContent=formatRupiah(data?.normal_price||490000);
+  if(normal)normal.textContent=lifetimeCurrency.format(data?.normal_price||490000);
+  if(checkout){
+   const promo=checkoutPackage==='promo';
+   checkoutAmount=Number(promo?(data?.promo_active?data.price:null):data?.normal_price)||null;
+   document.querySelector('#checkoutPackageLabel').textContent=promo?'Promo Lifetime':'Paket Normal';
+   document.querySelector('#checkoutPackagePrice').textContent=checkoutAmount?lifetimeCurrency.format(checkoutAmount):'—';
+   checkoutSubmit.disabled=!checkoutAmount;
+   if(!checkoutAmount)setCheckoutMessage(promo?'Promo tidak tersedia. Kembali ke halaman paket untuk memilih Paket Normal.':'Harga belum tersedia. Muat ulang halaman.','error');
+  }
   if(promoOffer)promoOffer.hidden=!data?.promo_active;
   if(data?.promo_active){
-   if(price)price.textContent=formatRupiah(data.price);
+   if(price)price.textContent=lifetimeCurrency.format(data.price);
    if(headline)headline.textContent=data.headline||'PROMO LIFETIME ALL ACCESS';
    if(message)message.textContent=data.message||'Penawaran terbatas.';
    if(quota)quota.textContent='Sisa kuota: '+data.remaining_quota;
    if(ends&&data.ends_at)ends.textContent='Berakhir: '+new Date(data.ends_at).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'});
   }
- }catch(err){console.warn('Lifetime offer unavailable:',err);}
+ }catch(err){console.warn('Lifetime offer unavailable:',err);if(checkout)setCheckoutMessage('Harga belum tersedia. Muat ulang halaman.','error');}
 }
 loadLifetimeOffer();
+if(promoOffer)window.setInterval(()=>{if(!document.hidden)loadLifetimeOffer();},15000);
 
 const adminModal=document.createElement('div');
 adminModal.className='auth-overlay';adminModal.hidden=true;
@@ -154,20 +167,24 @@ adminForm.addEventListener('submit',async e=>{
 if(checkout){
  checkout.addEventListener('submit',async e=>{
   e.preventDefault();
-  const button=checkout.querySelector('button[type="submit"]');
+  if(!checkoutAmount)return;
+  const button=checkoutSubmit;
   const full_name=checkout.elements.full_name.value.trim();
   const email=checkout.elements.email.value.trim().toLowerCase();
   const phone=checkout.elements.phone.value.trim();
   if(full_name.length<2||phone.replace(/\D/g,'').length<8){setCheckoutMessage('Periksa nama dan nomor HP.','error');return;}
   button.disabled=true;button.textContent='MENYIAPKAN PEMBAYARAN…';setCheckoutMessage('Menyiapkan pesanan Lifetime…');
   try{
-   const {data,error}=await supabase.functions.invoke('checkout-lifetime',{body:{full_name,email,phone}});
-   if(error)throw error;
+   const {data,error}=await supabase.functions.invoke('checkout-lifetime',{body:{full_name,email,phone,package:checkoutPackage,expected_amount:checkoutAmount}});
+   if(error){
+    const details=await error.context?.json?.().catch(()=>null);
+    throw new Error(details?.error||error.message);
+   }
    if(!data?.success||!data?.redirect_url)throw new Error(data?.error||'Tautan pembayaran belum tersedia.');
    sessionStorage.setItem('enzo_pending_email',email);
    sessionStorage.setItem('enzo_pending_order',data.order_number);
    window.location.assign(data.redirect_url);
-  }catch(err){setCheckoutMessage(err.message||'Checkout gagal. Silakan coba kembali.','error');button.disabled=false;button.textContent='LANJUTKAN KE PEMBAYARAN ↗';}
+  }catch(err){setCheckoutMessage(err.message||'Checkout gagal. Silakan coba kembali.','error');button.textContent='LANJUTKAN KE PEMBAYARAN ↗';await loadLifetimeOffer();}
  });
 }
 
