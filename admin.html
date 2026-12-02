@@ -48,7 +48,7 @@
  <div id="promoAdminOnly" class="notice">Hanya Super Admin yang dapat mengubah pengaturan promo.</div>
  <form id="promoSettingsForm" class="edit-grid">
   <label>Harga promo (Rp)<input id="promoPrice" type="number" min="1" max="2147483647" required></label>
-  <label>Kuota paket<input id="promoQuota" type="number" min="1" max="2147483647" required></label>
+  <label>Kuota tersedia<input id="promoQuota" type="number" min="0" max="2147483647" required></label>
   <label>Mulai promo<input id="promoStartsAt" type="datetime-local" required></label>
   <label>Akhir promo<input id="promoEndsAt" type="datetime-local" required></label>
   <div><button class="primary" type="submit">Simpan Promo</button></div>
@@ -63,5 +63,5 @@
 </section>
 </section>
 </main>
-<script type="module" src="admin.js?v=17"></script>
+<script type="module" src="admin.js?v=18"></script>
 </body></html>

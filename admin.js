@@ -13,14 +13,14 @@ function fillPromoForm(p){
  if(!p)return;
  $('#normalPackagePrice').value=p.normal_price;
  $('#promoPrice').value=p.promo_price;
- $('#promoQuota').value=p.quota??'';
+ const remaining=Math.max(0,(p.quota??0)-p.sold_count-p.reserved_count);
+ $('#promoQuota').value=remaining;
  $('#promoStartsAt').value=toLocalDateTimeInput(p.starts_at);
  $('#promoEndsAt').value=toLocalDateTimeInput(p.ends_at);
  $('#savedPromoName').textContent=p.name;
- const remaining=Math.max(0,(p.quota??0)-p.sold_count-p.reserved_count);
  const start=p.starts_at?new Date(p.starts_at).toLocaleString('id-ID'):'—';
  const end=p.ends_at?new Date(p.ends_at).toLocaleString('id-ID'):'—';
- $('#savedPromoDetails').textContent=money(p.promo_price)+' · '+start+' sampai '+end+' · Kuota '+(p.quota??'—')+' · Tersedia '+remaining+' · '+(p.is_active?'Aktif':'Nonaktif');
+ $('#savedPromoDetails').textContent=money(p.promo_price)+' · '+start+' sampai '+end+' · Kuota tersedia '+remaining+' · '+(p.is_active?'Aktif':'Nonaktif');
  const toggle=$('#togglePromoBtn');
  toggle.hidden=!isSuperAdmin;
  toggle.textContent=p.is_active?'Nonaktifkan':'Aktifkan';
@@ -67,15 +67,12 @@ function savePromo(event){
  const campaign=cache.promos[0];
  if(!campaign)return;
  const price=Number($('#promoPrice').value);
- const quota=Number($('#promoQuota').value);
+ const availableQuota=Number($('#promoQuota').value);
+ const quota=campaign.sold_count+campaign.reserved_count+availableQuota;
  const starts=new Date($('#promoStartsAt').value);
  const ends=new Date($('#promoEndsAt').value);
- if(!validPackageNumber(price)||price>campaign.normal_price||!validPackageNumber(quota)||!(ends>starts)){
+ if(!validPackageNumber(price)||price>campaign.normal_price||!Number.isInteger(availableQuota)||availableQuota<0||quota>2147483647||!(ends>starts)){
   notice('Periksa harga promo, kuota, dan rentang tanggal.',true);
-  return;
- }
- if(quota<campaign.sold_count+campaign.reserved_count){
-  notice('Kuota minimal sebesar jumlah terjual dan reservasi aktif.',true);
   return;
  }
  return updatePackage({promo_price:price,quota,starts_at:starts.toISOString(),ends_at:ends.toISOString()},[event.submitter],
