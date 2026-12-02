@@ -355,3 +355,8 @@ body:has(#memberDashboard:not([hidden])) #homeMembershipLink{display:none}
   @keyframes studio-card-enter{from{opacity:.62;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
  }
 }
+
+.studio-home #moduleGrid .planned-studios-heading{grid-column:1/-1;margin:20px 0 0;font-size:clamp(20px,3vw,27px)}
+.studio-home #moduleGrid .planned-studio{border-color:#2c4163;background:#0e192c}
+.studio-home #moduleGrid .planned-studio .module-info{display:grid;justify-content:start;gap:12px;padding:18px}
+.studio-home #moduleGrid .planned-studio .module-status{justify-self:start;color:#b3c2d9}
