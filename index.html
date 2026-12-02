@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#070b17">
   <title>ENZO AI CREATIVE LAB — Imagine • Create • Produce</title>
-  <link rel="stylesheet" href="styles.css?v=27">
+  <link rel="stylesheet" href="styles.css?v=28">
 
 <style>
 .member-dashboard,.inline-member-panel{width:min(1120px,88vw);margin:34px auto 0}
@@ -33,13 +33,13 @@
 .learning-lesson-view code{color:#9dbaff;background:rgba(100,130,200,.13);padding:2px 5px;border-radius:4px}
 </style>
 </head>
-<body>
+<body class="studio-home">
   <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
-  <header class="topbar">
+  <header class="topbar studio-header">
     <a class="brand-mini" href="#" aria-label="ENZO AI CREATIVE LAB">
       <span class="brand-mark">E</span><span>ENZO <b>CREATIVE LAB</b></span>
     </a>
-    <nav><a class="active" href="#home">Home</a><a href="#modules" data-member-nav hidden>Modules</a><a href="#membership">Membership</a><a href="#modules">Learning Center</a><a href="#about">About</a></nav>
+    <nav><a class="active" href="#home">Home</a><a href="#modules" data-member-nav hidden>Modules</a><a href="#membership">Membership</a><a href="#studioPreview" class="public-studio-link">Studio</a><a href="#about">About</a></nav>
     <div class="top-actions"><span class="status-dot"></span><span class="online">Studio Preview</span><button class="profile" id="accountProfile" type="button" aria-label="Akun member" aria-haspopup="dialog">A</button>
       <button class="account-logout" id="accountLogout" type="button" hidden>Logout</button>
       <p class="account-status" id="accountMenuStatus" role="status" hidden></p></div>
@@ -76,21 +76,44 @@
       </div></div>
     </section>
 
+    <section class="studio-preview" id="studioPreview" aria-labelledby="studioPreviewTitle">
+      <h2 id="studioPreviewTitle">Pilih cara berkaryamu</h2>
+      <div class="studio-preview-grid">
+        <article class="studio-preview-card">
+          <div class="studio-cover cover-short-drama" aria-hidden="true"></div>
+          <div class="studio-preview-copy"><h3>Short Drama Studio</h3><p>Ubah ide cerita menjadi naskah, karakter, dan adegan siap produksi.</p></div>
+        </article>
+        <article class="studio-preview-card">
+          <div class="studio-cover cover-affiliate-agent" aria-hidden="true"></div>
+          <div class="studio-preview-copy"><h3>Affiliate Agent Studio</h3><p>Buat storyboard dan video produk yang siap dipublikasikan.</p></div>
+        </article>
+        <article class="studio-preview-card">
+          <div class="studio-cover cover-ai-influencer" aria-hidden="true"></div>
+          <div class="studio-preview-copy"><h3>AI Influencer Studio</h3><p>Ciptakan karakter yang konsisten untuk foto dan video.</p></div>
+        </article>
+      </div>
+    </section>
+
     <section id="membershipFlowNotice" class="membership-flow-notice" role="status" tabindex="-1" aria-live="polite" hidden>
       <h2></h2>
       <p></p>
     </section>
-    <section class="member-dashboard" id="memberDashboard" hidden><div class="member-active-banner"><span>✦ LIFETIME MEMBER ACTIVE</span><h2>Selamat datang, <b id="dashboardMemberName">Member</b>!</h2><p>Semua studio dan materi member tersedia langsung dari dashboard ini.</p></div></section>
+    <section class="member-dashboard" id="memberDashboard" hidden>
+      <div class="member-active-banner">
+        <span class="member-access-status">Lifetime Aktif</span>
+        <h1>Selamat datang, <b id="dashboardMemberName">Member</b>!</h1>
+        <p>Pilih studio untuk mulai berkarya, atau buka panduan di Learning Center.</p>
+        <div class="member-dashboard-actions">
+          <a class="primary-btn" href="#modules" data-back-dashboard>Buka Studio</a>
+          <a class="secondary-btn" href="#inlineLearning" data-open="learning-center">Learning Center</a>
+        </div>
+      </div>
+    </section>
 
     <section class="membership" id="membership">
-      <div class="section-kicker">MEMBERSHIP / LIFETIME ACCESS</div>
-      <div class="membership-heading"><div><h2>One package. <span>All creative workflows.</span></h2><p>Satu kali pembayaran untuk membuka seluruh modul ENZO AI CREATIVE LAB. Tidak ada biaya bulanan dan tidak perlu membuat password.</p></div><span class="membership-note">ALL ACCESS LIFETIME</span></div>
-      <div class="single-package-intro">
-        <div class="membership-label">ONE PACKAGE / ALL ACCESS</div>
-        <h3>Seluruh studio dalam satu paket</h3>
-        <p>Bayar satu kali untuk membuka seluruh studio, workflow, dan Learning Center. Harga promo khusus hanya muncul ketika Super Admin mengaktifkannya.</p>
-      </div>
-          <article class="promo-price dynamic-promo" id="lifetimePromoOffer" hidden>
+      
+      <div class="membership-heading"><div><h2>Paket <span>Lifetime</span></h2><p>Satu kali pembayaran untuk membuka seluruh modul ENZO AI CREATIVE LAB. Tidak ada biaya bulanan dan tidak perlu membuat password.</p></div><span class="membership-note">ALL ACCESS LIFETIME</span></div>
+<article class="promo-price dynamic-promo" id="lifetimePromoOffer" hidden>
             <span class="promo-live-label">PROMO LIFETIME</span>
             <h4>Lifetime Membership</h4>
             <strong id="lifetimePromoPrice">Rp—</strong>
@@ -101,7 +124,7 @@
           </article>
       <div class="membership-grid">
         <article class="membership-card">
-          <div class="membership-label">ENZO ALL ACCESS PASS</div><h3>Lifetime Membership</h3>
+          <h3>Paket Normal</h3>
           <p class="membership-description">Seluruh studio, workflow, Learning Center, tutorial, dan materi member dalam satu paket.</p>
           <div class="price-line"><span>Harga normal All Access</span><strong id="lifetimeNormalPrice">Rp490.000</strong></div>
           <ul><li>Short Drama Studio</li><li>Affiliate Agent Studio</li><li>AI Influencer Studio</li><li>Video Pro, Music Lab, Podcast, Animation dan modul berikutnya</li><li>Learning Center dan materi pembelajaran</li><li>Tutorial instalasi Skill dan panduan tools</li><li>Download paket Skill ENZO setelah tersedia</li></ul>
@@ -112,27 +135,27 @@
     </section>
 
     <section class="modules" id="modules" hidden>
-      <div class="section-head"><div><div class="section-kicker">EXPLORE THE STUDIO</div><h2>Creative <span>modules</span></h2></div><div class="section-note">SELECT A WORKSPACE <b>↓</b></div></div>
+      <div class="section-head"><h2>Studio <span>kreatif</span></h2></div>
       <div class="module-grid" id="moduleGrid">
+        <article class="module-card featured" data-module="short-drama">
+          <div class="module-art studio-cover cover-short-drama" aria-hidden="true"></div>
+          <div class="module-info"><div><h3>Short Drama Studio</h3><p>Ubah ide cerita menjadi naskah, karakter, dan adegan siap produksi.</p></div><span class="module-status available">AVAILABLE</span></div>
+          <a class="module-open" href="#studioWorkspace" data-open="short-drama">Buka Studio <span>↓</span></a>
+        </article>
+        <article class="module-card featured" data-module="affiliate-agent">
+          <div class="module-art studio-cover cover-affiliate-agent" aria-hidden="true"></div>
+          <div class="module-info"><div><h3>Affiliate Agent Studio</h3><p>Buat storyboard dan video produk yang siap dipublikasikan.</p></div><span class="module-status available">AVAILABLE</span></div>
+          <a class="module-open" href="#studioWorkspace" data-open="affiliate-agent">Buka Studio <span>↓</span></a>
+        </article>
+        <article class="module-card featured" data-module="ai-influencer">
+          <div class="module-art studio-cover cover-ai-influencer" aria-hidden="true"></div>
+          <div class="module-info"><div><h3>AI Influencer Studio</h3><p>Ciptakan karakter yang konsisten untuk foto dan video.</p></div><span class="module-status available">AVAILABLE</span></div>
+          <a class="module-open" href="#studioWorkspace" data-open="ai-influencer">Buka Studio <span>↓</span></a>
+        </article>
         <article class="module-card featured" data-module="materials-tools">
           <div class="module-art art-video"><div class="art-label">00 / LEARNING & SETUP</div><div class="camera-shape">✦</div><div class="art-word">LEARN<br>BEFORE CREATE</div></div>
           <div class="module-info"><div><span class="module-number">00</span><h3>ENZO Learning Center</h3><p>Pelajari dasar AI, prompt engineering, affiliate marketing, Character DNA, tools produksi, serta panduan instalasi Skill ENZO.</p></div><span class="module-status available">WAJIB DIPERLAJARI</span></div>
           <a class="module-open" href="#inlineLearning" data-open="learning-center">Buka Learning Center <span>↓</span></a>
-        </article>
-        <article class="module-card featured" data-module="ai-influencer">
-          <div class="module-art art-influencer"><div class="art-label">00 / AI CHARACTER & CREATOR</div><div class="influencer-visual">✧</div><div class="art-word">CREATE<br>CHARACTER</div></div>
-          <div class="module-info"><div><span class="module-number">01</span><h3>AI Influencer Studio</h3><p>Create AI characters, extract Character & Outfit DNA, and produce consistent photo and video prompts.</p></div><span class="module-status available">AVAILABLE</span></div>
-          <a class="module-open" href="#studioWorkspace" data-open="ai-influencer">Buka Studio <span>↓</span></a>
-        </article>
-        <article class="module-card featured" data-module="affiliate-agent">
-          <div class="module-art art-affiliate"><div class="art-label">01 / AFFILIATE PRODUCTION</div><div class="affiliate-visual">✦</div><div class="art-word">PRODUCT<br>TO VIDEO</div></div>
-          <div class="module-info"><div><span class="module-number">01</span><h3>Affiliate Agent Studio</h3><p>Product brief, storyboard, DNA prompts, video prompts and publishing content.</p></div><span class="module-status available">AVAILABLE</span></div>
-          <a class="module-open" href="#studioWorkspace" data-open="affiliate-agent">Buka Studio <span>↓</span></a>
-        </article>
-        <article class="module-card featured" data-module="short-drama">
-          <div class="module-art art-drama"><div class="art-label">01 / STORYTELLING</div><div class="art-visual"><span class="frame f1"></span><span class="frame f2"></span><span class="frame f3"></span><span class="lens">◉</span></div><div class="art-word">STORY<br>IN MOTION</div></div>
-          <div class="module-info"><div><span class="module-number">02</span><h3>Short Drama Studio</h3><p>FTV, screenplay, Character DNA, scene and video prompts.</p></div><span class="module-status available">AVAILABLE</span></div>
-          <a class="module-open" href="#studioWorkspace" data-open="short-drama">Buka Studio <span>↓</span></a>
         </article>
         <article class="module-card" data-module="video-pro">
           <div class="module-art art-video"><div class="art-label">02 / CINEMATOGRAPHY</div><div class="camera-shape">◉</div><div class="art-word">FRAME<br>THE FUTURE</div></div>
@@ -207,9 +230,12 @@
       <p class="tutorial-player-note">Pelajari panduan video di sini, lalu lanjutkan proses produksi menggunakan Skill ENZO di ChatGPT.</p>
     </section>
 
-    <section class="about" id="about"><div class="section-kicker">OUR CREATIVE PRINCIPLE</div><h2>Ideas deserve<br><span>a world of their own.</span></h2><p>ENZO AI CREATIVE LAB brings creative workflows into one focused studio — from the first spark of an idea to the final production plan.</p><div class="about-sign">ENZO <span>AI CREATIVE LAB</span></div></section>
+    <section class="about" id="about"><h2>Tentang <span>ENZO Creative Lab</span></h2><p>Ruang belajar dan produksi kreatif berbantuan AI untuk membuat cerita, konten produk, dan karakter digital.</p></section>
   </main>
-  <footer><span>© 2026 ENZO AI CREATIVE LAB</span><span>IMAGINE • CREATE • PRODUCE</span><span><a href="mailto:jerry27resi@gmail.com">Kontak</a> · <a href="#inlineLearning" data-open="learning-center" data-member-nav hidden>Learning Center</a> · <a href="terms.html">Syarat & Ketentuan</a> · <a href="privacy.html">Privasi</a> · <a href="refund.html">Refund</a></span></footer>
+  <footer class="studio-footer">
+    <div><a class="brand-mini" href="#home"><span class="brand-mark">E</span><span>ENZO <b>CREATIVE LAB</b></span></a><p>© 2026 ENZO AI CREATIVE LAB</p></div>
+    <nav aria-label="Bantuan dan kebijakan"><a href="mailto:jerry27resi@gmail.com">Kontak</a><a href="#inlineLearning" data-open="learning-center" data-member-nav hidden>Learning Center</a><a href="terms.html">Syarat &amp; Ketentuan</a><a href="privacy.html">Privasi</a><a href="refund.html">Refund</a></nav>
+  </footer>
   <script src="app.js?v=19"></script>
   <script type="module" src="auth.js?v=25"></script>
 </body>

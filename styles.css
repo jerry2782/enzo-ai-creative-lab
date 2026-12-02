@@ -309,3 +309,47 @@
 body:has(#memberDashboard:not([hidden])) #homeMembershipLink{display:none}
 @media(max-width:700px){.welcome{margin-top:34px}.home-intro-actions{gap:10px}}
 @media(prefers-reduced-motion:reduce){.hero .hero-art::after{display:none}.topbar .profile{transition:none}}
+
+/* Public studio preview and member workspace */
+.studio-preview{width:min(1120px,88vw);margin:56px auto 0}
+.studio-preview h2,.studio-home #modules .section-head h2,.studio-home .about h2{font-size:clamp(28px,5vw,46px);line-height:1.1;letter-spacing:-.035em}
+.studio-preview-grid,.studio-home #moduleGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.studio-preview-card{min-width:0;overflow:hidden;border:1px solid #324d77;border-radius:18px;background:#101d34}
+.studio-preview-copy{padding:18px}
+.studio-preview-copy h3,.studio-home #moduleGrid h3{margin:0 0 8px;font-size:clamp(17px,2vw,22px);letter-spacing:-.02em}
+.studio-preview-copy p,.studio-home #moduleGrid .module-info p{margin:0;color:#adbed8;line-height:1.55;font-size:14px}
+.studio-cover{height:auto;aspect-ratio:16/10;background-color:#101b35;background-size:cover;background-position:center}
+.cover-short-drama{background-image:url('assets/studio-short-drama.webp');background-color:#132d46}
+.cover-affiliate-agent{background-image:url('assets/studio-affiliate.webp');background-color:#30253e}
+.cover-ai-influencer{background-image:url('assets/studio-influencer.webp');background-color:#25234c}
+.studio-home #memberDashboard .member-active-banner{padding:clamp(22px,5vw,52px);border:1px solid #47689b;border-radius:20px;background:radial-gradient(ellipse at 85% 0,#253c73 0,transparent 60%),linear-gradient(130deg,#102743,#11192e)}
+.studio-home #memberDashboard h1{margin:14px 0 8px;font-size:clamp(32px,6vw,60px);line-height:1.08;letter-spacing:-.04em;overflow-wrap:anywhere}
+.studio-home #memberDashboard p{font-size:15px;line-height:1.6;color:#c3d0e5}
+.member-access-status{display:inline-block;padding:6px 10px;border-radius:999px;background:#153e42;color:#a1ffe2;font:600 12px var(--sans)}
+.member-dashboard-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.member-dashboard-actions a,.studio-home .module-open{min-height:44px;align-items:center}
+.studio-home:has(#memberDashboard:not([hidden])) :is(.hero,.welcome,.studio-preview,.public-studio-link){display:none}
+.studio-home #moduleGrid .module-card{min-width:0;grid-column:auto}
+.studio-home #moduleGrid .module-card[data-module="materials-tools"]{grid-column:1/-1}
+.studio-home #moduleGrid .studio-cover{min-height:0}
+.studio-home #moduleGrid .module-info{align-items:start;flex-wrap:wrap}
+.studio-home #membership{max-width:1120px}
+.studio-home #membership .membership-grid{grid-template-columns:minmax(0,1fr)}
+.studio-home #lifetimePromoOffer{padding:clamp(19px,4vw,32px);border-radius:18px}
+.studio-home #membership .buy-now-cta{justify-content:center}
+.studio-footer{width:min(1120px,88vw);margin:52px auto 0;padding:24px 0;gap:22px;align-items:center;color:#afbdd4;font:13px var(--sans);letter-spacing:normal}
+.studio-footer .brand-mini{color:#edf4ff}
+.studio-footer p{margin:12px 0 0}
+.studio-footer nav{display:flex;gap:12px 18px;flex-wrap:wrap}
+.studio-footer nav a{padding:6px 0}
+.studio-footer a:hover,.studio-footer a:focus-visible{text-decoration:underline}
+@media(max-width:1000px){.studio-preview-grid,.studio-home #moduleGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.studio-preview{width:90vw;margin-top:38px}.studio-preview-grid,.studio-home #moduleGrid{grid-template-columns:minmax(0,1fr)}.studio-footer{align-items:flex-start;flex-direction:column}.studio-home #moduleGrid .module-info{padding:16px}}
+@media(prefers-reduced-motion:no-preference){
+ .studio-preview-card,.studio-home #moduleGrid .module-card{transition:border-color .2s ease,box-shadow .2s ease}
+ .studio-preview-card:hover,.studio-home #moduleGrid .module-card:focus-within{border-color:#7fa8f5;box-shadow:0 0 24px #5189fb28}
+ @supports(animation-timeline:view()) {
+  .studio-preview-card,.studio-home #moduleGrid .module-card{animation:studio-card-enter linear both;animation-timeline:view();animation-range:entry 0% entry 42%}
+  @keyframes studio-card-enter{from{opacity:.62;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+ }
+}
