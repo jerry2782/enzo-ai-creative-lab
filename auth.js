@@ -350,12 +350,10 @@ window.enzoRequireModuleAccess=async function(moduleKey){
  try{
   const {data:{user}}=await supabase.auth.getUser();
   if(!user){setCheckoutMessage('Silakan login atau pilih paket modul terlebih dahulu.','info');membership?.scrollIntoView({behavior:'smooth',block:'start'});return false;}
-  const [{data:member,error:memberError},{data:access,error:accessError}]=await Promise.all([
-   supabase.from('memberships').select('status').eq('user_id',user.id).maybeSingle(),
-   supabase.from('user_module_access').select('module_key').eq('user_id',user.id)
-  ]);
-  if(memberError||accessError)throw memberError||accessError;
-  const allowed=member?.status==='lifetime'||(moduleKey==='all'?(access||[]).length>0:(access||[]).some(x=>x.module_key===moduleKey));
+  // Server-side authorization via RLS-protected, SECURITY INVOKER RPC.
+  // Never trust window.enzoMemberAccess or DOM state for authorization.
+  const {data:allowed,error:accessError}=await supabase.rpc('can_access_enzo_module',{p_module_key:moduleKey});
+  if(accessError)throw accessError;
   if(!allowed){setCheckoutMessage('Modul ini belum termasuk paket yang kamu beli. Pilih modul ini di paket pembelian atau aktifkan Lifetime All Access.','info');membership?.scrollIntoView({behavior:'smooth',block:'start'});return false;}
   return true;
  }catch(e){console.error('Module access check',e);return false;}
