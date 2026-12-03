@@ -27,6 +27,10 @@ async function loadLifetimeOffer(){
   const quota=document.querySelector('#lifetimePromoQuota');
   const ends=document.querySelector('#lifetimePromoEnds');
   if(normal)normal.textContent=lifetimeCurrency.format(data?.normal_price||490000);
+  const compare=document.querySelector('#lifetimePromoComparePrice');
+  const saving=document.querySelector('#lifetimePromoSaving');
+  if(compare)compare.textContent=lifetimeCurrency.format(data?.normal_price||490000);
+  if(saving&&data?.promo_active){const diff=Math.max(0,(data.normal_price||490000)-data.price);const pct=Math.round(diff/(data.normal_price||490000)*100);saving.textContent='Hemat '+lifetimeCurrency.format(diff)+' ('+pct+'%)';}
   if(checkout){
    const promo=checkoutPackage==='promo';
    checkoutAmount=Number(promo?(data?.promo_active?data.price:null):data?.normal_price)||null;
@@ -292,6 +296,7 @@ async function refreshMemberState({linkOrders=true}={}){
   : 'Masukkan email yang digunakan saat membeli paket. Kami akan mengirim tautan masuk ke email tersebut.';
  if(accountLogout)accountLogout.hidden=!user;
  if(!user){
+  document.querySelector('#studioPreview')?.removeAttribute('hidden');
   if(dashboard)dashboard.hidden=true;
   if(modules)modules.hidden=true;
   document.querySelectorAll('[data-member-nav]').forEach(el=>el.hidden=true);
@@ -315,6 +320,8 @@ async function refreshMemberState({linkOrders=true}={}){
  const active=member?.status==='lifetime';
  const moduleKeys=(access||[]).map(x=>x.module_key);
  const hasAccess=active||moduleKeys.length>0;
+ const publicPreview=document.querySelector('#studioPreview');
+ if(publicPreview)publicPreview.hidden=!hasAccess;
  if(dashboard)dashboard.hidden=!hasAccess;
  if(modules)modules.hidden=!hasAccess;
  document.querySelectorAll('[data-member-nav]').forEach(el=>el.hidden=!hasAccess);
