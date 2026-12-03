@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#070b17">
   <title>ENZO AI CREATIVE LAB — Imagine • Create • Produce</title>
-  <link rel="stylesheet" href="styles.css?v=31">
+  <link rel="stylesheet" href="styles.css?v=32">
 
 <style>
 .member-dashboard,.inline-member-panel{width:min(1120px,88vw);margin:34px auto 0}
@@ -18,13 +18,13 @@
 @media(max-width:700px){.member-dashboard,.inline-member-panel{width:90vw}.inline-member-panel{padding:16px}.inline-learning-grid{grid-template-columns:1fr}}
   .cover-extra{display:grid;place-items:center;background:radial-gradient(ellipse at 75% 20%,#384c82 0%,#111e39 55%,#0b1426 100%)}
   .cover-extra span{font-size:clamp(42px,8vw,86px);color:#dce7ff;text-shadow:0 0 26px #79a7ff80;line-height:1}
-  .cover-animation{background:radial-gradient(ellipse at 70% 20%,#7854a3,#252349 58%,#10182d)}
-  .cover-video-pro{background:radial-gradient(ellipse at 70% 20%,#315e87,#142c45 58%,#10182d)}
-  .cover-music-lab{background:radial-gradient(ellipse at 70% 20%,#83517b,#342348 58%,#10182d)}
-  .cover-podcast{background:radial-gradient(ellipse at 70% 20%,#966844,#392b37 58%,#10182d)}
-  .cover-vlog{background:radial-gradient(ellipse at 70% 20%,#347e7c,#173e48 58%,#10182d)}
-  .cover-content{background:radial-gradient(ellipse at 70% 20%,#7666a0,#2e3157 58%,#10182d)}
-  .cover-dreamcore{background:radial-gradient(ellipse at 70% 20%,#8d5f9e,#34234e 58%,#10182d)}
+  .cover-animation{background-image:url('assets/studio-animation.svg');background-size:cover;background-position:center;background-color:#111b38;/* fallback */background:radial-gradient(ellipse at 70% 20%,#7854a3,#252349 58%,#10182d)}
+  .cover-video-pro{background-image:url('assets/studio-video-pro.svg');background-size:cover;background-position:center;background-color:#111b38;/* fallback */background:radial-gradient(ellipse at 70% 20%,#315e87,#142c45 58%,#10182d)}
+  .cover-music-lab{background-image:url('assets/studio-music-lab.svg');background-size:cover;background-position:center;background-color:#111b38;/* fallback */background:radial-gradient(ellipse at 70% 20%,#83517b,#342348 58%,#10182d)}
+  .cover-podcast{background-image:url('assets/studio-podcast.svg');background-size:cover;background-position:center;background-color:#111b38;/* fallback */background:radial-gradient(ellipse at 70% 20%,#966844,#392b37 58%,#10182d)}
+  .cover-vlog{background-image:url('assets/studio-vlog.svg');background-size:cover;background-position:center;background-color:#111b38;/* fallback */background:radial-gradient(ellipse at 70% 20%,#347e7c,#173e48 58%,#10182d)}
+  .cover-content{background-image:url('assets/studio-content.svg');background-size:cover;background-position:center;background-color:#111b38;/* fallback */background:radial-gradient(ellipse at 70% 20%,#7666a0,#2e3157 58%,#10182d)}
+  .cover-dreamcore{background-image:url('assets/studio-dreamcore.svg');background-size:cover;background-position:center;background-color:#111b38;/* fallback */background:radial-gradient(ellipse at 70% 20%,#8d5f9e,#34234e 58%,#10182d)}
 </style>
 <style>
 .tutorial-link-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
@@ -44,6 +44,16 @@
 
 <style>
 .offer-intro{text-align:center;max-width:690px;margin:0 auto 24px}.offer-intro span,.offer-regular-label{font-size:.75rem;letter-spacing:.16em;color:#bca8ff;font-weight:800}.offer-intro h3{font-size:clamp(1.6rem,4vw,2.7rem);margin:10px 0}.offer-intro p{color:#b9c7df;line-height:1.7}.offer-card{overflow:hidden;border:1px solid #3d4f80;border-radius:24px;background:linear-gradient(155deg,#14203a,#0a1021);box-shadow:0 20px 60px #03071855}.offer-featured{max-width:850px;margin:0 auto 25px;border-color:#856cff;display:block}.offer-featured[hidden]{display:none!important}.offer-regular{max-width:850px;margin:auto}.offer-art{height:230px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;position:relative;overflow:hidden;background:#172343}.offer-art .studio-cover{width:100%;height:100%;background-size:cover;background-position:center;min-height:0;filter:saturate(1.15)}.offer-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#070d23e8,transparent 65%);pointer-events:none}.offer-art-label{position:absolute;bottom:16px;left:20px;z-index:1;font-size:.78rem;letter-spacing:.18em;font-weight:800;color:#fff}.offer-body{padding:clamp(20px,4vw,38px)}.offer-body h3{font-size:clamp(1.4rem,3vw,2rem);margin:12px 0}.offer-body p{line-height:1.7;color:#c6d1e7}.offer-pricing{display:flex;flex-direction:column;gap:7px;margin:20px 0}.offer-pricing>span{color:#aab8d1}.offer-pricing strong{font-size:clamp(2.7rem,8vw,4rem);line-height:1.1;color:#fff}.offer-saving{color:#7df3bc}.offer-emphasis{font-weight:750!important;color:#fff!important}.offer-urgency{background:#192749;border:1px solid #3d5080;border-radius:14px;padding:16px;margin:20px 0}.offer-urgency>*{display:block;margin:5px 0}.offer-body .membership-cta{display:block;text-align:center;margin-top:16px}.offer-body>small{display:block;color:#9baaca;margin-top:12px}.offer-regular .offer-art{height:170px;opacity:.85}.offer-regular .price-line{margin:18px 0}.offer-regular ul{padding-left:22px;color:#bfcce5;line-height:1.9}.offer-regular .offer-body{padding:24px}@media(max-width:600px){.offer-art{height:175px}.offer-regular .offer-art{height:130px}.offer-art-label{font-size:.62rem}.offer-body{padding:20px}}
+</style>
+
+<style>
+.module-art.cover-animation{background-image:url('assets/studio-animation.svg');background-size:cover;background-position:center}
+.module-art.cover-video-pro{background-image:url('assets/studio-video-pro.svg');background-size:cover;background-position:center}
+.module-art.cover-music-lab{background-image:url('assets/studio-music-lab.svg');background-size:cover;background-position:center}
+.module-art.cover-podcast{background-image:url('assets/studio-podcast.svg');background-size:cover;background-position:center}
+.module-art.cover-vlog{background-image:url('assets/studio-vlog.svg');background-size:cover;background-position:center}
+.module-art.cover-content{background-image:url('assets/studio-content.svg');background-size:cover;background-position:center}
+.module-art.cover-dreamcore{background-image:url('assets/studio-dreamcore.svg');background-size:cover;background-position:center}
 </style>
 </head>
 <body class="studio-home">
@@ -165,37 +175,37 @@
           <a class="module-open" href="#studioWorkspace" data-open="short-drama">Buka Studio <span>↓</span></a>
         </article>
         <article class="module-card featured" data-module="animation">
-          <div class="module-art studio-cover cover-extra cover-animation" aria-hidden="true"><span>✦</span></div>
+          <div class="module-art studio-cover cover-extra cover-animation" aria-hidden="true"></div>
           <div class="module-info"><div><h3>Animation Studio</h3><p>Rancang karakter animasi, dunia cerita, storyboard, dan prompt produksi animasi.</p></div><span class="module-status available">AVAILABLE</span></div>
           <a class="module-open" href="#studioWorkspace" data-open="animation">Buka Studio <span>↓</span></a>
         </article>
         <article class="module-card featured" data-module="video-pro">
-          <div class="module-art studio-cover cover-extra cover-video-pro" aria-hidden="true"><span>▶</span></div>
+          <div class="module-art studio-cover cover-extra cover-video-pro" aria-hidden="true"></div>
           <div class="module-info"><div><h3>Video Pro Studio</h3><p>Rancang konsep video sinematik, daftar shot, dan prompt produksi.</p></div><span class="module-status available">AVAILABLE</span></div>
           <a class="module-open" href="#studioWorkspace" data-open="video-pro">Buka Studio <span>↓</span></a>
         </article>
         <article class="module-card featured" data-module="music-lab">
-          <div class="module-art studio-cover cover-extra cover-music-lab" aria-hidden="true"><span>♫</span></div>
+          <div class="module-art studio-cover cover-extra cover-music-lab" aria-hidden="true"></div>
           <div class="module-info"><div><h3>Music Lab</h3><p>Kembangkan konsep musik, lirik, aransemen, dan prompt audio.</p></div><span class="module-status available">AVAILABLE</span></div>
           <a class="module-open" href="#studioWorkspace" data-open="music-lab">Buka Studio <span>↓</span></a>
         </article>
         <article class="module-card featured" data-module="podcast">
-          <div class="module-art studio-cover cover-extra cover-podcast" aria-hidden="true"><span>◉</span></div>
+          <div class="module-art studio-cover cover-extra cover-podcast" aria-hidden="true"></div>
           <div class="module-info"><div><h3>Podcast Studio</h3><p>Rancang format podcast, naskah episode, dan produksi suara.</p></div><span class="module-status available">AVAILABLE</span></div>
           <a class="module-open" href="#studioWorkspace" data-open="podcast">Buka Studio <span>↓</span></a>
         </article>
         <article class="module-card featured" data-module="vlog">
-          <div class="module-art studio-cover cover-extra cover-vlog" aria-hidden="true"><span>▣</span></div>
+          <div class="module-art studio-cover cover-extra cover-vlog" aria-hidden="true"></div>
           <div class="module-info"><div><h3>Vlog Studio</h3><p>Susun konsep vlog, narasi, daftar shot, dan alur produksi video.</p></div><span class="module-status available">AVAILABLE</span></div>
           <a class="module-open" href="#studioWorkspace" data-open="vlog">Buka Studio <span>↓</span></a>
         </article>
         <article class="module-card featured" data-module="content">
-          <div class="module-art studio-cover cover-extra cover-content" aria-hidden="true"><span>▦</span></div>
+          <div class="module-art studio-cover cover-extra cover-content" aria-hidden="true"></div>
           <div class="module-info"><div><h3>Content Factory</h3><p>Rancang konten media sosial, kampanye, dan paket publikasi.</p></div><span class="module-status available">AVAILABLE</span></div>
           <a class="module-open" href="#studioWorkspace" data-open="content">Buka Studio <span>↓</span></a>
         </article>
         <article class="module-card featured" data-module="dreamcore">
-          <div class="module-art studio-cover cover-extra cover-dreamcore" aria-hidden="true"><span>✧</span></div>
+          <div class="module-art studio-cover cover-extra cover-dreamcore" aria-hidden="true"></div>
           <div class="module-info"><div><h3>Dreamscape Studio</h3><p>Bangun dunia mimpi, storyboard surealis, dan prompt visual.</p></div><span class="module-status available">AVAILABLE</span></div>
           <a class="module-open" href="#studioWorkspace" data-open="dreamcore">Buka Studio <span>↓</span></a>
         </article>
