@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#070b17">
   <title>ENZO AI CREATIVE LAB — Imagine • Create • Produce</title>
-  <link rel="stylesheet" href="styles.css?v=30">
+  <link rel="stylesheet" href="styles.css?v=31">
 
 <style>
 .member-dashboard,.inline-member-panel{width:min(1120px,88vw);margin:34px auto 0}
@@ -40,6 +40,10 @@
 .learning-lesson-view ul,.learning-lesson-view ol{padding-left:22px}
 .learning-lesson-view .lesson-callout{padding:16px;border-radius:12px;background:rgba(44,88,145,.18);border:1px solid rgba(110,155,230,.2);margin:16px 0}
 .learning-lesson-view code{color:#9dbaff;background:rgba(100,130,200,.13);padding:2px 5px;border-radius:4px}
+</style>
+
+<style>
+.offer-intro{text-align:center;max-width:690px;margin:0 auto 24px}.offer-intro span,.offer-regular-label{font-size:.75rem;letter-spacing:.16em;color:#bca8ff;font-weight:800}.offer-intro h3{font-size:clamp(1.6rem,4vw,2.7rem);margin:10px 0}.offer-intro p{color:#b9c7df;line-height:1.7}.offer-card{overflow:hidden;border:1px solid #3d4f80;border-radius:24px;background:linear-gradient(155deg,#14203a,#0a1021);box-shadow:0 20px 60px #03071855}.offer-featured{max-width:850px;margin:0 auto 25px;border-color:#856cff;display:block}.offer-featured[hidden]{display:none!important}.offer-regular{max-width:850px;margin:auto}.offer-art{height:230px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;position:relative;overflow:hidden;background:#172343}.offer-art .studio-cover{width:100%;height:100%;background-size:cover;background-position:center;min-height:0;filter:saturate(1.15)}.offer-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#070d23e8,transparent 65%);pointer-events:none}.offer-art-label{position:absolute;bottom:16px;left:20px;z-index:1;font-size:.78rem;letter-spacing:.18em;font-weight:800;color:#fff}.offer-body{padding:clamp(20px,4vw,38px)}.offer-body h3{font-size:clamp(1.4rem,3vw,2rem);margin:12px 0}.offer-body p{line-height:1.7;color:#c6d1e7}.offer-pricing{display:flex;flex-direction:column;gap:7px;margin:20px 0}.offer-pricing>span{color:#aab8d1}.offer-pricing strong{font-size:clamp(2.7rem,8vw,4rem);line-height:1.1;color:#fff}.offer-saving{color:#7df3bc}.offer-emphasis{font-weight:750!important;color:#fff!important}.offer-urgency{background:#192749;border:1px solid #3d5080;border-radius:14px;padding:16px;margin:20px 0}.offer-urgency>*{display:block;margin:5px 0}.offer-body .membership-cta{display:block;text-align:center;margin-top:16px}.offer-body>small{display:block;color:#9baaca;margin-top:12px}.offer-regular .offer-art{height:170px;opacity:.85}.offer-regular .price-line{margin:18px 0}.offer-regular ul{padding-left:22px;color:#bfcce5;line-height:1.9}.offer-regular .offer-body{padding:24px}@media(max-width:600px){.offer-art{height:175px}.offer-regular .offer-art{height:130px}.offer-art-label{font-size:.62rem}.offer-body{padding:20px}}
 </style>
 </head>
 <body class="studio-home">
@@ -122,24 +126,39 @@
     <section class="membership" id="membership">
       
       <div class="membership-heading"><div><h2>Paket <span>Lifetime</span></h2><p>Satu kali pembayaran untuk membuka seluruh modul ENZO AI CREATIVE LAB. Tidak ada biaya bulanan dan tidak perlu membuat password.</p></div><span class="membership-note">ALL ACCESS LIFETIME</span></div>
-<article class="promo-price dynamic-promo" id="lifetimePromoOffer" hidden>
-            <span class="promo-live-label">PROMO LIFETIME</span>
-            <h4>Lifetime Membership</h4>
-            <strong id="lifetimePromoPrice">Rp—</strong>
-            
-            <div class="promo-remaining" id="lifetimePromoQuota"></div>
-            <small id="lifetimePromoEnds"></small>
-            <a class="membership-cta buy-now-cta" href="checkout.html?package=promo">BELI PAKET PROMO ↗</a>
-          </article>
+<div class="offer-intro"><span>✦ CREATOR LAUNCH OFFER</span><h3>Ide Besar Dimulai dari Sini.</h3><p>Ubah kreativitas menjadi karya dengan panduan produksi AI. Pilih kesempatan bergabung yang paling cocok untukmu.</p></div>
+      <article class="promo-price dynamic-promo offer-card offer-featured" id="lifetimePromoOffer" hidden>
+        <div class="offer-art offer-art-featured" aria-label="Visual tiga studio kreatif">
+          <div class="studio-cover cover-short-drama"></div><div class="studio-cover cover-affiliate-agent"></div><div class="studio-cover cover-ai-influencer"></div>
+          <span class="offer-art-label">IMAGINE • CREATE • PRODUCE</span>
+        </div>
+        <div class="offer-body">
+          <span class="promo-live-label">SPECIAL LAUNCH OFFER • KUOTA TERBATAS</span>
+          <h3>Kesempatan Spesial untuk Kreator Masa Depan!</h3>
+          <p>Kenapa harus menunggu untuk mulai berkarya? Bergabung dengan ENZO AI CREATIVE LAB melalui harga peluncuran spesial.</p>
+          <div class="offer-pricing"><span>Harga normal <s id="lifetimePromoComparePrice">Rp490.000</s></span><strong id="lifetimePromoPrice">Rp—</strong><b class="offer-saving" id="lifetimePromoSaving">Hemat hingga 80%</b></div>
+          <p class="offer-emphasis">Paket yang sama. Kesempatan harga yang berbeda.</p>
+          <div class="offer-urgency"><b>🔥 Jangan lewatkan harga peluncuran!</b><div class="promo-remaining" id="lifetimePromoQuota"></div><small id="lifetimePromoEnds"></small></div>
+          <a class="membership-cta buy-now-cta" href="checkout.html?package=promo">YA, SAYA MAU PROMO RP99.000! ↗</a>
+          <small>Kuota dan masa promo diperbarui berdasarkan data penawaran aktif.</small>
+        </div>
+      </article>
       <div class="membership-grid">
-        <article class="membership-card">
-          <h3>Paket Normal</h3>
-          <p class="membership-description">Seluruh studio, workflow, Learning Center, tutorial, dan materi member dalam satu paket.</p>
-          <div class="price-line"><span>Harga normal All Access</span><strong id="lifetimeNormalPrice">Rp490.000</strong></div>
-          <ul><li>Short Drama Studio</li><li>Affiliate Agent Studio</li><li>AI Influencer Studio</li><li>Animation, Video Pro, Music Lab, Podcast, Vlog, Content Factory dan Dreamscape Studio</li><li>Learning Center dan materi pembelajaran</li><li>Tutorial instalasi Skill dan panduan tools</li><li>Download paket Skill ENZO setelah tersedia</li></ul>
-          <a class="membership-cta buy-now-cta" href="checkout.html?package=normal">BELI PAKET NORMAL ↗</a>
+        <article class="membership-card offer-card offer-regular">
+          <div class="offer-art offer-art-regular" aria-label="Visual studio kreatif">
+            <div class="studio-cover cover-ai-influencer"></div><div class="studio-cover cover-short-drama"></div><div class="studio-cover cover-affiliate-agent"></div>
+            <span class="offer-art-label">ALL ACCESS • CREATOR PASS</span>
+          </div>
+          <div class="offer-body">
+            <span class="offer-regular-label">PAKET REGULER</span>
+            <h3>ENZO CREATOR PASS</h3>
+            <p class="membership-description">Satu kali pembayaran untuk akses lifetime sesuai ketentuan paket. Mulai belajar, rancang ide, dan bangun karya kreatif dengan AI.</p>
+            <div class="price-line"><span>Harga normal All Access</span><strong id="lifetimeNormalPrice">Rp490.000</strong></div>
+            <p class="offer-emphasis">Paket yang sama. Kesempatan harga yang berbeda.</p>
+            <ul><li>Studio kreatif dan workflow produksi</li><li>Learning Center dan materi pembelajaran</li><li>Tutorial instalasi Skill dan panduan tools</li><li>Akses fitur dan materi sesuai paket yang tersedia</li></ul>
+            <a class="membership-cta buy-now-cta" href="checkout.html?package=normal">BELI PAKET NORMAL ↗</a>
+          </div>
         </article>
-
       </div>
     </section>
 
@@ -242,6 +261,6 @@
     <nav aria-label="Bantuan dan kebijakan"><a href="mailto:jerry27resi@gmail.com">Kontak</a><a href="#inlineLearning" data-open="learning-center" data-member-nav hidden>Learning Center</a><a href="terms.html">Syarat &amp; Ketentuan</a><a href="privacy.html">Privasi</a><a href="refund.html">Refund</a></nav>
   </footer>
   <script src="app.js?v=20"></script>
-  <script type="module" src="auth.js?v=25"></script>
+  <script type="module" src="auth.js?v=26"></script>
 </body>
 </html>
